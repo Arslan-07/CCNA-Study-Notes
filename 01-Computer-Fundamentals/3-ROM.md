@@ -424,12 +424,12 @@ After completing the practical, record your system information:
 
 | Field | Your System Information |
 |---|---|
-| BIOS Manufacturer | __________ |
-| BIOS Version | __________ |
-| BIOS Release Date | __________ |
-| BIOS Mode | __________ |
-| Motherboard Manufacturer | __________ |
-| Motherboard Model | __________ |
+| BIOS Manufacturer |            |
+| BIOS Version |            |
+| BIOS Release Date |            |
+| BIOS Mode |            |
+| Motherboard Manufacturer |           |
+| Motherboard Model |            |
 
 ### Practical Learning Outcome
 
