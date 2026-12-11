@@ -1,6 +1,6 @@
 
 
-# Lesson 12 — Operating Systems: Windows vs Linux
+# Lesson 11 — Operating Systems: Windows vs Linux
 
 ## 1. What is Windows?
 
