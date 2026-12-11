@@ -1,5 +1,5 @@
 
-# Lesson 08 — Drivers and Device Management
+# Lesson 09 — Drivers and Device Management
 
 ## 1. What is a Device Driver?
 
