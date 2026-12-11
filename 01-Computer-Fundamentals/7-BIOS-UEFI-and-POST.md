@@ -1,5 +1,5 @@
 
-# Lesson 07 — BIOS, UEFI and POST
+# Lesson 08 — BIOS, UEFI and POST
 
 ## 1. What is BIOS?
 
