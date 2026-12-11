@@ -1,5 +1,5 @@
 
-# Lesson 5 — Power Supply and Basic Hardware Checks
+# Lesson 6 — Power Supply and Basic Hardware Checks
 
 This lesson covers the Power Supply Unit (PSU), AC and DC power, voltage rails, PSU connectors, wattage, UPS, and basic computer hardware checks. It also includes practical Windows commands and hardware troubleshooting concepts.
 
