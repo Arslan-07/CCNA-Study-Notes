@@ -1,5 +1,5 @@
 
-# Lesson 06 — HDD and SSD (Storage Devices)
+# Lesson 07 — HDD and SSD (Storage Devices)
 
 ## 1. What is Storage?
 
