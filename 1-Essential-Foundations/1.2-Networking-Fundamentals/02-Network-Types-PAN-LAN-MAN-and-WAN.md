@@ -1,72 +1,88 @@
+# Lesson 02 — Network Types (PAN, LAN, MAN and WAN)
 
-# Lesson 02 — Network Types (PAN, LAN, MAN & WAN)
+**Section:** Networking-Fundamentals
 
-## 1. What is a Network?
+## 1. What Is a Network?
 
-A Network is a group of two or more devices connected together to communicate and share resources.
+A **computer network** is a group of two or more devices connected through wired or wireless communication links so they can exchange data and share resources.
 
-These devices can exchange data, share files, access the Internet, and use shared resources such as printers and servers.
+Network devices can communicate, share files, access applications, use shared printers and connect to other networks.
 
-**Examples:**
+### Examples
 
-- Two computers connected through a switch.
-- A mobile phone connected to a Wi-Fi router.
-- Computers connected in an office.
-- Different branch offices connected through a WAN.
+- Two computers connected through a network switch.
+- A smartphone connected to a Wi-Fi router.
+- Computers and printers connected in an office.
+- Different company branches connected through a WAN.
 
 ### Main Components of a Network
 
-1. **End Devices:** Computers, laptops, printers, smartphones and servers.
-2. **Networking Devices:** Switches, routers, access points and firewalls.
-3. **Transmission Media:** Ethernet cables, fiber-optic cables and wireless signals.
-4. **Protocols:** Rules that allow devices to communicate, such as TCP/IP.
+A typical network includes:
+
+| Component | Description | Examples |
+|---|---|---|
+| End Devices | Devices that send or receive data | Computers, laptops, printers, servers |
+| Networking Devices | Devices that connect networks or forward traffic | Switches, routers, access points |
+| Transmission Media | The medium through which data travels | Ethernet, fiber-optic cable, wireless signals |
+| Protocols | Rules that allow devices to communicate | Ethernet, IP, TCP, UDP |
+
+Detailed networking-device functions will be covered in Lesson 04.
 
 ### Why Do We Use Networks?
 
-- Resource Sharing
-- File Sharing
-- Internet Access
-- Communication
-- Centralized Management
-- Data Sharing
+- Resource sharing
+- File and data sharing
+- Internet access
+- Communication between users and devices
+- Centralized management
+- Access to shared applications and services
+
+---
 
 ## 2. Types of Networks
 
-Networks are commonly classified by their geographical coverage and purpose.
+Networks are commonly classified according to their geographical coverage, purpose and communication requirements.
 
-The four common types are PAN, LAN, MAN and WAN.
+Four commonly discussed network types are:
 
-### 1. PAN — Personal Area Network
+1. PAN — Personal Area Network
+2. LAN — Local Area Network
+3. MAN — Metropolitan Area Network
+4. WAN — Wide Area Network
 
-PAN stands for Personal Area Network.
+### 2.1 PAN — Personal Area Network
 
-It is a small network used to connect personal devices around one person.
+**PAN** stands for Personal Area Network.
+
+A PAN connects personal devices around an individual, usually over a short distance.
 
 **Examples:**
 
 - Smartphone connected to wireless earbuds.
 - Smartwatch connected to a mobile phone.
 - Laptop connected to a Bluetooth mouse.
-- Mobile phone sharing Internet through Bluetooth.
+- Devices communicating through a personal hotspot.
 
 **Characteristics:**
 
-- Very small coverage area.
-- Usually connects personal devices.
-- Can use Bluetooth, USB or Wi-Fi technologies.
-- Commonly used for personal communication.
+- Covers a very small geographical area.
+- Usually connects devices belonging to one person.
+- Commonly uses Bluetooth, USB and Wi-Fi technologies.
+- Designed for personal-device communication.
 
-**Real-Life Example:** When you connect your wireless earbuds to your smartphone through Bluetooth, you are using a PAN.
+**Real-world example:**
 
-### 2. LAN — Local Area Network
+When you connect wireless earbuds to your smartphone through Bluetooth, the devices form a personal area network.
 
-LAN stands for Local Area Network.
+### 2.2 LAN — Local Area Network
 
-It connects devices within a limited geographical area, such as a home, office, school, laboratory or building.
+**LAN** stands for Local Area Network.
+
+A LAN connects devices within a limited geographical area, such as a home, office, school, computer laboratory or building.
 
 **Examples:**
 
-- Computer lab in a university.
+- A university computer laboratory.
 - Office computers connected through switches.
 - Home devices connected to a Wi-Fi router.
 - Computers sharing a network printer.
@@ -74,48 +90,57 @@ It connects devices within a limited geographical area, such as a home, office, 
 **Characteristics:**
 
 - Covers a limited geographical area.
-- Usually managed by one organization or individual.
-- Can use Ethernet and Wi-Fi.
-- Provides high-speed local communication.
-- Can share files, printers and servers.
+- Usually managed by an individual or organization.
+- Commonly uses Ethernet and Wi-Fi.
+- Supports communication between local devices.
+- Can provide access to shared files, printers and servers.
 
-**Real-Life Example:** In an office, 20 computers connected through switches form a LAN.
+**Real-world example:**
 
-**Important LAN Devices:**
+An office has 20 computers, two printers and a server connected through network switches. These devices form part of the office LAN.
 
-- Switch
-- Router
-- Wireless Access Point
-- Network Interface Card (NIC)
-- Ethernet Cable
+**Common LAN technologies and equipment:**
 
-### 3. MAN — Metropolitan Area Network
+- Ethernet
+- Wi-Fi
+- Network switches
+- Routers
+- Wireless access points
+- Network Interface Cards (NICs)
 
-MAN stands for Metropolitan Area Network.
+### 2.3 MAN — Metropolitan Area Network
 
-It connects multiple LANs across a city or a large metropolitan area.
+**MAN** stands for Metropolitan Area Network.
+
+A MAN connects multiple LANs across a city or metropolitan area.
+
+It is generally larger than a typical LAN but smaller in geographical scope than a WAN.
 
 **Examples:**
 
-- University campuses connected across a city.
-- Government offices connected in different parts of a city.
-- A company connecting multiple city offices.
-- City-wide fiber-optic networks.
+- A university connecting campuses across a city.
+- A company connecting several offices within one metropolitan area.
+- A city-wide fiber-optic network.
+- Government departments connected through metropolitan infrastructure.
 
 **Characteristics:**
 
-- Covers a city or metropolitan area.
-- Connects multiple LANs.
-- Often uses fiber-optic infrastructure.
-- May be operated by an organization or service provider.
+- Covers a city or metropolitan region.
+- Connects multiple LANs or locations.
+- May use fiber-optic infrastructure and Metro Ethernet.
+- Can be operated by an organization or a telecommunications service provider.
 
-**Real-Life Example:** A university has three campuses in different areas of the same city. All campuses are connected through a MAN.
+**Real-world example:**
 
-### 4. WAN — Wide Area Network
+A university has three campuses in different parts of the same city. Each campus operates its own LAN, and the campuses are interconnected through a metropolitan fiber network.
 
-WAN stands for Wide Area Network.
+### 2.4 WAN — Wide Area Network
 
-It connects networks over large geographical distances, such as different cities, countries or continents.
+**WAN** stands for Wide Area Network.
+
+A WAN connects networks across large geographical distances, such as different cities, countries or continents.
+
+WANs allow organizations to communicate between geographically separated locations.
 
 **Examples:**
 
@@ -127,107 +152,125 @@ It connects networks over large geographical distances, such as different cities
 **Characteristics:**
 
 - Covers large geographical areas.
-- Connects multiple LANs and sometimes MANs.
-- Can use leased lines, fiber, MPLS, VPNs and other WAN technologies.
-- Often depends on telecommunications service providers.
-- Requires routing between different networks.
+- Connects geographically separated networks.
+- Often relies on telecommunications service providers.
+- Uses routers and WAN connectivity technologies.
+- Requires appropriate routing and security configurations.
 
-**Real-Life Example:** A bank has branches in Islamabad, Lahore, Karachi and Dubai. Connecting these branches creates a WAN.
+**Real-world example:**
 
-**Important WAN Technologies:**
+A bank has branches in Islamabad, Lahore, Karachi and Dubai. Its branches communicate through interconnected networks using WAN connectivity.
 
-- Leased Lines
+**Common WAN technologies and solutions:**
+
+- Leased lines
 - MPLS
-- Site-to-Site VPN
+- Site-to-site VPN
 - SD-WAN
-- Fiber-Optic WAN Links
+- Fiber-optic WAN links
+- Other service-provider connectivity solutions
 
-## 3. Quick Comparison
+---
+
+## 3. Comparison of PAN, LAN, MAN and WAN
 
 | Feature | PAN | LAN | MAN | WAN |
 |---|---|---|---|---|
 | Full Form | Personal Area Network | Local Area Network | Metropolitan Area Network | Wide Area Network |
-| Coverage | Personal space | Building or campus | City | Countries or continents |
-| Main Purpose | Personal devices | Local communication | Connect city networks | Connect distant networks |
-| Example | Phone and smartwatch | Office network | City-wide university network | Bank branches across countries |
-| Common Technology | Bluetooth, USB | Ethernet, Wi-Fi | Fiber, Metro Ethernet | MPLS, VPN, Leased Lines |
+| Coverage | Personal space | Home, office or building | City or metropolitan area | Countries or continents |
+| Main Purpose | Connect personal devices | Connect local devices | Interconnect networks across a city | Connect geographically distant networks |
+| Example | Phone and smartwatch | Office network | University campuses across a city | Bank branches across countries |
+| Common Technologies | Bluetooth, USB, Wi-Fi | Ethernet, Wi-Fi | Metro Ethernet, fiber | MPLS, VPN, leased lines |
+| Typical Management | Individual | Individual or organization | Organization or service provider | Organization and service providers |
 
-### Network Coverage — Simple Diagram
+### Geographical Coverage — Conceptual Diagram
 
 ```text
 PAN
 Personal Devices
-     |
-     v
+      |
+      v
 LAN
 Home / Office / Building
-     |
-     v
+      |
+      v
 MAN
 City / Metropolitan Area
-     |
-     v
+      |
+      v
 WAN
 Countries / Continents
 ```
 
-**Note:** This diagram represents increasing geographical coverage. In real networks, these categories are not always arranged in a strict hierarchy.
+**Important:** This diagram represents increasing geographical coverage. Real networks do not always follow this strict hierarchy. For example, a WAN can connect LANs directly without requiring a separately classified MAN.
 
-## 4. Why Are Network Types Important for a Network Engineer?
+---
 
-A Network Engineer must understand network types because different networks require different designs, devices, technologies and management approaches.
+## 4. Why Network Types Matter to a Network Engineer
 
-### 1. Network Design
+A Network Engineer must understand network types because network size, geographical coverage and business requirements influence network design, connectivity, equipment selection, security and troubleshooting.
 
-An engineer must select suitable network equipment and technologies according to the network size and requirements.
+### 4.1 Network Design
 
-**Example:**
+Network Engineers select suitable technologies according to the network's size and requirements.
 
-- Small office: LAN
-- Multiple city offices: MAN connectivity
-- International branches: WAN
+**Examples:**
 
-### 2. Device Selection
+- Small office: LAN design.
+- Multiple city offices: Metropolitan connectivity may be required.
+- International branches: WAN connectivity.
 
-Different networks require different networking devices and infrastructure.
+### 4.2 Device and Technology Selection
 
-| Network | Common Equipment |
+Different network environments may require different equipment and connectivity solutions.
+
+| Network Type | Common Equipment or Technologies |
 |---|---|
-| PAN | Bluetooth Adapter, Smartphone |
-| LAN | Switch, Router, Access Point |
-| MAN | Routers, Fiber Equipment |
-| WAN | Routers, Firewalls, WAN Links |
+| PAN | Bluetooth adapters, smartphones, personal devices |
+| LAN | Switches, routers, access points, Ethernet |
+| MAN | Routers, fiber-optic infrastructure, Metro Ethernet |
+| WAN | Routers, firewalls, leased lines, MPLS, VPN |
 
-### 3. IP Addressing and Routing
+The exact equipment depends on the network design rather than the network category alone.
 
-Network Engineers must plan IP addressing and routing between networks.
+### 4.3 IP Addressing and Routing
 
-For example, a company may use different IP subnets for its Islamabad, Lahore and Karachi offices.
+Organizations commonly use different IP networks or subnets at different locations.
 
-Routers help forward traffic between these networks.
+For example:
 
-### 4. Network Security
+- Islamabad office: `192.168.10.0/24`
+- Lahore office: `192.168.20.0/24`
+- Karachi office: `192.168.30.0/24`
 
-Different network types require appropriate security controls.
+Routers forward traffic between these separate IP networks according to their routing tables.
 
-Examples:
+Detailed IPv4 addressing and subnetting will be covered in the dedicated lessons.
 
-- PAN: Bluetooth security.
-- LAN: VLANs, Access Control Lists and Port Security.
-- MAN: Secure connectivity between sites.
-- WAN: VPNs, Firewalls and secure routing.
+### 4.4 Network Security
 
-### 5. Troubleshooting
+Each network environment requires suitable security controls.
 
-Network Engineers must identify where a connectivity problem exists.
+| Network Type | Example Security Considerations |
+|---|---|
+| PAN | Bluetooth pairing and device security |
+| LAN | VLANs, access control and port security |
+| MAN | Secure connections between locations |
+| WAN | VPNs, firewalls and secure routing |
+
+### 4.5 Network Troubleshooting
+
+Understanding network scope helps engineers identify where a connectivity problem may exist.
 
 **Example:**
 
-If computers in an office can communicate locally but cannot access a remote branch, the problem may be related to the router, WAN link or routing configuration.
+Computers in an office can communicate with each other, but users cannot access a remote company branch.
 
-## 5. Practical Understanding
+The local LAN may be working correctly. The engineer should investigate the router, WAN connection, routing configuration and relevant security policies.
 
-Let's understand PAN, LAN, MAN and WAN through real-world scenarios.
+---
+
+## 5. Practical Understanding — Real-World Scenarios
 
 ### Scenario 1 — Personal Devices
 
@@ -235,31 +278,35 @@ You connect:
 
 - Smartphone
 - Smartwatch
-- Bluetooth Earbuds
+- Bluetooth earbuds
 
-**Question:** Which network type is this?
+**Network type:** PAN
 
-**Answer:** PAN.
+**Reason:** These are personal devices communicating over a short distance.
 
 ### Scenario 2 — Office Network
 
 An office has:
 
-- 20 Computers
-- 2 Network Printers
-- 1 Server
-- 2 Switches
-- 1 Router
+- 20 computers
+- 2 network printers
+- 1 server
+- 2 switches
+- 1 router
 
 All devices communicate within the office.
 
-**Answer:** LAN.
+**Network type:** LAN
+
+**Reason:** The devices are connected within a limited geographical area.
 
 ### Scenario 3 — University Campuses
 
-A university has three campuses in different parts of the same city. Each campus has its own LAN, and all campuses are connected through a city-wide fiber network.
+A university has three campuses in different parts of the same city. Each campus has its own LAN, and the campuses are interconnected through a city-wide fiber network.
 
-**Answer:** MAN.
+**Network type:** MAN
+
+**Reason:** Multiple LANs are connected across a metropolitan area.
 
 ### Scenario 4 — International Company
 
@@ -270,54 +317,93 @@ A company has offices in:
 - United Kingdom
 - United States
 
-All offices are connected through a company network.
+The company connects its offices so employees can access shared resources and communicate across locations.
 
-**Answer:** WAN.
+**Network type:** WAN
 
-### Practical Task — Identify Network Types Around You
-
-Observe your daily environment and identify these networks:
-
-| Situation | Network Type |
-|---|---|
-| Mobile connected to Bluetooth earbuds | PAN |
-| Home Wi-Fi network | LAN |
-| University buildings connected across a city | MAN |
-| Bank branches connected across countries | WAN |
-
-### Practical Assignment
-
-Complete these tasks:
-
-1. Identify three devices connected to your home network.
-2. Identify whether your home network uses Ethernet, Wi-Fi or both.
-3. Draw a simple home LAN diagram using draw.io.
-4. Identify the router, switch and end devices in your diagram.
-5. Write one real-world example each of PAN, LAN, MAN and WAN.
-6. Explain how a company can connect its offices in different cities.
-
-### Documentation Task
-
-Create a folder named:
-
-`Lesson-17-Network-Types`
-
-Save your practical work in Word and include:
-
-- A PAN, LAN, MAN and WAN comparison table.
-- Your home network diagram.
-- Real-world examples.
-- A short explanation of how routers connect different networks.
+**Reason:** The network connects geographically distant locations across countries.
 
 ---
 
-## Lesson 17 — Quick Revision
+## 6. Practical Assignment — Identify Network Types Around You
 
-1. A Network connects devices for communication and resource sharing.
-2. PAN connects personal devices over a small area.
-3. LAN connects devices within a limited area, such as an office.
+Complete the following activities to connect the concepts with real-world environments.
+
+### Task 1 — Identify Personal Area Network Devices
+
+Identify at least three personal devices that can communicate through Bluetooth, USB or Wi-Fi.
+
+Record their connection methods.
+
+### Task 2 — Identify Your Home LAN
+
+Observe your home network and identify:
+
+- Router or wireless access point.
+- Connected smartphones and computers.
+- Any Ethernet-connected devices.
+- Any wireless-connected devices.
+
+### Task 3 — Draw a Home Network Diagram
+
+Use draw.io to create a simple home LAN diagram.
+
+Include:
+
+- Internet connection.
+- Router.
+- Switch, if available.
+- Computers.
+- Smartphones.
+- Other connected devices.
+
+### Task 4 — Identify MAN and WAN Examples
+
+Write one realistic example of each:
+
+- MAN connecting locations within a city.
+- WAN connecting locations across different cities or countries.
+
+### Task 5 — Explain Network Interconnection
+
+Write a short explanation of how routers help connect different IP networks.
+
+---
+
+## 7. Documentation and Evidence
+
+Create a folder named:
+
+`Lesson-02-Network-Types`
+
+Save your practical work in Microsoft Word and include:
+
+1. PAN, LAN, MAN and WAN comparison table.
+2. Your home LAN diagram.
+3. Real-world examples of all four network types.
+4. A short explanation of how routers connect different networks.
+5. Screenshots of your completed diagram.
+
+**Documentation tip:** Use clear labels, meaningful device names and readable connections in your network diagram. Avoid adding devices that are not part of your actual design.
+
+---
+
+## 8. Quick Revision
+
+1. A network connects devices so they can communicate and share resources.
+2. PAN connects personal devices over a short distance.
+3. LAN connects devices within a limited area, such as a home or office.
 4. MAN connects multiple networks across a metropolitan area.
 5. WAN connects networks over large geographical distances.
-6. Routers forward traffic between different IP networks.
-7. The Internet is the largest commonly used example of a WAN.
-8. Network Engineers use these concepts for network design, routing, security and troubleshooting.
+6. Ethernet and Wi-Fi are commonly used in LANs.
+7. Routers forward traffic between different IP networks.
+8. WAN connectivity may use leased lines, MPLS, VPNs and other technologies.
+9. The Internet is a large global network and a common example of WAN connectivity.
+10. Network Engineers use network-type concepts when planning network design, connectivity, security and troubleshooting.
+
+---
+
+## Previous and Next Lessons
+
+- **Previous Lesson:** [Lesson 01 — Network Adapter and IP Configuration in Windows](01-Network-Adapter-and-IP-Configuration-in-Windows.md)
+- **Next Lesson:** [Lesson 03 — Network Topologies](03-Network-Topologies.md)
