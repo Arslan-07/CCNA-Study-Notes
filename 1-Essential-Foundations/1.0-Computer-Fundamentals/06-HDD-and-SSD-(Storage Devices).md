@@ -1,13 +1,19 @@
+# Lesson 06 — HDD and SSD (Storage Devices)
+**Section:** Computer Hardware Fundamentals
+---
+This lesson explains computer storage, Hard Disk Drives (HDDs), Solid State Drives (SSDs), their working principles, components, advantages, disadvantages, interfaces, form factors, networking applications, and practical Windows storage inspection.
 
-# Lesson 07 — HDD and SSD (Storage Devices)
+It also covers common storage problems and basic troubleshooting techniques.
 
-## 1. What is Storage?
+---
 
-Storage is a computer component used to save data, files, applications, and the operating system for long-term use.
+## 1. What Is Storage?
 
-Unlike RAM, storage keeps data even when the computer is turned off. This is called **non-volatile memory**.
+Storage is a computer component or device used to save data, files, applications, and operating systems for long-term use.
 
-### Examples of Storage
+Unlike RAM, storage retains data when the computer is turned off. This is known as **non-volatile storage**.
+
+### Examples of Storage Devices
 
 - HDD (Hard Disk Drive)
 - SSD (Solid State Drive)
@@ -18,33 +24,36 @@ Unlike RAM, storage keeps data even when the computer is turned off. This is cal
 
 | RAM | Storage |
 |---|---|
-| Temporary memory | Long-term data storage |
+| Temporary working memory | Long-term data storage |
 | Volatile | Non-volatile |
-| Faster access | Usually slower than RAM |
-| Stores active data | Stores files and programs |
-| Data is lost when power is off | Data remains saved |
+| Used for active programs and data | Used for files, applications, and operating systems |
+| Data is normally lost when power is removed | Data remains saved when power is removed |
+| Generally much faster | Generally slower than RAM |
+
+**Important:** RAM and storage perform different functions. Storage keeps data for future use, while RAM provides temporary working space for currently running processes.
 
 ---
 
 ## 2. Types of Storage Devices
 
-There are different types of storage devices.
+There are different types of storage devices used in computers and other electronic systems.
 
-### 1. HDD (Hard Disk Drive)
+### 1. HDD — Hard Disk Drive
 
-HDD stores data on magnetic rotating disks called platters.
+HDD stores data using magnetic technology on rotating disks called platters.
 
-**Common uses:**
+**Common Uses:**
 - Desktop computers
 - Laptops
 - Servers
 - Backup systems
+- Large-capacity storage systems
 
-### 2. SSD (Solid State Drive)
+### 2. SSD — Solid State Drive
 
 SSD stores data using NAND flash memory chips. It has no moving mechanical parts.
 
-**Common uses:**
+**Common Uses:**
 - Modern laptops
 - Desktop computers
 - Servers
@@ -52,62 +61,71 @@ SSD stores data using NAND flash memory chips. It has no moving mechanical parts
 
 ### 3. USB Flash Drive
 
-A small portable storage device connected through a USB port.
+A USB flash drive is a small portable storage device connected through a USB port.
 
-**Common uses:**
+**Common Uses:**
 - File transfer
-- Backup
-- Installing operating systems
+- Data backup
+- Operating system installation
+- Portable file storage
 
 ### 4. Memory Card
 
-A small storage device commonly used in mobile phones, cameras, and other portable devices.
+A memory card is a small storage device commonly used in mobile phones, cameras, and other portable equipment.
+
+**Common Uses:**
+- Photos and videos
+- Mobile device storage
+- Camera storage
+- Portable data storage
 
 ---
 
-## 3. HDD Working
+## 3. HDD — Hard Disk Drive
 
 HDD stands for **Hard Disk Drive**.
 
-It uses magnetic technology to store data on rotating platters.
+It is a non-volatile storage device that uses magnetic technology to store digital data on rotating platters.
 
-### Main Components of HDD
+### Main Components of an HDD
 
-1. **Platters:** Magnetic disks where data is stored.
-2. **Spindle:** Rotates the platters.
-3. **Read/Write Head:** Reads and writes data.
-4. **Actuator Arm:** Moves the read/write head.
-5. **Controller Board:** Controls HDD operations.
+1. **Platters:** Circular disks with magnetic surfaces where data is stored.
+2. **Spindle:** Rotates the platters at a specified speed.
+3. **Read/Write Heads:** Read and write data on the platter surfaces.
+4. **Actuator Arm:** Moves the read/write heads to the required positions.
+5. **Controller Board:** Controls drive operations and communication with the computer.
 
-### How HDD Works
+### How an HDD Works
 
-1. The motor rotates the platters.
-2. The actuator arm moves the read/write head.
-3. The head reads or writes data using magnetic signals.
-4. The controller manages the storage operations.
+1. The spindle motor rotates the platters.
+2. The actuator moves the read/write heads to the required track.
+3. The heads read or write data using magnetic signals.
+4. The controller manages data operations and communication with the computer.
 
 ### HDD Working Diagram
 
 ```text
-        HDD Structure
+          HDD Structure
 
-   +----------------------+
-   |       Platters       |
-   |   (Magnetic Disks)   |
-   |                      |
-   |    Read/Write Head   |
-   |           |          |
-   |      Actuator Arm    |
-   |                      |
-   |       Spindle        |
-   |                      |
-   |    Controller Board  |
-   +----------------------+
+   +-------------------------+
+   |                         |
+   |       Platters          |
+   |    (Magnetic Disks)     |
+   |                         |
+   |     Read/Write Heads    |
+   |             |           |
+   |        Actuator Arm     |
+   |                         |
+   |          Spindle        |
+   |                         |
+   |      Controller Board   |
+   |                         |
+   +-------------------------+
 ```
 
 ### HDD Rotation Speed
 
-HDD speed is commonly measured in RPM (Revolutions Per Minute).
+HDD rotational speed is commonly measured in RPM (Revolutions Per Minute).
 
 Examples:
 
@@ -115,146 +133,194 @@ Examples:
 - 7200 RPM
 - 10000 RPM
 
-Higher RPM can improve access performance, but it does not directly represent the data transfer speed.
+Higher RPM can improve certain access operations because the platters rotate faster. However, RPM alone does not determine the complete data transfer performance of an HDD.
+
+Other factors include:
+
+- Data density
+- Cache size
+- Interface
+- Firmware
+- Workload type
 
 ### Advantages of HDD
 
-- Lower cost per GB.
+- Lower cost per GB in many capacity ranges.
 - Available in large storage capacities.
 - Useful for backups and large files.
+- Suitable for bulk data storage.
 
 ### Disadvantages of HDD
 
-- Slower than SSD.
+- Generally slower than SSDs.
 - Contains moving mechanical parts.
 - Can produce noise and vibration.
 - More sensitive to physical shocks.
+- Mechanical components can wear out.
 
 ---
 
-## 4. SSD Working
+## 4. SSD — Solid State Drive
 
 SSD stands for **Solid State Drive**.
 
-It stores data using NAND flash memory. Unlike HDD, SSD has no moving mechanical parts.
+It is a non-volatile storage device that stores data using NAND flash memory.
 
-### Main Components of SSD
+Unlike HDDs, SSDs have no moving mechanical parts.
 
-1. **NAND Flash Memory:** Stores data.
-2. **Controller:** Manages reading, writing, and data movement.
-3. **DRAM Cache (if available):** Helps manage data operations.
-4. **Firmware:** Controls SSD functions.
+### Main Components of an SSD
 
-### How SSD Works
+1. **NAND Flash Memory:** Stores data in non-volatile memory cells.
+2. **Controller:** Manages reading, writing, error correction, and data movement.
+3. **DRAM Cache (if available):** Helps manage mapping information and certain storage operations.
+4. **Firmware:** Controls SSD operations and internal management.
+
+**Note:** Not all SSDs contain a dedicated DRAM cache. Some SSDs use other techniques, such as Host Memory Buffer (HMB), where supported.
+
+### How an SSD Works
 
 1. The computer sends a read or write request.
-2. The SSD controller processes the request.
+2. The SSD controller receives and processes the request.
 3. NAND flash memory stores or retrieves the required data.
-4. The controller sends the data back to the computer.
+4. The controller manages internal operations such as error correction and wear management.
+5. The requested data is transferred between the SSD and the computer.
 
 ### SSD Working Diagram
 
 ```text
-       SSD Structure
+          SSD Structure
 
-   +----------------------+
-   |      SSD Controller  |
-   |                      |
-   |   NAND Flash Chips   |
-   |                      |
-   |      DRAM Cache      |
-   |       (Optional)     |
-   |                      |
-   |       Firmware       |
-   +----------------------+
+   +-------------------------+
+   |                         |
+   |     SSD Controller      |
+   |                         |
+   |     NAND Flash Chips    |
+   |                         |
+   |       DRAM Cache        |
+   |        (Optional)       |
+   |                         |
+   |        Firmware         |
+   |                         |
+   +-------------------------+
 ```
+
+### Important SSD Technologies
+
+- **Wear Leveling:** Distributes write operations across memory cells to help manage flash memory wear.
+- **TRIM:** Allows the operating system to inform a supported SSD about data blocks that are no longer in use.
+- **Garbage Collection:** Helps the SSD organize and reclaim flash memory space for future writes.
+- **ECC:** Error Correction Code helps detect and correct certain data errors.
 
 ### Advantages of SSD
 
-- Faster than traditional HDD.
+- Generally faster than traditional HDDs.
 - No moving mechanical parts.
 - Silent operation.
-- Lower power consumption in many cases.
+- Often lower power consumption.
 - Better resistance to physical shocks.
+- Faster application loading and system startup in many cases.
 
 ### Disadvantages of SSD
 
-- Usually more expensive per GB than HDD.
-- Flash memory has limited write endurance.
+- Usually more expensive per GB than HDDs.
+- NAND flash memory has limited write endurance.
 - Data recovery can be difficult in some failure cases.
+- Performance and endurance vary by model and technology.
 
 ---
 
 ## 5. HDD vs SSD
 
-HDD and SSD are both storage devices, but they use different technologies.
+HDD and SSD are both non-volatile storage devices, but they use different technologies.
+
+### Comparison Table
 
 | Feature | HDD | SSD |
 |---|---|---|
 | Technology | Magnetic storage | NAND flash memory |
 | Moving Parts | Yes | No |
-| Speed | Usually slower | Usually faster |
-| Noise | Can produce noise | Silent |
+| Performance | Generally slower | Generally faster |
+| Noise | May produce noise | Silent |
 | Shock Resistance | More sensitive | Generally better |
-| Power Consumption | Usually higher | Often lower |
+| Power Consumption | Often higher | Often lower |
 | Cost per GB | Usually lower | Usually higher |
-| Best Use | Large and low-cost storage | Operating system and applications |
+| Best Use | Large, low-cost storage | Operating systems and applications |
 
 ### Which One Should We Use?
 
-- Use SSD for faster boot time and application performance.
-- Use HDD for large storage capacity at a lower cost.
-- Many computers use both: SSD for the operating system and HDD for additional storage.
+**Use an SSD when:**
+- You need faster system startup.
+- You want applications to load quickly.
+- You need better general storage responsiveness.
+- You are upgrading an older computer.
+
+**Use an HDD when:**
+- You need large storage capacity at a lower cost.
+- You want to store large files.
+- You need additional backup or archive storage.
+
+### Using Both HDD and SSD
+
+Many computers use both storage technologies.
+
+Example:
+
+- SSD: Operating system and frequently used applications.
+- HDD: Large files, media, and additional storage.
+
+**Important:** Actual performance depends on the drive model, interface, workload, and system configuration.
 
 ---
 
 ## 6. SSD Form Factors and Interfaces
 
-SSD drives come in different physical shapes and use different connection technologies.
+SSDs are available in different physical shapes and use different connection technologies.
 
-### 1. 2.5-inch SATA SSD
+### 1. 2.5-Inch SATA SSD
 
-- Similar physical size to many laptop HDDs.
-- Commonly connects through SATA.
-- Used in laptops and desktop computers.
+- Has a rectangular physical design.
+- Commonly connects through the SATA interface.
+- Often used in laptops and desktop computers.
+- Can replace a compatible 2.5-inch HDD.
 
 ### 2. M.2 SSD
 
 - Small, thin storage device.
-- Connects directly to an M.2 slot on the motherboard.
-- Common in modern laptops and desktops.
-- Available in different lengths, such as 2242 and 2280.
+- Installs directly into a compatible M.2 slot.
+- Common in modern laptops and desktop computers.
+- Available in different physical lengths, such as 2242 and 2280.
 
-**Important:** M.2 is a form factor and connector. An M.2 SSD may use SATA or PCIe/NVMe technology.
+**Important:** M.2 is a physical form factor and connector specification. An M.2 SSD may use SATA or PCIe/NVMe technology, depending on the drive and motherboard support.
 
-### 3. PCIe Add-in Card SSD
+### 3. PCIe Add-In Card SSD
 
-- Installed in a PCIe expansion slot.
+- Installed in a compatible PCIe expansion slot.
 - Commonly used in high-performance systems and servers.
+- Can provide high storage performance.
 
 ### Common Interfaces and Technologies
 
 | Technology | Description |
 |---|---|
-| SATA | Storage connection interface |
-| PCIe | High-speed connection technology |
-| NVMe | Storage communication protocol commonly used over PCIe |
-| USB | Used by external storage devices |
+| SATA | Storage interface used by many HDDs and SSDs. |
+| PCIe | High-speed connection technology used by modern SSDs. |
+| NVMe | Storage communication protocol commonly used over PCIe. |
+| USB | Connection interface used by external storage devices. |
 
-### Important Difference
+### Important Differences
 
 - **M.2:** Physical form factor and connector.
 - **SATA:** Storage interface.
 - **PCIe:** High-speed connection technology.
-- **NVMe:** Protocol designed for fast storage communication.
+- **NVMe:** Storage communication protocol.
 
-Not every M.2 slot supports both SATA and NVMe SSDs. Always check the motherboard specifications before purchasing an SSD.
+**Important:** Not every M.2 slot supports both SATA and NVMe SSDs. Always check the motherboard or laptop manufacturer's specifications before purchasing a drive.
 
 ---
 
 ## 7. Storage in Networking
 
-Storage plays an important role in networking devices and network infrastructure.
+Storage plays an important role in network infrastructure and IT environments.
 
 ### 1. Storage in Servers
 
@@ -266,59 +332,68 @@ Servers use storage to save:
 - Website data
 - Backups
 - System logs
+- Virtual machine files
 
 ### 2. Storage in Routers and Switches
 
 Networking devices use different types of memory and storage depending on their model and platform.
 
-For example, many Cisco devices use:
+For example, many traditional Cisco platforms use the following memory architecture:
 
-| Memory Type | Purpose |
+| Memory Type | General Purpose |
 |---|---|
-| RAM | Running processes and active configuration |
+| RAM | Running processes, operational data, and active configuration |
 | NVRAM | Stores startup configuration on platforms that use it |
-| Flash | Stores IOS or other system software |
+| Flash | Stores IOS images and other system software |
 | ROM | Stores startup and diagnostic code |
 
-**Note:** Memory architecture and storage usage can vary between networking device models.
+**Note:** Cisco memory architecture varies across device families. Not every router or switch uses exactly the same arrangement.
 
 ### 3. Storage for Network Backups
 
-Network administrators save configuration backups to prevent data loss.
+Network administrators maintain backups to protect important configurations and data.
 
 Examples:
 
 - Router configuration backups
 - Switch configuration backups
-- Firewall backups
-- Network logs
+- Firewall configuration backups
 - Server backups
+- Network logs
+- Database backups
 
 ### Simple Network Storage Diagram
 
 ```text
-        Network Users
-              |
-           Switch
-              |
-           Router
-              |
-          Network
-              |
-        +-----------+
-        |  Server   |
-        |           |
-        |  Storage  |
-        +-----------+
+         Network Users
+               |
+               |
+            Switch
+               |
+               |
+             Router
+               |
+               |
+            Network
+               |
+               |
+         +-------------+
+         |   Server    |
+         |             |
+         |   Storage   |
+         |             |
+         +-------------+
 ```
+
+**Important:** This section introduces storage in networking environments. Detailed Cisco device memory architecture and configuration backup procedures belong in the relevant networking lessons.
 
 ---
 
-## 8. Practical — Check Your Computer's Storage
+## 8. Practical Lab — Check Your Computer's Storage
 
-In this practical, we will check the storage information of our Windows computer.
+**Objective:** Identify storage devices, inspect partitions, check volumes, and understand basic storage information using Windows.
 
-### Method 1: Disk Management
+### Practical 01 — Disk Management
 
 1. Press `Windows + R`.
 2. Type:
@@ -329,83 +404,132 @@ diskmgmt.msc
 
 3. Press Enter.
 4. Disk Management will open.
-5. Check available disks, partitions, and their sizes.
+5. Inspect the available disks and partitions.
+6. Check their sizes, drive letters, and file systems.
 
-### Method 2: Task Manager
+**What You Should Observe:**
+
+- Disk numbers.
+- Partition sizes.
+- Drive letters.
+- Partition status.
+- Unallocated space, if available.
+
+### Practical 02 — Check Storage in Task Manager
 
 1. Press `Ctrl + Shift + Esc`.
 2. Open the Performance tab.
 3. Select Disk.
-4. Check disk information and activity.
+4. Inspect the displayed disk information.
 
-### Method 3: PowerShell
+You may see:
+
+- Disk model.
+- Disk type, where detected.
+- Active time.
+- Read speed.
+- Write speed.
+- Capacity.
+
+**Note:** Available details depend on the Windows version and storage device.
+
+### Practical 03 — Check Physical Disks Using PowerShell
 
 Open PowerShell and run:
 
-**Check Physical Disks**
-
 ```powershell
-Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, Size
+Get-PhysicalDisk |
+Select-Object FriendlyName, MediaType, HealthStatus, Size
 ```
 
-**Check Partitions**
+This command displays physical disk information where supported by the system and storage controller.
+
+**Note:** Some systems may report `Unspecified` for `MediaType`. This does not automatically mean the drive is faulty.
+
+### Practical 04 — Check Partitions
+
+Run:
 
 ```powershell
-Get-Partition | Select-Object DiskNumber, PartitionNumber, DriveLetter, Size
+Get-Partition |
+Select-Object DiskNumber, PartitionNumber, DriveLetter, Size
 ```
 
-**Check Volumes**
+This command displays partition information, including disk number, partition number, drive letter, and size.
+
+### Practical 05 — Check Volumes
+
+Run:
 
 ```powershell
-Get-Volume | Select-Object DriveLetter, FileSystem, Size, SizeRemaining
+Get-Volume |
+Select-Object DriveLetter, FileSystem, Size, SizeRemaining
 ```
 
-### Information to Record
+This command displays volume information, including:
 
-| Information | Your Result |
+- Drive letter.
+- File system.
+- Total size.
+- Remaining free space.
+
+### Practical Record
+
+| Storage Information | Your Result |
 |---|---|
-| Storage Type | HDD / SSD |
-| Storage Capacity | |
+| Storage Device Model | |
+| Storage Type | HDD / SSD / Unknown |
+| Total Capacity | |
 | Available Space | |
 | File System | |
+| Number of Disks | |
 | Number of Partitions | |
 | Health Status | |
 
-**Note:** Windows may show `Unspecified` for MediaType on some systems. This does not automatically mean the drive is faulty.
+**Important:** Windows may not identify the storage type or health status correctly on every system. Verify uncertain information using the drive manufacturer's supported tools.
 
 ---
 
-## 9. Common Storage Problems
+## 9. Common Storage Problems and Troubleshooting
 
-Storage devices can face different problems.
+Storage devices can experience different problems that affect computer performance and data availability.
 
 ### 1. Slow Computer
 
 **Possible Causes:**
-- Old or slow HDD.
+- Older or slow HDD.
 - Low free storage space.
-- Background disk activity.
+- High background disk activity.
 - Storage device problems.
+- Other CPU, RAM, or software limitations.
 
-**Solution:**
+**Initial Checks:**
 - Check disk activity in Task Manager.
+- Check available storage space.
+- Identify background processes using the disk.
+- Inspect drive health using supported diagnostic tools.
+
+**Possible Solution:**
 - Remove unnecessary files.
-- Check storage health.
-- Consider an SSD upgrade if the system uses an old HDD.
+- Reduce unnecessary startup applications.
+- Investigate disk errors.
+- Consider an SSD upgrade if the system uses an older HDD.
 
 ### 2. Disk Not Detected
 
 **Possible Causes:**
-- Loose cable.
-- Faulty port.
+- Loose data cable.
+- Faulty storage port.
 - Power connection problem.
+- Firmware configuration issue.
 - Drive failure.
 
-**Solution:**
-- Check connections.
-- Try another compatible port or cable.
-- Check BIOS/UEFI detection.
-- Use manufacturer diagnostics if needed.
+**Initial Checks:**
+- Check SATA data and power connections, where applicable.
+- Check the compatible storage port.
+- Check whether the drive appears in BIOS/UEFI.
+- Inspect storage controller settings.
+- Use manufacturer diagnostics where appropriate.
 
 ### 3. Low Storage Space
 
@@ -414,16 +538,20 @@ Storage devices can face different problems.
 - Temporary files.
 - Unnecessary applications.
 - Old backups.
+- Downloaded media.
 
-**Solution:**
+**Possible Solutions:**
 - Remove unnecessary files.
 - Uninstall unused applications.
 - Move large files to another storage device.
-- Keep important backups.
+- Review backup storage.
+- Maintain separate backups of important data.
 
-### 4. Disk Errors
+### 4. File System Errors
 
 Windows provides the CHKDSK utility to check file-system errors.
+
+To check the C: drive:
 
 ```cmd
 chkdsk C:
@@ -435,7 +563,9 @@ To repair certain file-system errors:
 chkdsk C: /f
 ```
 
-**Note:** CHKDSK checks file-system problems. It does not provide a complete physical health test of the storage device.
+**Important:** CHKDSK checks file-system structures. It is not a complete physical health test of an HDD or SSD.
+
+The `/f` option attempts to repair file-system errors. Depending on drive usage, Windows may ask to schedule the operation for the next restart.
 
 ### 5. Windows System File Problems
 
@@ -445,32 +575,80 @@ Run:
 sfc /scannow
 ```
 
-This command checks and repairs protected Windows system files. It does not test physical disk health.
+This command checks and repairs protected Windows system files.
+
+**Important:** SFC checks Windows system files. It does not test the physical health of a storage device.
 
 ### 6. HDD Unusual Noise
 
-Clicking or grinding sounds may indicate a mechanical problem.
+Clicking, grinding, or repeated unusual mechanical sounds may indicate a serious HDD problem.
 
-**Solution:**
-- Back up important data immediately if the drive is still accessible.
+**Recommended Actions:**
+
+- Prioritize backing up important data if the drive is still accessible.
 - Avoid unnecessary use of the drive.
-- Get professional inspection if needed.
+- Do not repeatedly restart a suspected failing HDD.
+- Seek professional inspection if the data is important.
 
-**Important:** If you suspect drive failure, prioritize data backup. Do not format the drive before securing important data.
+**Important:** Do not format or initialize a drive before securing important data when data recovery is required.
+
+### 7. SSD Performance or Health Problems
+
+**Possible Causes:**
+- Drive nearing its capacity.
+- High write workload.
+- Firmware issues.
+- NAND flash wear.
+- Controller or hardware failure.
+
+**Initial Checks:**
+- Check free storage space.
+- Inspect health information using manufacturer tools.
+- Check for firmware updates from the manufacturer.
+- Review operating system storage warnings.
+
+**Important:** SSD health indicators are model-dependent. Do not rely on one generic value to diagnose every SSD.
 
 ---
 
 ## 10. Quick Revision
 
-- Storage saves data for long-term use.
-- HDD uses magnetic rotating platters.
-- SSD uses NAND flash memory.
-- HDD contains moving mechanical parts.
-- SSD has no moving mechanical parts.
-- SSD is generally faster than traditional HDD.
-- M.2 is a form factor, while NVMe is a storage protocol.
-- Servers use storage for files, applications, databases, and backups.
-- Network administrators maintain configuration and data backups.
-- Disk Management helps us inspect storage in Windows.
+| Topic | Key Point |
+|---|---|
+| Storage | Saves data for long-term use. |
+| Non-Volatile | Retains data when power is removed. |
+| HDD | Uses magnetic rotating platters. |
+| SSD | Uses NAND flash memory. |
+| HDD Moving Parts | Contains mechanical components. |
+| SSD Moving Parts | Has no moving mechanical parts. |
+| RPM | Measures HDD rotational speed. |
+| NAND Flash | Stores data inside SSDs. |
+| M.2 | Physical form factor and connector. |
+| SATA | Storage interface. |
+| PCIe | High-speed connection technology. |
+| NVMe | Storage communication protocol. |
+| Disk Management | Windows utility for inspecting disks and partitions. |
+| CHKDSK | Checks and repairs certain file-system errors. |
+| SFC | Checks and repairs protected Windows system files. |
 
 ---
+
+## Knowledge Check
+
+1. What is the difference between RAM and storage?
+2. What does non-volatile mean?
+3. How does an HDD store data?
+4. What are the main components of an HDD?
+5. What does RPM measure?
+6. How does an SSD store data?
+7. What is NAND flash memory?
+8. What is the difference between HDD and SSD?
+9. What is the difference between M.2 and NVMe?
+10. What is the purpose of SATA?
+11. Why do servers require storage?
+12. What is the purpose of Disk Management?
+13. What does the `Get-PhysicalDisk` command display?
+14. What is the purpose of CHKDSK?
+15. Why should important data be backed up before attempting major storage repairs?
+
+**Learning Outcome:** After completing this lesson, you should understand HDD and SSD technologies, identify common storage interfaces and form factors, inspect storage devices in Windows, and perform basic storage troubleshooting.
