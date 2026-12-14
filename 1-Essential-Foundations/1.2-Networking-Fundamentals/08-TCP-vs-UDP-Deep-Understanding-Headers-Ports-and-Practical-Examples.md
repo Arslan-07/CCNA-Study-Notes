@@ -1,5 +1,5 @@
 
-# Lesson 23 — TCP vs UDP (Deep Understanding, Headers, Ports & Practical Examples)
+# Lesson 08 — TCP vs UDP (Deep Understanding, Headers, Ports & Practical Examples)
 
 ## 1. Introduction to TCP and UDP
 
