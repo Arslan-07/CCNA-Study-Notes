@@ -1,5 +1,5 @@
 
-# Lesson 15 — Windows & Linux Command-Line Fundamentals
+# Lesson 06 — Windows & Linux Command-Line Fundamentals
 
 ## 1. What is CLI?
 
