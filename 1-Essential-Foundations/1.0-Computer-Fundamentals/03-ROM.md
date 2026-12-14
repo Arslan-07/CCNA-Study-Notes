@@ -1,22 +1,24 @@
-# LESSON 03 — ROM (Read-Only Memory)
+# Lesson 03 — ROM (Read-Only Memory)
+
+**Section:** Computer Hardware Fundamentals
 
 ---
 
-## 1. What is ROM?
+## 1. What Is ROM?
 
-ROM stands for **Read-Only Memory**. It is a type of non-volatile memory used to store important instructions and data that must remain available even when a computer or electronic device is powered off.
+ROM stands for **Read-Only Memory**. It is a type of non-volatile memory traditionally used to store important instructions and data that must remain available even when a computer or electronic device is powered off.
 
-ROM is traditionally designed for storing permanent or relatively stable information. One of its important uses is storing firmware, which contains instructions that help hardware devices initialize and operate.
+ROM is commonly associated with firmware storage. Firmware contains instructions that help hardware devices initialize and operate.
 
 Unlike RAM, ROM retains its stored information when electrical power is removed.
 
 ### Main Characteristics of ROM
 
 1. **Non-Volatile:** Retains stored information without electrical power.
-2. **Firmware Storage:** Commonly used to store firmware in electronic devices.
-3. **Data Retention:** Preserves information when a device is switched off.
+2. **Firmware Storage:** Traditionally used to store firmware in electronic devices.
+3. **Data Retention:** Preserves stored information when a device is switched off.
 4. **Limited Modification:** Traditional ROM cannot normally be modified after manufacturing.
-5. **Different Technologies:** Some ROM technologies can be erased and reprogrammed.
+5. **Different Technologies:** Some ROM-related memory technologies can be erased and reprogrammed.
 
 ### Examples of ROM and ROM-Based Storage
 
@@ -25,17 +27,17 @@ Unlike RAM, ROM retains its stored information when electrical power is removed.
 - Embedded firmware in electronic devices.
 - Startup-related instructions in hardware systems.
 
-**Important:** Modern devices commonly use flash memory to store firmware. Although it is often casually called ROM, flash memory can be electronically erased and updated.
+**Important:** Modern devices commonly use flash memory to store firmware. Although it is sometimes casually called ROM, flash memory can be electronically erased and updated. Technically, flash memory is a type of non-volatile memory rather than traditional read-only memory.
 
 ---
 
-## 2. How ROM Works
+## 2. How Does ROM Work?
 
 ROM provides stored instructions that a device can access when it starts or performs specific hardware operations.
 
 In a computer, the processor begins executing instructions from a predefined startup location. These instructions lead to the execution of system firmware stored in non-volatile memory.
 
-The firmware helps initialize hardware and prepares the system to load an operating system.
+The firmware helps initialize hardware and prepares the system for the operating system boot process.
 
 ### Basic Working Process
 
@@ -43,9 +45,7 @@ The firmware helps initialize hardware and prepares the system to load an operat
 2. **Processor Starts:** The CPU begins executing instructions from its predefined startup location.
 3. **Firmware Access:** The processor executes firmware instructions stored in non-volatile memory.
 4. **Hardware Initialization:** Firmware initializes essential hardware components.
-5. **Boot Process:** The system proceeds with its configured boot process.
-6. **Operating System Loading:** The boot process loads the operating system into RAM.
-7. **System Ready:** The operating system takes control of the computer.
+5. **Boot Preparation:** The firmware prepares the system to continue its configured startup process.
 
 ### Simple Working Diagram
 
@@ -53,33 +53,26 @@ The firmware helps initialize hardware and prepares the system to load an operat
        Computer Power On
                |
                v
-        CPU Starts Execution
+       CPU Starts Execution
                |
                v
-       Firmware Instructions
-        (Non-Volatile Memory)
+      Firmware Instructions
+       (Non-Volatile Memory)
                |
                v
-       Hardware Initialization
+      Hardware Initialization
                |
                v
-          Boot Process
-               |
-               v
-       Operating System Loading
-               |
-               v
-              RAM
-               |
-               v
-         System Ready
+       Boot Process Continues
 ```
 
 ### Real-World Example
 
-When you turn on your computer, the processor executes startup instructions provided by the system firmware. These instructions help initialize hardware and begin the process of loading Windows or Linux.
+When you turn on your computer, the processor executes startup instructions provided by system firmware. These instructions help initialize hardware and prepare the system to load Windows or Linux.
 
 **Important:** ROM stores instructions; the CPU executes them. ROM itself does not perform processing.
+
+> **Related Lesson:** The detailed BIOS, UEFI, POST and complete boot process will be covered separately in the dedicated BIOS, UEFI and POST lesson.
 
 ---
 
@@ -123,7 +116,7 @@ EEPROM can be erased and reprogrammed electrically.
 
 - It does not require ultraviolet light for erasing.
 - Stored information can be updated electronically.
-- It is useful for storing configuration data and firmware.
+- It can support more selective updates than traditional EPROM.
 
 **Example:** Some electronic devices use EEPROM to preserve configuration settings.
 
@@ -141,6 +134,7 @@ Flash memory is a type of electrically erasable non-volatile memory related to E
 - Firmware storage on modern computer motherboards.
 - Operating system images in networking devices.
 - Embedded firmware in electronic equipment.
+- USB flash drives and memory cards.
 
 ### Comparison of ROM Technologies
 
@@ -160,9 +154,9 @@ Flash memory is a type of electrically erasable non-volatile memory related to E
 
 ROM and RAM are both types of memory, but they have different purposes.
 
-ROM is traditionally used to store firmware and persistent instructions, while RAM provides temporary working space for active programs and data.
+ROM is traditionally associated with storing firmware and persistent instructions, while RAM provides temporary working space for active programs and data.
 
-### Comparison: ROM vs RAM
+### Comparison — ROM vs RAM
 
 | Feature | ROM | RAM |
 |---|---|---|
@@ -178,8 +172,8 @@ ROM is traditionally used to store firmware and persistent instructions, while R
 
 When you turn on your computer:
 
-1. The processor executes startup instructions provided by firmware stored in non-volatile memory.
-2. The system begins its operating system boot process.
+1. The processor begins executing startup instructions provided by firmware stored in non-volatile memory.
+2. The firmware initializes hardware and prepares the system for booting.
 3. The operating system and its active components are loaded into RAM.
 4. The CPU uses RAM to access the data and instructions needed to run applications.
 
@@ -206,7 +200,7 @@ When you turn on your computer:
 
 **Key Difference:**
 
-- **ROM:** Retains important information without power.
+- **ROM:** Retains important information without electrical power.
 - **RAM:** Provides temporary working memory while the system is operating.
 
 ---
@@ -215,7 +209,7 @@ When you turn on your computer:
 
 Non-volatile memory is important in networking devices because routers and switches require stored instructions and software to start and operate.
 
-Networking devices commonly use different memory types for firmware, operating system images, startup configurations and active operational data.
+Networking devices commonly use different memory technologies for firmware, operating system images, startup configurations and active operational data.
 
 ### 5.1 Memory Types in Cisco Devices
 
@@ -223,16 +217,16 @@ A traditional Cisco router architecture may use the following memory types:
 
 | Memory Type | Main Purpose |
 |---|---|
-| ROM | Stores bootstrap code and diagnostic functions |
-| Flash | Stores IOS software images and other files |
-| NVRAM | Traditionally stores startup configuration |
-| RAM | Holds running IOS, running configuration and operational data |
+| ROM | Stores bootstrap code and diagnostic functions. |
+| Flash | Stores IOS software images and other files. |
+| NVRAM | Traditionally stores startup configuration. |
+| RAM | Holds running IOS, running configuration and operational data. |
 
 **Note:** Memory architecture and storage locations vary across Cisco device models and platforms. Some modern devices use different storage arrangements.
 
 ### 5.2 Basic Router Startup Process
 
-A simplified router startup process is:
+A simplified startup process of a traditional Cisco router is:
 
 1. **Power On:** The router receives electrical power.
 2. **POST:** Hardware checks are performed, where supported by the platform.
@@ -284,17 +278,17 @@ A simplified router startup process is:
 
 | Topic | Key Point |
 |---|---|
-| ROM | Non-volatile memory traditionally used for persistent instructions |
-| Firmware | Software that provides low-level instructions for hardware |
-| MROM | Programmed during manufacturing |
-| PROM | Normally programmed only once |
-| EPROM | Erased using ultraviolet light |
-| EEPROM | Electrically erased and reprogrammed |
-| Flash Memory | Non-volatile memory erased and programmed in blocks |
-| RAM | Volatile working memory for active data and programs |
-| ROM in Networking | May contain bootstrap and diagnostic code |
-| Flash in Networking | Commonly stores operating system images |
-| NVRAM | Traditionally stores startup configuration on many Cisco platforms |
+| ROM | Non-volatile memory traditionally used for persistent instructions. |
+| Firmware | Software that provides low-level instructions for hardware. |
+| MROM | Programmed during manufacturing. |
+| PROM | Normally programmed only once. |
+| EPROM | Erased using ultraviolet light. |
+| EEPROM | Electrically erased and reprogrammed. |
+| Flash Memory | Non-volatile memory erased and programmed in blocks. |
+| RAM | Volatile working memory for active data and programs. |
+| ROM in Networking | May contain bootstrap and diagnostic code. |
+| Flash in Networking | Commonly stores operating system images. |
+| NVRAM | Traditionally stores startup configuration on many Cisco platforms. |
 
 ---
 
@@ -321,6 +315,6 @@ Study the theory first, understand the memory technologies, and then connect the
 
 ---
 
-**Previous Lesson:** [02 — RAM](02-RAM.md)
+**Previous Lesson:** Lesson 02 — RAM (Random Access Memory)
 
-**Next Lesson:** [04 — Motherboard and NIC](04-Motherboard-and-NIC.md)
+**Next Lesson:** Lesson 04 — Motherboard and NIC
