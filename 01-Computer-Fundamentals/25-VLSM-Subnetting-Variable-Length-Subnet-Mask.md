@@ -1,5 +1,5 @@
 
-# Lesson 31 — VLSM Subnetting (Variable Length Subnet Mask)
+# Lesson 26 — VLSM Subnetting (Variable Length Subnet Mask)
 
 ## 1. What is VLSM?
 
