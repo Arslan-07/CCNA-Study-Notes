@@ -1,4 +1,4 @@
-# Lesson 14 — Users, Groups & Access Control
+# Lesson 05 — Users, Groups & Access Control
 
 ## 1. What is a User Account?
 
