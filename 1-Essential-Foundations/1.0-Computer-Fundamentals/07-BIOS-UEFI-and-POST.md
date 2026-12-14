@@ -1,119 +1,154 @@
-
-# Lesson 08 — BIOS, UEFI and POST
+# LESSON 07 — BIOS, UEFI and POST
+---
 
 ## 1. What is BIOS?
 
-**BIOS (Basic Input/Output System)** is firmware stored on the motherboard. It helps a computer start and checks basic hardware when the computer is powered on.
+**BIOS (Basic Input/Output System)** is traditional firmware stored on a motherboard. It provides low-level instructions that help a computer initialize its hardware and begin the operating system boot process.
 
-BIOS is responsible for:
+When a computer is powered on, the processor begins executing firmware instructions. BIOS performs essential startup operations and helps locate a bootable device.
 
-- Initializing basic hardware components.
-- Performing the POST process.
-- Finding a bootable storage device.
-- Starting the operating system loading process.
+### Main Responsibilities of BIOS
 
-### How BIOS Works
+1. Initializes essential hardware components.
+2. Performs the Power-On Self-Test (POST).
+3. Identifies available boot devices.
+4. Applies configured hardware and boot settings.
+5. Starts the bootloader or transfers control to the next stage of the boot process.
 
-1. The computer receives power.
-2. The CPU starts executing firmware instructions.
+### How Traditional BIOS Works
+
+1. The computer receives electrical power.
+2. The CPU begins executing firmware instructions.
 3. BIOS initializes essential hardware.
 4. BIOS performs POST checks.
-5. BIOS searches for a bootable device.
-6. It starts the bootloader, which begins loading the operating system.
+5. BIOS identifies a bootable storage device according to the boot order.
+6. BIOS loads or transfers control to the boot code.
+7. The bootloader begins loading the operating system.
 
 ### Important Point
 
-Traditional BIOS uses an older firmware design. Modern computers commonly use UEFI instead.
+Traditional BIOS is an older firmware design. Most modern computers use UEFI firmware instead.
 
 ---
 
 ## 2. What is UEFI?
 
-**UEFI (Unified Extensible Firmware Interface)** is modern firmware that initializes computer hardware and manages the operating system boot process.
+**UEFI (Unified Extensible Firmware Interface)** is a modern firmware interface that initializes computer hardware and manages the early stages of the operating system boot process.
 
-It is designed to replace traditional BIOS.
+UEFI was designed to overcome several limitations of traditional BIOS and provides a more flexible environment for modern computers.
 
 ### Main Features of UEFI
 
-1. Supports modern hardware.
+1. Supports modern hardware and system configurations.
 2. Supports GPT partitioned disks.
-3. Supports Secure Boot.
-4. Can provide a graphical setup interface.
-5. Supports flexible boot configurations.
-6. Supports large storage devices and modern boot configurations.
+3. Provides Secure Boot functionality.
+4. Supports graphical or text-based setup interfaces.
+5. Supports flexible boot entries and boot applications.
+6. Supports modern storage configurations and large disks.
+7. Stores firmware settings and boot information using platform-specific methods.
 
 ### How UEFI Works
 
-1. The computer receives power.
-2. UEFI firmware initializes essential hardware.
-3. It performs hardware checks.
-4. UEFI identifies an available boot option.
-5. It loads the appropriate bootloader.
-6. The operating system starts loading.
+1. The computer receives electrical power.
+2. The CPU begins executing firmware instructions.
+3. UEFI initializes essential hardware.
+4. Firmware performs startup checks.
+5. UEFI Boot Manager identifies an available boot option.
+6. UEFI loads the selected boot application, such as an operating system bootloader.
+7. The operating system begins loading.
 
 **Important:** UEFI firmware is commonly stored in flash memory on the motherboard.
+
+### What is UEFI Boot Manager?
+
+UEFI Boot Manager manages available boot options and determines which boot application should run.
+
+Examples of boot options may include:
+
+- Windows Boot Manager.
+- Linux bootloader.
+- USB boot device.
+- Network boot option (PXE), if supported.
 
 ---
 
 ## 3. BIOS vs UEFI
 
+BIOS and UEFI perform similar basic responsibilities, but their designs and boot methods are different.
+
+### Comparison Table
+
 | Feature | Traditional BIOS | UEFI |
 |---|---|---|
 | Full Form | Basic Input/Output System | Unified Extensible Firmware Interface |
-| Design | Older firmware design | Modern firmware design |
+| Design | Older firmware design | Modern firmware interface |
 | Interface | Usually text-based | Text or graphical |
-| Partition Support | Commonly MBR | Supports GPT and can also support MBR |
+| Boot Method | Traditional BIOS boot process | UEFI Boot Manager |
+| Partition Support | Commonly MBR | Commonly GPT; can also support MBR |
 | Secure Boot | Not a standard BIOS feature | Supports Secure Boot |
-| Boot Process | Uses traditional boot method | Uses UEFI boot manager and boot applications |
+| Boot Applications | Traditional boot code | EFI boot applications |
 | Modern Systems | Less common | Widely used |
 
 ### Key Difference
 
-Traditional BIOS commonly boots from an MBR disk using Legacy boot methods. UEFI commonly boots from a GPT disk using an EFI System Partition.
+Traditional BIOS commonly starts the boot process using boot code stored in the MBR.
 
-However, UEFI can also support MBR in some configurations.
+UEFI commonly uses a GPT disk and loads an EFI boot application from the EFI System Partition (ESP).
+
+However, UEFI can also support MBR disks in certain configurations. MBR and GPT are disk partitioning schemes, not firmware types.
 
 ---
 
 ## 4. What is POST?
 
-**POST (Power-On Self-Test)** is a hardware checking process performed when a computer starts.
+**POST (Power-On Self-Test)** is an initial hardware checking process performed during computer startup.
 
-Its purpose is to check whether essential hardware components are working properly before the operating system loads.
+Its purpose is to identify basic hardware problems before the system continues with the boot process.
+
+POST is performed by the system firmware during startup.
 
 ### Components Checked During POST
 
-- CPU
-- RAM
-- Motherboard
-- Basic display hardware
-- Keyboard and other essential devices (depending on firmware and configuration)
+Depending on the computer and firmware, POST may check:
+
+- CPU initialization.
+- RAM availability and basic operation.
+- Motherboard and chipset initialization.
+- Basic graphics/display hardware.
+- Essential connected hardware and controllers.
+
+The exact checks depend on the motherboard, firmware and hardware configuration.
 
 ### How POST Works
 
-1. Computer receives power.
-2. Firmware starts executing.
-3. Essential hardware is initialized.
-4. Basic hardware checks are performed.
-5. If checks pass, the boot process continues.
-6. If a serious problem is detected, the computer may display an error, beep code, or diagnostic LED.
+1. The computer receives power.
+2. The CPU begins executing firmware instructions.
+3. Firmware initializes essential hardware.
+4. POST performs basic hardware checks.
+5. If the required checks pass, startup continues.
+6. If a serious issue is detected, the system may display an error, beep code or diagnostic LED.
 
 ### POST Failure Examples
 
 | Problem | Possible Indication |
 |---|---|
-| RAM problem | Memory error or beep code |
+| RAM problem | Memory error, beep code or diagnostic LED |
 | CPU problem | CPU diagnostic LED or startup failure |
-| Display problem | No display |
+| Display problem | No display or graphics-related warning |
+| Motherboard problem | Diagnostic LED or failure to complete startup |
 | Keyboard problem | Keyboard-related startup warning on some systems |
 
-**Note:** Beep codes and diagnostic lights depend on the motherboard manufacturer and model.
+**Note:** Beep codes, diagnostic LEDs and error messages vary by manufacturer and motherboard model.
+
+### Why is POST Important?
+
+POST helps identify hardware-related startup problems before the operating system loads. It is useful when troubleshooting computers that power on but fail to start normally.
 
 ---
 
 ## 5. Complete Computer Boot Process
 
-The boot process is the sequence of steps a computer follows from power-on until the operating system becomes ready.
+The boot process is the sequence of operations a computer performs from power-on until the operating system becomes ready.
 
 ### Boot Process Steps
 
@@ -121,104 +156,117 @@ The boot process is the sequence of steps a computer follows from power-on until
 
 The power supply provides the required electrical power to the computer components.
 
-**Step 2 — Firmware Starts**
+**Step 2 — CPU Starts Execution**
 
-BIOS or UEFI firmware begins executing its startup instructions.
+The CPU begins executing instructions from the system's firmware startup location.
 
-**Step 3 — Hardware Initialization**
+**Step 3 — Firmware Initialization**
 
-Firmware initializes essential hardware components.
+BIOS or UEFI initializes essential hardware and prepares the system for startup.
 
 **Step 4 — POST**
 
-The firmware performs basic hardware checks.
+The firmware performs initial hardware checks.
 
 **Step 5 — Boot Device Selection**
 
-Firmware identifies a bootable device according to the configured boot order.
+The firmware identifies a bootable device according to the configured boot order or boot entries.
 
 **Step 6 — Bootloader Starts**
 
-The firmware starts the appropriate bootloader.
+The firmware transfers control to the appropriate boot code or boot application.
 
 **Step 7 — Operating System Loads**
 
-The bootloader starts loading the operating system kernel and required components.
+The bootloader loads or starts the operating system kernel and required components.
 
-**Step 8 — Login Screen**
+**Step 8 — Operating System Initialization**
 
-The operating system completes startup and displays the login screen.
+The operating system initializes services, drivers and other required components.
+
+**Step 9 — Login Screen**
+
+The operating system completes startup and displays the login screen or desktop.
 
 ### Boot Process Diagram
 
 ```text
-       Computer Power On
-               |
-               v
-       Power Supply Starts
-               |
-               v
-        BIOS / UEFI Starts
-               |
-               v
+          Computer Power On
+                  |
+                  v
+          CPU Starts Execution
+                  |
+                  v
+          BIOS / UEFI Starts
+                  |
+                  v
         Hardware Initialization
-               |
-               v
-              POST
-               |
-               v
-       Boot Device Selection
-               |
-               v
-           Bootloader
-               |
-               v
-       Operating System Loads
-               |
-               v
-          Login Screen
+                  |
+                  v
+                 POST
+                  |
+                  v
+        Boot Device Selection
+                  |
+                  v
+              Bootloader
+                  |
+                  v
+        Operating System Loads
+                  |
+                  v
+       Services and Drivers Start
+                  |
+                  v
+            Login Screen
 ```
 
-### Why Is This Important for Network Engineers?
+**Important:** The exact boot sequence differs between Legacy BIOS and UEFI systems. This diagram represents a simplified general startup process.
 
-Network engineers may troubleshoot computers and servers that cannot start because of:
+### Why is the Boot Process Important for Network Engineers?
+
+Network engineers may need to troubleshoot computers, servers and networking equipment that fail to start.
+
+Common problems include:
 
 - Incorrect boot order.
 - Missing boot devices.
 - Firmware configuration problems.
-- Storage failures.
+- Storage device failures.
 - Operating system bootloader errors.
+- Network boot configuration problems.
 
 ---
 
-## 6. Boot Modes: MBR and GPT
+## 6. MBR and GPT Partitioning
 
-MBR and GPT are partitioning methods used to organize storage devices.
+MBR and GPT are disk partitioning schemes used to organize storage devices.
 
-They define how a disk's partitions are structured.
+They define how partitions are structured and how information about those partitions is stored.
 
-### 1. MBR (Master Boot Record)
+### 6.1 MBR (Master Boot Record)
 
-MBR is an older disk partitioning method.
+MBR is an older disk partitioning scheme.
 
-**Main Features:**
+### Main Features
 
-- Supports up to four primary partitions.
-- Supports larger partition arrangements through extended and logical partitions.
-- Commonly supports disks up to approximately 2 TB with standard 512-byte logical sectors.
-- Commonly used with Legacy BIOS boot mode.
+1. Supports up to four primary partition entries.
+2. Extended and logical partitions can be used to create additional partitions.
+3. Commonly supports disks up to approximately 2 TB with standard 512-byte logical sectors.
+4. Commonly used with Legacy BIOS boot mode.
+5. Stores its primary partition information in the disk's MBR sector.
 
-### 2. GPT (GUID Partition Table)
+### 6.2 GPT (GUID Partition Table)
 
-GPT is a modern disk partitioning method.
+GPT is a modern disk partitioning scheme.
 
-**Main Features:**
+### Main Features
 
-- Supports very large storage devices.
-- Supports many partitions, depending on the operating system.
-- Stores backup partition information.
-- Uses partition integrity checks.
-- Commonly used with UEFI boot mode.
+1. Supports very large storage devices.
+2. Supports multiple partitions; the actual limit depends on the operating system and implementation.
+3. Maintains backup partition information.
+4. Uses CRC checks to help detect corruption in partition structures.
+5. Commonly used with UEFI boot mode.
 
 ### MBR vs GPT
 
@@ -226,10 +274,19 @@ GPT is a modern disk partitioning method.
 |---|---|---|
 | Full Form | Master Boot Record | GUID Partition Table |
 | Technology | Older | Modern |
-| Partition Limit | Four primary partitions | Usually many partitions |
-| Disk Size | Commonly up to about 2 TB | Supports very large disks |
-| Backup Partition Data | No standard backup copy | Backup partition information |
+| Partition Limit | Four primary partition entries | Usually many partitions |
+| Disk Size | Commonly up to about 2 TB with 512-byte logical sectors | Supports very large disks |
+| Backup Partition Data | No equivalent backup partition table | Stores backup partition information |
+| Data Integrity | Limited partition structure checks | Uses CRC checks |
 | Common Boot Mode | Legacy BIOS | UEFI |
+
+### EFI System Partition (ESP)
+
+The **EFI System Partition (ESP)** is a special partition used by UEFI systems.
+
+It stores EFI boot applications and related files needed to start operating systems.
+
+For example, a Windows UEFI installation normally uses an EFI System Partition containing Windows Boot Manager files.
 
 ### Relationship Between BIOS, UEFI, MBR and GPT
 
@@ -238,68 +295,96 @@ GPT is a modern disk partitioning method.
 | Legacy BIOS | MBR |
 | UEFI | GPT |
 
-**Important:** These are common configurations, not absolute rules. Some systems support additional combinations.
+**Important:** These are common configurations, not absolute rules. Some systems support additional combinations. Do not confuse firmware mode with disk partition style.
 
 ---
 
 ## 7. BIOS / UEFI Settings
 
-BIOS and UEFI provide configuration options that control how a computer starts and manages certain hardware features.
+BIOS and UEFI provide configuration options that control hardware initialization, security and the computer's boot process.
 
-### Common Settings
+### 7.1 Boot Order
 
-**1. Boot Order**
-
-Controls which device the computer tries to boot from first.
+Boot order controls which device or boot option the firmware tries first.
 
 Examples:
 
-- SSD
-- HDD
-- USB Drive
-- Network Boot (PXE), if supported
+- SSD.
+- HDD.
+- USB drive.
+- Network boot (PXE), if supported.
 
-**2. Secure Boot**
+**Practical Example:** If USB is configured before the internal SSD, the computer may attempt to boot from a connected USB drive first.
 
-A UEFI security feature that helps prevent unauthorized or untrusted boot software from loading.
+### 7.2 Secure Boot
 
-**3. Virtualization Technology**
+Secure Boot is a UEFI security feature that helps prevent unauthorized or untrusted boot software from loading during startup.
 
-Allows supported CPUs and systems to run virtual machines more efficiently.
+It verifies boot components using trusted digital signatures and firmware security policies.
 
-Examples:
+**Purpose:** Helps protect the startup process against certain types of boot-level malware.
 
-- Intel VT-x
-- AMD-V
+### 7.3 Virtualization Technology
 
-**4. TPM (Trusted Platform Module)**
-
-A security feature used for hardware-based security functions, including support for technologies such as BitLocker.
-
-**5. SATA Mode**
-
-Controls how compatible SATA storage devices are presented to the operating system.
+Hardware virtualization allows supported processors to provide features used by virtual machine software.
 
 Examples:
 
-- AHCI
-- RAID
+- Intel VT-x.
+- AMD-V.
 
-**6. System Date and Time**
+**Practical Use:** Virtualization is useful for running virtual machines and network labs using platforms such as VMware and VirtualBox.
 
-Allows configuration of the firmware clock.
+### 7.4 TPM (Trusted Platform Module)
+
+TPM is a security technology that provides hardware-based security functions.
+
+It can support:
+
+- Secure storage of cryptographic keys.
+- Platform integrity measurements.
+- Windows security features.
+- BitLocker-related security operations.
+
+**Important:** TPM is a security component or feature; it is not the same as Secure Boot.
+
+### 7.5 SATA Mode
+
+SATA mode controls how supported SATA storage devices are presented to the operating system.
+
+Common options include:
+
+- AHCI.
+- RAID.
+
+Changing this setting after operating system installation can sometimes cause startup problems if the required drivers or configuration are not available.
+
+### 7.6 System Date and Time
+
+Firmware settings may include system clock configuration.
+
+Incorrect date and time can affect operating system timekeeping and may cause problems with certificates and network authentication.
 
 ### Important Safety Note
 
 Do not change BIOS/UEFI settings without understanding their purpose.
 
-Incorrect settings may prevent the operating system from booting. Before changing settings, record the original values.
+Incorrect settings may prevent the operating system from booting.
+
+Before changing any setting:
+
+1. Record its original value.
+2. Understand why the change is required.
+3. Confirm that the computer supports the selected option.
+4. Save changes only after verification.
 
 ---
 
-## 8. Practical Lab — Check Your BIOS / UEFI
+## 8. Practical Lab — Check Your BIOS / UEFI Information
 
-In this practical, we will check the firmware information of our Windows computer.
+In this practical, we will inspect the firmware information and boot configuration of a Windows computer.
+
+No firmware settings need to be changed.
 
 ### Method 1 — Using System Information
 
@@ -311,7 +396,7 @@ msinfo32
 ```
 
 3. Press Enter.
-4. Find these fields:
+4. Find the following fields:
 
 | Field | Information |
 |---|---|
@@ -319,10 +404,11 @@ msinfo32
 | BIOS Mode | UEFI or Legacy |
 | BaseBoard Manufacturer | Motherboard manufacturer |
 | BaseBoard Product | Motherboard model |
+| Secure Boot State | Secure Boot status, when supported |
 
 ### Method 2 — Using PowerShell
 
-Open PowerShell and run:
+Open PowerShell.
 
 **Check BIOS Information**
 
@@ -355,6 +441,20 @@ Select-Object Number, FriendlyName, PartitionStyle, Size
 
 This command displays the partition style of detected disks, such as GPT or MBR.
 
+### Method 4 — Check Secure Boot Status
+
+On a supported UEFI Windows system, run:
+
+```powershell
+Confirm-SecureBootUEFI
+```
+
+Possible results:
+
+- `True`: Secure Boot is enabled.
+- `False`: Secure Boot is disabled.
+- An error may appear if the system does not support this command or is running in Legacy BIOS mode.
+
 ### Practical Record
 
 | Information | Your Result |
@@ -363,17 +463,18 @@ This command displays the partition style of detected disks, such as GPT or MBR.
 | BIOS Version | |
 | BIOS Mode | |
 | Motherboard Model | |
-| Disk Partition Style | |
+| Secure Boot State | |
+| Windows Disk Partition Style | |
 
-**Note:** A computer may have multiple disks with different partition styles. Check the disk containing Windows when investigating its boot configuration.
+**Note:** A computer may contain multiple disks with different partition styles. Identify the disk containing Windows when investigating its boot configuration.
 
 ---
 
-## 9. Common Boot Problems
+## 9. Common Boot Problems and Troubleshooting
 
 Boot problems occur when a computer cannot complete its startup process.
 
-### 1. No Bootable Device Found
+### 9.1 No Bootable Device Found
 
 **Possible Causes:**
 
@@ -381,15 +482,17 @@ Boot problems occur when a computer cannot complete its startup process.
 - Incorrect boot order.
 - Missing operating system.
 - Damaged bootloader.
+- Incorrect firmware boot configuration.
 
-**Solution:**
+**Troubleshooting:**
 
-- Check whether the storage device is detected in firmware settings.
-- Verify the boot order.
-- Check storage connections.
-- Use Windows recovery tools if required.
+1. Check whether the storage device is detected in BIOS/UEFI.
+2. Verify the configured boot order.
+3. Check storage connections if the device is not detected.
+4. Confirm the firmware boot mode.
+5. Use operating system recovery tools if required.
 
-### 2. Computer Turns On but No Display
+### 9.2 Computer Turns On but No Display
 
 **Possible Causes:**
 
@@ -398,13 +501,14 @@ Boot problems occur when a computer cannot complete its startup process.
 - Graphics hardware problem.
 - Motherboard issue.
 
-**Solution:**
+**Troubleshooting:**
 
-- Check the monitor and display cable.
-- Check diagnostic LEDs or beep codes.
-- If comfortable and safe, inspect RAM connections with the computer powered off and unplugged.
+1. Check the monitor power and display cable.
+2. Check diagnostic LEDs or beep codes.
+3. Verify the display connection.
+4. If comfortable and safe, inspect RAM connections with the computer powered off and unplugged.
 
-### 3. Computer Restarts Repeatedly
+### 9.3 Computer Restarts Repeatedly
 
 **Possible Causes:**
 
@@ -413,34 +517,36 @@ Boot problems occur when a computer cannot complete its startup process.
 - Overheating.
 - Operating system startup failure.
 
-**Solution:**
+**Troubleshooting:**
 
-- Check hardware diagnostic indicators.
-- Check cooling and power connections.
-- Use Windows recovery options when appropriate.
+1. Check hardware diagnostic indicators.
+2. Check cooling and power connections.
+3. Review recent hardware or software changes.
+4. Use Windows recovery options when appropriate.
 
-### 4. Incorrect Boot Order
+### 9.4 Incorrect Boot Order
 
 **Problem:** The computer tries to start from the wrong device.
 
-**Solution:**
+**Troubleshooting:**
 
-- Open BIOS/UEFI setup.
-- Check the boot order.
-- Select the correct Windows boot option or system drive.
-- Save changes only after confirming the correct settings.
+1. Open BIOS/UEFI setup.
+2. Check the boot order.
+3. Select the correct Windows Boot Manager or system drive.
+4. Save changes only after confirming the correct configuration.
 
-### 5. UEFI and Legacy Boot Mode Mismatch
+### 9.5 UEFI and Legacy Boot Mode Mismatch
 
-**Problem:** The firmware boot mode may not match the installed operating system's boot configuration.
+**Problem:** The firmware boot mode does not match the installed operating system's boot configuration.
 
-**Solution:**
+**Troubleshooting:**
 
-- Check the current BIOS Mode in System Information.
-- Check the Windows disk partition style.
-- Avoid switching Legacy/UEFI settings without checking the installation configuration.
+1. Check BIOS Mode in System Information.
+2. Check the Windows disk partition style.
+3. Confirm the installation's original boot configuration.
+4. Avoid switching Legacy/UEFI settings without understanding the consequences.
 
-### 6. Windows Bootloader Problem
+### 9.6 Windows Bootloader Problem
 
 **Possible Causes:**
 
@@ -448,11 +554,12 @@ Boot problems occur when a computer cannot complete its startup process.
 - Failed system update.
 - Damaged system partition.
 
-**Solution:**
+**Troubleshooting:**
 
-- Use Windows Recovery Environment.
-- Try Startup Repair.
-- Use appropriate recovery tools and backups.
+1. Open Windows Recovery Environment.
+2. Try Startup Repair.
+3. Use appropriate recovery tools.
+4. Restore from a backup if required.
 
 **Important:** Do not format the system disk or change partition settings without securing important data.
 
@@ -460,19 +567,53 @@ Boot problems occur when a computer cannot complete its startup process.
 
 ## 10. Quick Revision
 
-- BIOS is traditional motherboard firmware.
-- UEFI is the modern firmware interface used by most modern computers.
-- POST checks essential hardware during startup.
-- The boot process starts with power-on and ends when the operating system becomes ready.
-- MBR and GPT are disk partitioning methods.
-- UEFI commonly works with GPT.
-- Secure Boot is a UEFI security feature.
-- Boot order controls which device is checked first.
-- `msinfo32` displays BIOS mode and firmware information.
-- PowerShell can display firmware and disk partition information.
+| Topic | Key Point |
+|---|---|
+| BIOS | Traditional motherboard firmware |
+| UEFI | Modern firmware interface |
+| POST | Initial hardware checking process |
+| Bootloader | Starts the operating system loading process |
+| Boot Order | Determines which boot option is tried first |
+| MBR | Older disk partitioning scheme |
+| GPT | Modern disk partitioning scheme |
+| ESP | Stores UEFI boot applications |
+| Secure Boot | Helps prevent unauthorized boot software |
+| TPM | Provides hardware-based security functions |
+| Virtualization | Supports virtual machine operation |
+| AHCI | SATA storage interface mode |
+| `msinfo32` | Displays system and firmware information |
 
 ---
 
-**Previous Lesson:** [Lesson 06 — HDD and SSD](06-HDD-and-SSD-Storage-Devices.md)
+## 11. Knowledge Check
 
-**Next Lesson:** Lesson 08 — To Be Announced
+1. What is BIOS, and what is its purpose?
+2. What does UEFI stand for?
+3. What are the main differences between BIOS and UEFI?
+4. What is POST, and why is it important?
+5. What happens after POST completes successfully?
+6. What is the role of a bootloader?
+7. What is the difference between MBR and GPT?
+8. What is the purpose of the EFI System Partition?
+9. What is Secure Boot?
+10. What is the purpose of TPM?
+11. Why should BIOS/UEFI settings be changed carefully?
+12. Which Windows command can display BIOS Mode?
+13. Which PowerShell command displays disk partition style?
+14. What could cause a No Bootable Device error?
+
+---
+
+## 12. Learning Method
+
+**Learn → Understand → Verify → Troubleshoot → Document → Publish**
+
+First understand the firmware and boot process. Then inspect your own computer's firmware information using Windows tools.
+
+Do not change firmware settings during this introductory practical.
+
+---
+
+**Previous Lesson:** [06 — HDD and SSD](06-HDD-and-SSD-(Storage Devices).md)
+
+**Next Lesson:** [08 — Drivers and Device Management](08-Drivers-and-Device-Management.md)
