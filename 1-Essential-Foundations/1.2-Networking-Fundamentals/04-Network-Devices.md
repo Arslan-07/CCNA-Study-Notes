@@ -1,5 +1,5 @@
 
-# Lesson 19 — Network Devices
+# Lesson 04 — Network Devices
 
 ## 1. What are Network Devices?
 
