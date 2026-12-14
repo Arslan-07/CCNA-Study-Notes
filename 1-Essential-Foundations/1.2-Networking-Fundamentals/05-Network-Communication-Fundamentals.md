@@ -1,5 +1,5 @@
 
-# Lesson 20 — Network Communication Fundamentals
+# Lesson 05 — Network Communication Fundamentals
 
 ## 1. What is Network Communication?
 
