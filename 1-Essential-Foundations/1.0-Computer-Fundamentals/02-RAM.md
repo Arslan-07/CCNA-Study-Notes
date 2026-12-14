@@ -1,59 +1,60 @@
-
-# LESSON 02 — RAM (Random Access Memory)
+# Lesson 02 — RAM (Random Access Memory)
 
 **Section:** Computer Hardware Fundamentals
 
 ---
 
-## 1. What is RAM?
+## 1. What Is RAM?
 
 RAM stands for **Random Access Memory**. It is the computer's main working memory. It temporarily holds data and program instructions that the CPU needs while applications are running.
 
-RAM gives the CPU quick access to active information. It is **volatile memory**, which means its contents are normally lost when the computer is powered off.
+RAM provides fast access to active information. It is **volatile memory**, which means its contents are normally lost when the computer is powered off.
 
 ### Simple Example
 
-When you open a web browser, the operating system loads the required parts of the application from storage into RAM. The CPU then accesses the instructions and data it needs while the browser runs.
+When you open a web browser, the operating system loads the required application data from storage into RAM. The CPU can then access the instructions and data it needs while the browser is running.
 
 ---
 
 ## 2. How Does RAM Work?
 
-RAM works as temporary working space for the computer. When an application is opened, the operating system loads the required program data from long-term storage into RAM. The CPU can then access the required instructions and data through the memory system.
+RAM works as temporary working space for a computer. When an application is opened, the operating system loads the required program data from long-term storage into RAM.
+
+The CPU accesses the required instructions and data through the computer's memory hierarchy, which includes CPU registers, cache and main memory.
 
 ### Basic Working Process
 
-1. **Application launch:** You open an application.
-2. **Data loading:** The operating system loads the required application data from an SSD or HDD into RAM.
-3. **CPU access:** The CPU retrieves the instructions and data it needs through the memory hierarchy.
+1. **Application Launch:** You open an application.
+2. **Data Loading:** The operating system loads the required application data from an SSD or HDD into RAM.
+3. **CPU Access:** The CPU retrieves the required instructions and data through the memory system.
 4. **Processing:** The CPU executes instructions and performs the required operations.
-5. **Active data:** RAM continues to hold data that the application needs while it is running.
+5. **Active Data:** RAM continues to hold data that applications need while they are running.
 
 ### How CPU, RAM and Storage Work Together
 
-The following simplified flow shows how these components work together:
+The following diagram shows a simplified relationship between these components:
 
 ```text
-+-------------------------+
-|     STORAGE (SSD/HDD)   |
-|  Applications and Files |
-+-------------------------+
-            |
-            | Required data is loaded
-            v
-+-------------------------+
-|          RAM            |
-|  Active Data and        |
-|  Instructions           |
-+-------------------------+
-            |
-            | CPU accesses required data
-            v
-+-------------------------+
-|          CPU            |
-|  Executes Instructions  |
-|  and Processes Data     |
-+-------------------------+
++---------------------------+
+|      STORAGE (SSD/HDD)    |
+|   Applications and Files  |
++---------------------------+
+              |
+              | Required data is loaded
+              v
++---------------------------+
+|           RAM             |
+|    Active Data and        |
+|    Instructions           |
++---------------------------+
+              |
+              | CPU accesses required data
+              v
++---------------------------+
+|           CPU             |
+|   Executes Instructions   |
+|   and Processes Data      |
++---------------------------+
 ```
 
 ### Example — Opening a Web Browser
@@ -61,28 +62,79 @@ The following simplified flow shows how these components work together:
 | Step | What Happens |
 |---|---|
 | 1. Open | You click the browser icon. |
-| 2. Load | The operating system loads required data from storage into RAM. |
+| 2. Load | The operating system loads the required application data from storage into RAM. |
 | 3. Access | The CPU accesses the required instructions and data. |
 | 4. Run | The browser starts and displays its interface. |
 | 5. Continue | RAM holds active browser data while you use it. |
 
-**Important:** RAM stores data; it does not perform the processing. The CPU performs the actual instruction execution.
+**Important:** RAM stores data temporarily; it does not perform instruction execution. The CPU performs the actual processing.
 
 ---
 
-## 5. RAM vs Storage
+## 3. Types of RAM
 
-RAM and storage both hold data, but they have different purposes. RAM provides temporary working space for active tasks, while storage keeps files and applications for long-term use.
+RAM is available in different types. Two important categories are **SRAM** and **DRAM**.
 
-### Comparison: RAM vs Storage
+### 3.1 Static RAM (SRAM)
+
+SRAM stands for **Static Random Access Memory**.
+
+- Stores data using electronic circuits called flip-flops.
+- Does not require periodic refreshing while power is supplied.
+- Is generally faster and more expensive than DRAM.
+- Commonly used for CPU cache memory.
+
+### 3.2 Dynamic RAM (DRAM)
+
+DRAM stands for **Dynamic Random Access Memory**.
+
+- Stores data using capacitors and transistors.
+- Requires periodic refreshing to retain stored data.
+- Is generally less expensive and available in higher capacities than SRAM.
+- Commonly used as a computer's main system memory.
+
+### SRAM vs DRAM
+
+| Feature | SRAM | DRAM |
+|---|---|---|
+| Full Form | Static RAM | Dynamic RAM |
+| Storage Method | Flip-flop circuits | Capacitors and transistors |
+| Refreshing | Not periodically required | Periodically required |
+| Speed | Generally faster | Generally slower |
+| Cost | More expensive | Less expensive |
+| Common Use | CPU cache | Main system memory |
+
+### What Are DDR4 and DDR5?
+
+DDR stands for **Double Data Rate**. DDR memory is a type of SDRAM (Synchronous Dynamic Random Access Memory).
+
+Common generations include:
+
+- DDR3
+- DDR4
+- DDR5
+
+DDR4 and DDR5 are different memory generations with differences in performance, capacity and electrical characteristics. They are not interchangeable in ordinary motherboard memory slots.
+
+**Important:** SRAM and DRAM describe memory technologies, while DDR4 and DDR5 identify generations of synchronous DRAM used in system memory.
+
+---
+
+## 4. RAM vs Storage
+
+RAM and storage both hold data, but they serve different purposes.
+
+RAM provides temporary working space for active tasks, while storage keeps files and applications for long-term use.
+
+### Comparison — RAM vs Storage
 
 | Feature | RAM | Storage |
 |---|---|---|
 | Purpose | Holds active data temporarily | Keeps files and applications long-term |
 | Volatility | Volatile | Non-volatile |
-| Power off | Contents are normally lost | Data is retained |
+| Power Off | Contents are normally lost | Data is retained |
 | Speed | Generally faster to access | Generally slower than RAM |
-| Typical capacity | Usually smaller | Usually larger |
+| Typical Capacity | Usually smaller | Usually larger |
 | Examples | DDR4, DDR5 memory | SSD, HDD |
 
 ### Real-World Example
@@ -100,25 +152,27 @@ Imagine that you are editing a document in Microsoft Word:
 
 ---
 
-## 6. Why Is RAM Important?
+## 5. Why Is RAM Important?
 
-RAM is important because it keeps active data readily available to the CPU. Having enough RAM helps the operating system and applications work smoothly, especially when several programs are open.
+RAM is important because it keeps active data readily available to the CPU.
+
+Having sufficient RAM helps the operating system and applications work smoothly, especially when several programs are open.
 
 ### Main Reasons RAM Is Important
 
-1. **Faster access to active data:** RAM allows the CPU to access currently needed data more quickly than retrieving it repeatedly from long-term storage.
-2. **Multitasking:** RAM provides working space for multiple applications that are running at the same time.
-3. **System responsiveness:** Sufficient RAM helps reduce delays when switching between applications and performing everyday tasks.
-4. **Support for demanding workloads:** Tools such as virtual machines, databases, development environments and network simulators can require significant memory.
-5. **Efficient application operation:** RAM keeps the data and instructions needed by active applications available while they run.
+1. **Faster Access to Active Data:** RAM allows the CPU to access currently needed information more quickly than repeatedly retrieving it from long-term storage.
+2. **Multitasking:** RAM provides working space for multiple applications running at the same time.
+3. **System Responsiveness:** Sufficient RAM helps reduce delays when switching between applications and performing everyday tasks.
+4. **Support for Demanding Workloads:** Virtual machines, databases, development environments and network simulators can require significant memory.
+5. **Efficient Application Operation:** RAM holds the data and instructions needed by active applications.
 
 ### Example — Network Engineer's Workstation
 
-A Network Engineer may use:
+A Network Engineer may use several applications simultaneously:
 
 - Cisco Packet Tracer
 - A web browser
-- VS Code
+- Visual Studio Code
 - Documentation tools
 - Virtual machines
 
@@ -126,38 +180,94 @@ Each running application uses system memory. If available RAM is insufficient, t
 
 ### What Happens When RAM Is Insufficient?
 
-When physical RAM becomes limited, the operating system may use part of the storage drive as **virtual memory**. In Windows, this is managed through a paging file.
+When physical RAM becomes limited, the operating system may use part of the storage drive as **virtual memory**.
+
+In Windows, virtual memory is managed through mechanisms that include a paging file.
 
 Because SSDs and HDDs are generally slower than physical RAM, heavy paging can reduce system performance.
 
-**Important Note:** Virtual memory helps manage memory pressure, but it is not a complete replacement for physical RAM.
+**Important:** Virtual memory helps the operating system manage memory demands, but it is not a complete replacement for physical RAM.
 
 ---
 
-## Quick Revision
+## 6. Practical — Check Your Computer's RAM
+
+You can inspect installed memory information using Windows.
+
+### Method 1 — Task Manager
+
+1. Press `Ctrl + Shift + Esc`.
+2. Open the **Performance** tab.
+3. Select **Memory**.
+4. Review the following information:
+   - Total installed memory
+   - Memory currently in use
+   - Available memory
+   - Memory speed
+   - Number of memory slots used (when reported)
+   - Hardware reserved memory
+
+### Method 2 — PowerShell
+
+Open PowerShell and execute:
+
+```powershell
+Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, Capacity, Speed, ConfiguredClockSpeed, PartNumber
+```
+
+### Understanding the Output
+
+| Property | Meaning |
+|---|---|
+| Manufacturer | Memory module manufacturer |
+| Capacity | Capacity of an individual memory module, in bytes |
+| Speed | Reported memory speed in MHz |
+| ConfiguredClockSpeed | Configured memory clock speed in MHz, when reported |
+| PartNumber | Memory module model or part number |
+
+### Method 3 — Check Total Installed RAM
+
+Execute:
+
+```powershell
+Get-CimInstance Win32_ComputerSystem | Select-Object @{Name="TotalRAM_GB";Expression={[math]::Round($_.TotalPhysicalMemory / 1GB, 2)}}
+```
+
+This command displays the total physical memory reported by Windows in gigabytes.
+
+**Note:** Available memory and usable memory may differ from the installed physical capacity because some memory can be reserved for hardware or system use.
+
+---
+
+## 7. Quick Revision
 
 | Topic | Key Point |
 |---|---|
 | RAM | Temporary working memory used by active applications. |
-| Volatile | RAM normally loses its contents when power is off. |
+| Volatile Memory | RAM normally loses its contents when power is off. |
 | Working Process | Application data is loaded from storage into RAM for CPU access. |
+| SRAM | Fast memory commonly used for CPU cache. |
+| DRAM | Memory commonly used as main system RAM. |
+| DDR4/DDR5 | Generations of synchronous DRAM. |
 | RAM vs Storage | RAM is temporary; storage keeps data long-term. |
 | Multitasking | RAM provides working space for multiple active applications. |
 | Insufficient RAM | Can cause slow performance and increased paging. |
-| Virtual Memory | Uses storage space to support memory management. |
+| Virtual Memory | Uses storage-backed mechanisms to support memory management. |
 
 ---
 
-## Knowledge Check
+## 8. Knowledge Check
 
 1. What is the main purpose of RAM?
-2. What happens to the contents of RAM when the computer is powered off?
+2. What happens to the contents of RAM when a computer is powered off?
 3. What is the main difference between RAM and storage?
-4. Why can insufficient RAM make a computer slow?
-5. Why might a Network Engineer need sufficient RAM when using virtual machines?
+4. What is the difference between SRAM and DRAM?
+5. Why can insufficient RAM make a computer slow?
+6. Why might a Network Engineer need sufficient RAM when using virtual machines?
+7. What is the difference between DDR4 and DDR5?
 
 ---
 
 **Learning Method:** Learn → Understand → Verify → Document → Publish
 
-**Next Lesson:** ROM (Read-Only Memory)
+**Next Lesson:** Lesson 03 — ROM (Read-Only Memory)
