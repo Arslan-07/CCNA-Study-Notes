@@ -1,5 +1,5 @@
 
-# Lesson 22 — TCP/IP Model (Architecture, Layers & Protocols)
+# Lesson 07 — TCP/IP Model (Architecture, Layers & Protocols)
 
 ## 1. Introduction to TCP/IP Model
 
