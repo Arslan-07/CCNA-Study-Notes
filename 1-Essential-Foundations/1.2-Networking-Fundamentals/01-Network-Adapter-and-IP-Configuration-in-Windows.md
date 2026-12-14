@@ -1,4 +1,4 @@
-# Lesson 16 --- Network Adapter & IP Configuration in Windows
+# Lesson 01 --- Network Adapter & IP Configuration in Windows
 
 > **Learning approach:** Revise concepts already introduced in earlier
 > lessons, then focus on configuring, inspecting, and troubleshooting a
