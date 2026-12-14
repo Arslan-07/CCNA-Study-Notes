@@ -1,6 +1,6 @@
 
 
-# Lesson 18 — Network Topologies
+# Lesson 03 — Network Topologies
 
 ## 1. What is Network Topology?
 
