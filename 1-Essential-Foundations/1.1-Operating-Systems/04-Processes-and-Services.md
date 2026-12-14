@@ -1,17 +1,20 @@
-# Lesson 04 — Processes & Services
+# Lesson 04 — Processes and Services
 
-## 1. What is a Process?
+**Section:** Operating-Systems
 
-A **Process** is a program that is currently running on a computer.
+## 1. What Is a Process?
 
-When you open an application, the operating system creates a process to execute that program.
+A **process** is an instance of a program that is currently executing on a computer.
 
-A process uses system resources such as:
+When a user opens an application, the operating system creates and manages a process to execute its instructions.
 
-- CPU
+A process may use system resources such as:
+
+- CPU processing time
 - RAM
-- Storage
 - Network resources
+- Input/output operations
+- Access to files and other system resources
 
 ### Examples of Processes
 
@@ -20,13 +23,11 @@ A process uses system resources such as:
 - Cisco Packet Tracer
 - Windows Explorer
 - PowerShell
-- Antivirus software
+- Antivirus applications
 
-### How to Identify a Process?
+### What Is a Process ID (PID)?
 
-Every running process has a unique **Process ID (PID)**.
-
-PID helps the operating system identify and manage individual processes.
+Every process running in Windows is assigned a **Process ID (PID)**. The PID helps the operating system and administrators identify and manage individual processes.
 
 Example:
 
@@ -37,22 +38,22 @@ Example:
 | notepad.exe | 3100 |
 | powershell.exe | 4200 |
 
-*These PIDs are examples only; actual values change on each system.*
+*These PIDs are illustrative examples. Actual values change between systems and sessions.*
 
 ---
 
 ## 2. How Does a Process Work?
 
-When a user opens an application, the operating system creates and manages a process.
+When a user launches an application, the operating system creates a process and manages its execution.
 
-### Process Working Steps
+### Process Execution Steps
 
-1. **Program Launch:** User opens an application.
-2. **Process Creation:** OS creates a new process.
-3. **Memory Allocation:** OS provides the required memory.
-4. **CPU Scheduling:** OS schedules CPU time for the process.
-5. **Execution:** CPU executes the program instructions.
-6. **Process Termination:** Process ends when the application closes or is terminated.
+1. **Program Launch:** The user opens an application.
+2. **Process Creation:** The operating system creates a process.
+3. **Resource Allocation:** The OS provides the required memory and other resources.
+4. **CPU Scheduling:** The OS schedules the process to receive CPU time.
+5. **Execution:** The CPU executes the program's instructions.
+6. **Process Termination:** The process ends when its execution finishes or it is terminated.
 
 ### Process Working Diagram
 
@@ -63,7 +64,7 @@ When a user opens an application, the operating system creates and manages a pro
           Process Created
                  |
                  v
-          Memory Allocated
+        Resources Allocated
                  |
                  v
            CPU Scheduling
@@ -72,132 +73,153 @@ When a user opens an application, the operating system creates and manages a pro
           Program Executes
                  |
                  v
-          Process Terminates
+         Process Terminates
 ```
 
 ### Process States
 
-A process can move through different states during its lifetime.
+During its lifetime, a process can move through different execution states.
 
 | State | Meaning |
 |---|---|
-| New | Process is being created |
-| Ready | Waiting for CPU time |
-| Running | Currently executing on the CPU |
-| Waiting / Blocked | Waiting for an event or resource |
-| Terminated | Process has finished or stopped |
+| New | The process is being created. |
+| Ready | The process is ready to execute but waiting for CPU time. |
+| Running | The process is currently executing on a CPU. |
+| Waiting / Blocked | The process is waiting for an event or resource, such as I/O completion. |
+| Terminated | The process has finished or has been stopped. |
 
-**Important:** Modern operating systems may use more detailed process states, but these are the basic concepts.
+**Important:** These are the basic process states. Modern operating systems may use additional states, such as suspended, to manage processes more precisely.
 
-### Example
+### Practical Example: Opening Google Chrome
 
 When you open Google Chrome:
 
-- Windows creates Chrome processes.
-- Memory is allocated.
-- CPU executes Chrome instructions.
-- Chrome may use the network to load websites.
-- When Chrome is closed, its processes normally terminate, although some background processes may remain.
+- Windows starts one or more Chrome processes.
+- The processes receive memory and other resources.
+- The CPU executes Chrome's instructions.
+- Chrome communicates over the network when loading websites.
+- When Chrome closes, its processes normally terminate, although some background processes may remain.
+
+**Remember:** One application does not always mean one process. Modern applications can use multiple processes for separate tasks, tabs, extensions or other components.
 
 ---
 
-## 3. What is a Service?
+## 3. What Is a Service?
 
-A **Service** is a program that runs in the background to provide specific functions to the operating system or other applications.
+A **service** is a software component designed to provide a specific function to the operating system or other applications, usually in the background.
 
-Services usually work without requiring direct user interaction.
+Services generally operate without requiring direct user interaction.
 
 ### Examples of Windows Services
 
 | Service | Purpose |
 |---|---|
-| DHCP Client | Helps obtain IP configuration from a DHCP server |
-| DNS Client | Maintains DNS-related information and caching |
-| Windows Update | Manages Windows updates |
-| Print Spooler | Manages printing tasks |
-| Windows Defender Antivirus Service | Provides antivirus protection |
-| Remote Procedure Call (RPC) | Supports communication between software components |
+| DHCP Client | Helps obtain and maintain IP configuration from DHCP servers. |
+| DNS Client | Maintains DNS-related information and caching. |
+| Windows Update | Manages Windows update operations. |
+| Print Spooler | Manages printing tasks and print queues. |
+| Microsoft Defender Antivirus Service | Provides antivirus and security functions. |
+| Remote Procedure Call (RPC) | Supports communication between software components. |
 
-### How Does a Service Work?
+### How Does a Windows Service Work?
 
 1. Windows starts or receives a request to start a service.
 2. The Service Control Manager manages the service.
 3. The service runs in the background.
-4. Applications or the OS use its functionality.
-5. The service stops when it is no longer needed or when an authorized action stops it.
+4. Applications or operating system components use its functionality.
+5. The service stops when an authorized action or system operation stops it.
 
 ### Service Working Diagram
 
 ```text
-          Windows OS
-               |
-               v
-     Service Control Manager
-               |
-               v
-        Background Service
-               |
-       +-------+-------+
-       |               |
-       v               v
-   Applications    OS Functions
+             Windows OS
+                 |
+                 v
+      Service Control Manager
+                 |
+                 v
+         Background Service
+                 |
+          +------+------+
+          |             |
+          v             v
+     Applications   OS Functions
 ```
 
-### What is Service Control Manager?
+### What Is Service Control Manager (SCM)?
 
-The **Service Control Manager (SCM)** is a Windows component responsible for managing services.
+The **Service Control Manager (SCM)** is a Windows component responsible for managing system services.
 
-It can:
+Its responsibilities include:
 
-- Start services.
-- Stop services.
-- Pause or continue supported services.
-- Manage service startup settings.
-- Monitor service status.
+- Starting services.
+- Stopping services.
+- Pausing and continuing supported services.
+- Managing service startup configurations.
+- Tracking service status.
+- Handling service dependencies.
+
+Windows administrators can manage services through the Services management console or PowerShell.
+
+**Remember:** A service is a background software function, while a process is an executing instance of a program. A service runs through a process, and multiple services can sometimes share one process.
 
 ---
 
 ## 4. Process vs Service
 
-A process and a service are related, but they are not exactly the same.
+Processes and services are related, but they are not the same thing.
 
-A service is software that provides a background function. When running, it executes through one or more processes.
+A process describes a running instance of a program. A service describes a background function managed by the operating system.
 
 ### Comparison Table
 
 | Process | Service |
 |---|---|
-| A running instance of a program | A background function managed by the OS |
-| Can be started by a user or system | Usually managed by the operating system |
-| May have a visible interface | Usually works without a visible interface |
-| Can be temporary or long-running | Often designed to run in the background |
-| Example: Notepad | Example: DHCP Client |
+| An executing instance of a program. | A background software function managed by the OS. |
+| Can be started by a user or the system. | Usually managed by the operating system. |
+| May have a visible user interface. | Usually operates without a visible interface. |
+| Can be temporary or long-running. | Often designed for background operation. |
+| Identified using a PID. | Identified by a service name and managed status. |
+| Example: Notepad process. | Example: DHCP Client service. |
 
-### Simple Example
+### Practical Example
 
-When you open Notepad:
+**Notepad Process**
 
+- The user opens Notepad.
 - Windows creates a Notepad process.
 - The process uses CPU and RAM.
-- When you close Notepad, its process normally ends.
+- When Notepad closes, its process normally terminates.
 
-When Windows runs the DHCP Client service:
+**DHCP Client Service**
 
-- The service works in the background.
-- It helps the computer obtain IP configuration from a DHCP server.
-- It can operate without the user opening a visible application.
+- Windows runs the DHCP Client service in the background.
+- It helps the computer obtain and maintain network configuration through DHCP.
+- It works without requiring the user to open a visible application.
 
-**Important:** Not every process is a service. A service also runs through a process, but multiple services can sometimes share one process.
+### Can Multiple Services Share One Process?
+
+Yes. Windows can host multiple services inside a shared process, such as a `svchost.exe` process.
+
+Some services also run in their own processes.
+
+This means:
+
+- One process can host multiple services.
+- A service can be associated with a process.
+- Stopping a shared process may affect multiple services.
+
+**Important:** Never terminate an unfamiliar system process simply because its name is not recognized.
 
 ---
 
-## 5. Importance of Services in Networking
+## 5. Importance of Network Services and Protocols
 
-Network services are essential because they allow devices to communicate and access network resources.
+Network services and protocols allow computers, servers and network devices to communicate and exchange information.
 
-A Network Engineer should understand how these services work and how to troubleshoot them.
+A Network Engineer should understand their purpose, operation and troubleshooting requirements.
 
-### 1. DHCP (Dynamic Host Configuration Protocol)
+### 5.1 DHCP — Dynamic Host Configuration Protocol
 
 DHCP automatically provides IP configuration to network devices.
 
@@ -208,38 +230,61 @@ It can provide:
 - Default gateway
 - DNS server information
 
-**Example:** When your laptop connects to Wi-Fi, a DHCP server may assign its IP configuration automatically.
+**Example:** When a laptop connects to a Wi-Fi network, a DHCP server may automatically assign its IP configuration.
 
-### 2. DNS (Domain Name System)
+The basic DHCP address allocation process is commonly known as DORA:
 
-DNS translates domain names into IP addresses.
+1. Discover
+2. Offer
+3. Request
+4. Acknowledge
 
-**Example:**
+### 5.2 DNS — Domain Name System
+
+DNS translates domain names into IP addresses so that users and applications can access network resources using names.
+
+Example:
 
 ```text
-google.com
-     |
-     v
-     DNS
-     |
-     v
-142.250.x.x
+       User Enters
+       google.com
+            |
+            v
+       DNS Query
+            |
+            v
+      DNS Resolution
+            |
+            v
+      IP Address Returned
+            |
+            v
+     Website Connection
 ```
 
-DNS helps users access websites using domain names instead of remembering IP addresses.
+DNS commonly uses port 53 over UDP and TCP.
 
-### 3. HTTP and HTTPS
+### 5.3 HTTP and HTTPS
 
-HTTP and HTTPS are protocols used for communication between web clients and web servers.
+HTTP and HTTPS are application-layer protocols used for communication between web clients and web servers.
 
-- HTTP provides web communication.
-- HTTPS protects web communication using encryption through TLS.
+- **HTTP:** Transfers web content between clients and servers.
+- **HTTPS:** Protects HTTP communication using TLS encryption.
 
-### 4. SSH (Secure Shell)
+Common ports:
 
-SSH provides secure remote command-line access to network devices and servers.
+- HTTP: TCP 80
+- HTTPS: TCP 443
 
-Network Engineers commonly use SSH to manage routers, switches, and Linux servers.
+### 5.4 SSH — Secure Shell
+
+SSH provides secure remote command-line access to servers and network devices.
+
+Network Engineers commonly use SSH to manage:
+
+- Cisco routers and switches
+- Linux servers
+- Remote network devices
 
 Example:
 
@@ -247,17 +292,31 @@ Example:
 ssh admin@192.168.1.10
 ```
 
-This connects to a remote system if SSH is enabled and the user has valid access.
+This command attempts to connect to the remote device using SSH, provided that SSH is enabled and the user has valid credentials.
 
-### 5. FTP (File Transfer Protocol)
+Default port: TCP 22.
 
-FTP is used to transfer files between systems.
+### 5.5 FTP — File Transfer Protocol
 
-Traditional FTP does not encrypt credentials or data. Secure alternatives include SFTP and FTPS.
+FTP is a protocol used to transfer files between computers over a network.
 
-### 6. NTP (Network Time Protocol)
+Traditional FTP does not encrypt its credentials or transferred data.
 
-NTP synchronizes time between network devices and servers.
+Secure alternatives include:
+
+- **SFTP:** File transfer over SSH.
+- **FTPS:** FTP protected using TLS.
+
+Common FTP ports:
+
+- TCP 21: Control connection.
+- TCP 20: Data connection in traditional active mode.
+
+Passive FTP uses separately negotiated data ports.
+
+### 5.6 NTP — Network Time Protocol
+
+NTP synchronizes time between computers, servers and network devices.
 
 Accurate time is important for:
 
@@ -265,32 +324,41 @@ Accurate time is important for:
 - Network troubleshooting.
 - Security monitoring.
 - Event correlation.
+- Accurate timestamps across devices.
 
-### Common Network Services Summary
+Default port: UDP 123.
 
-| Service | Main Purpose | Common Port |
-|---|---|---:|
+### Common Network Services and Protocols Summary
+
+| Service / Protocol | Main Purpose | Common Port |
+|---|---|---|
 | DHCP | Automatic IP configuration | UDP 67/68 |
-| DNS | Name resolution | TCP/UDP 53 |
+| DNS | Domain name resolution | TCP/UDP 53 |
 | HTTP | Web communication | TCP 80 |
 | HTTPS | Secure web communication | TCP 443 |
 | SSH | Secure remote access | TCP 22 |
 | FTP | File transfer | TCP 20/21 |
 | NTP | Time synchronization | UDP 123 |
 
-**Important:** These are common default ports. Actual configurations can use different ports. DHCP ports 67 and 68 are used by servers and clients respectively.
+**Important Technical Notes:**
+
+- DHCP uses UDP 67 for servers and UDP 68 for clients.
+- DNS can use both UDP and TCP port 53.
+- FTP's data connection depends on the transfer mode.
+- These are common default ports. Network administrators can configure different ports.
+- A network protocol is not automatically a Windows background service. For example, HTTP and HTTPS are protocols, while a web server application may run as a Windows service.
 
 ---
 
-## 6. Practical Lab — Windows Processes & Services
+## 6. Practical Lab — Windows Processes and Services
 
-In this practical, we will inspect running processes and services in Windows.
+In this practical, you will inspect running processes, Windows services and network connections.
 
 ### Practical 01 — Open Task Manager
 
 1. Press `Ctrl + Shift + Esc`.
 2. Task Manager will open.
-3. Select the Processes tab.
+3. Select the **Processes** tab.
 4. Observe running applications and background processes.
 
 ### What to Observe?
@@ -309,11 +377,11 @@ Example:
 | Windows Explorer | 1% | 100 MB |
 | Notepad | 0% | 20 MB |
 
-*These values are illustrative only.*
+*These values are illustrative only and will vary between computers.*
 
-### Practical 02 — Check Process Details
+### Practical 02 — Check Processes Using CMD
 
-Open CMD and run:
+Open Command Prompt.
 
 **Display Running Processes**
 
@@ -343,13 +411,13 @@ Open PowerShell.
 Get-Process
 ```
 
-**Find Chrome Process**
+**Find Chrome Processes**
 
 ```powershell
 Get-Process chrome
 ```
 
-**Display Process ID and Memory**
+**Display Process Name, PID and Memory Usage**
 
 ```powershell
 Get-Process | Select-Object ProcessName, Id, CPU, WorkingSet
@@ -361,7 +429,7 @@ Get-Process | Select-Object ProcessName, Id, CPU, WorkingSet
 Stop-Process -Name notepad
 ```
 
-Only use the stop command with a test application after saving your work. Do not stop unknown system processes.
+Only use this command with a test application after saving your work. Do not stop unknown system processes.
 
 ### Practical 04 — Open Windows Services
 
@@ -373,32 +441,32 @@ services.msc
 ```
 
 3. Press Enter.
-4. The Services window will open.
+4. The Services management window will open.
 
-Observe:
+Observe the following fields:
 
-- Service Name.
-- Description.
-- Status.
-- Startup Type.
-- Log On As.
+- Service Name
+- Description
+- Status
+- Startup Type
+- Log On As
 
 ### Common Service Status
 
 | Status | Meaning |
 |---|---|
-| Running | Service is currently active |
-| Stopped | Service is not currently running |
-| Paused | Service is temporarily paused, if supported |
+| Running | The service is currently active. |
+| Stopped | The service is not currently running. |
+| Paused | The service is temporarily paused, if supported. |
 
-### Startup Types
+### Service Startup Types
 
 | Startup Type | Meaning |
 |---|---|
-| Automatic | Starts automatically during system startup |
-| Automatic (Delayed Start) | Starts automatically after other startup activities |
-| Manual | Can be started when required |
-| Disabled | Cannot normally be started until re-enabled |
+| Automatic | Starts automatically during system startup. |
+| Automatic (Delayed Start) | Starts automatically after other startup activities. |
+| Manual | Can be started when required by a user or system component. |
+| Disabled | Cannot normally be started until it is re-enabled. |
 
 ### Practical 05 — Check Services Using PowerShell
 
@@ -420,13 +488,13 @@ Get-Service -Name Dhcp
 Get-Service -Name Dnscache
 ```
 
-**Check a Service by Name**
+**Check Print Spooler Service**
 
 ```powershell
 Get-Service -Name Spooler
 ```
 
-**Display Running Services**
+**Display Only Running Services**
 
 ```powershell
 Get-Service | Where-Object {$_.Status -eq "Running"}
@@ -434,29 +502,38 @@ Get-Service | Where-Object {$_.Status -eq "Running"}
 
 ### Practical 06 — Check Network Connections
 
-Open CMD and run:
+Open Command Prompt and run:
 
 ```cmd
 netstat -ano
 ```
 
-This displays network connections and listening ports, along with process IDs.
+This command displays:
 
-To identify a process by PID, use:
+- Active network connections.
+- Listening ports.
+- Local and remote addresses.
+- Connection states.
+- Process IDs associated with connections.
+
+**Identify a Process Using Its PID**
 
 ```cmd
 tasklist /fi "PID eq 1234"
 ```
 
-Replace `1234` with the PID shown in your `netstat` output.
+Replace `1234` with the actual PID from your `netstat` output.
+
+This helps identify which process is associated with a particular network connection.
 
 ### Practical Safety Notes
 
 - Do not stop unknown Windows services.
-- Do not disable DHCP or DNS services without understanding their impact.
-- Some services are required by Windows and other applications.
+- Do not disable DHCP Client or DNS Client without understanding the consequences.
+- Some services are essential for Windows and other applications.
 - Use administrator privileges only when necessary.
-- Record service status before making any changes.
+- Record the original service status before making any changes.
+- Avoid terminating processes that may be handling important system or network operations.
 
 ### Practical Record
 
@@ -473,19 +550,29 @@ Replace `1234` with the PID shown in your `netstat` output.
 
 ## 7. Quick Revision
 
-- A process is a running instance of a program.
-- A PID identifies a process.
-- Processes use CPU, RAM, and other system resources.
+- A process is an executing instance of a program.
+- A PID identifies an individual process.
+- Processes use CPU, RAM and other system resources.
+- A process can move through New, Ready, Running, Waiting and Terminated states.
 - A service provides background functionality.
 - Windows uses Service Control Manager to manage services.
+- Multiple services can sometimes share one process.
 - Not every process is a service.
 - DHCP provides automatic IP configuration.
 - DNS translates domain names into IP addresses.
+- HTTP and HTTPS support web communication.
 - SSH provides secure remote access.
+- FTP supports file transfer.
 - NTP synchronizes time across network devices.
 - Task Manager displays running processes.
+- `Get-Process` displays process information.
 - `Get-Service` displays Windows services.
 - `netstat -ano` displays network connections and associated PIDs.
 
 ---
 
+## 8. Lesson Navigation
+
+**Previous Lesson:** [Lesson 03 — File Systems, Files, Directories and Permissions](03-File-Systems-Files-Directories-and-Permissions.md)
+
+**Next Lesson:** [Lesson 05 — Users, Groups and Access Control](05-Users-Groups-and-Access-Control.md)
