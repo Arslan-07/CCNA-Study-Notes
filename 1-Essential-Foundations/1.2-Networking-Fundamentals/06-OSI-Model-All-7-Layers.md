@@ -1,5 +1,5 @@
 
-# Lesson 21 — OSI Model (All 7 Layers in Detail)
+# Lesson 06 — OSI Model (All 7 Layers in Detail)
 
 ## 1. What is the OSI Model?
 
