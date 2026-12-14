@@ -1,15 +1,17 @@
-# Lesson 05 — Users, Groups & Access Control
+# Lesson 05 — Users, Groups and Access Control
 
-## 1. What is a User Account?
+**Section:** Operating-Systems
 
-A **User Account** is an identity that allows a person or application to access a computer or network system.
+## 1. What Is a User Account?
 
-Every user account has its own identity and permissions.
+A **User Account** is an identity that allows a person, application or service to access a computer or network system.
+
+Every user account has an identity and associated permissions that determine what it can access and which actions it can perform.
 
 A user account helps the operating system identify:
 
 - Who is accessing the system.
-- Which files the user can access.
+- Which files and folders the user can access.
 - Which applications the user can use.
 - What changes the user can make.
 - Which system resources the user can access.
@@ -18,14 +20,14 @@ A user account helps the operating system identify:
 
 | Component | Purpose |
 |---|---|
-| Username | Identifies the user |
-| Password | Helps verify the user's identity |
-| User ID (UID) | Identifies a user in Linux |
-| Security Identifier (SID) | Identifies a Windows security account |
-| Permissions | Define what the user can do |
-| Home Directory / Profile | Stores user files and settings |
+| Username | Identifies the account by name. |
+| Password | Helps verify the user's identity. |
+| User ID (UID) | Identifies a user in Linux. |
+| Security Identifier (SID) | Uniquely identifies a Windows security account. |
+| Permissions | Define what actions the account can perform. |
+| Home Directory / User Profile | Stores personal files and user-specific settings. |
 
-### Example
+### Example: Office User Accounts
 
 Imagine an office with three employees:
 
@@ -35,95 +37,107 @@ Imagine an office with three employees:
 
 Each employee has a separate user account.
 
-The Network Administrator may manage network settings, while the HR employee may only access HR-related files.
+The Network Administrator may manage network settings, while the HR employee may access only authorized HR resources.
 
-This separation improves security and accountability.
+This separation improves security, accountability and resource management.
 
 ---
 
 ## 2. Windows User Account Types
 
-Windows provides different account types to control system access.
+Windows supports different account types and permission levels to control access to a computer.
 
-### 1. Administrator Account
+### 2.1 Administrator Account
 
-An Administrator account has elevated permissions to manage the computer.
+An Administrator account has administrative privileges to manage the computer.
 
-It can:
+It can perform tasks such as:
 
-- Install and remove software.
-- Create and manage user accounts.
-- Change system settings.
-- Install device drivers.
-- Manage security settings.
-- Access many protected system resources.
+- Installing and removing software.
+- Creating and managing user accounts.
+- Changing system-wide settings.
+- Installing device drivers.
+- Managing security configurations.
+- Accessing protected system resources when authorized.
 
 **Example:** An IT Administrator managing office computers.
 
-### 2. Standard User Account
+**Important:** Being a member of the Windows Administrators group gives an account administrative privileges. The built-in Administrator account is a separate account and may be disabled by default.
 
-A Standard User account has limited permissions.
+### 2.2 Standard User Account
+
+A Standard User account has limited permissions for everyday computer activities.
 
 It can:
 
 - Run installed applications.
 - Create and edit personal files.
 - Browse the internet.
-- Change some personal settings.
+- Change certain personal settings.
+- Access resources for which it has permission.
 
-It normally cannot make system-wide changes without administrator approval.
+It normally cannot make protected system-wide changes without administrator approval.
 
 **Example:** An employee using an office computer for daily work.
 
-### 3. Guest Access
+### 2.3 Guest Access
 
-Older Windows versions included a built-in Guest account. Modern Windows versions generally do not provide the same built-in Guest account by default.
+Older Windows versions included a built-in Guest account.
 
-Temporary access can instead be provided through other account or sharing arrangements.
+Modern Windows versions generally do not provide the same built-in Guest account by default.
+
+Temporary access can instead be provided through other account or resource-sharing arrangements with appropriate restrictions.
 
 ### Administrator vs Standard User
 
 | Administrator | Standard User |
 |---|---|
-| Has elevated permissions | Has limited permissions |
-| Can manage system settings | Cannot normally change protected system settings |
-| Can manage user accounts | Usually cannot manage other accounts |
-| Can install system-wide software | Requires approval for many installations |
-| Used for system administration | Used for daily activities |
+| Has administrative privileges. | Has limited permissions. |
+| Can manage system-wide settings. | Cannot normally change protected system settings. |
+| Can manage other user accounts. | Usually cannot manage other accounts. |
+| Can perform many system-level installations. | Requires administrator approval for many installations. |
+| Used for system administration. | Used for everyday activities. |
 
-### Important: User Account Control (UAC)
+### What Is User Account Control (UAC)?
 
-**User Account Control (UAC)** is a Windows security feature.
+**User Account Control (UAC)** is a Windows security feature that helps prevent unauthorized changes to the operating system.
 
-It asks for approval or administrator credentials when an application tries to perform certain actions that require elevated permissions.
+When an application attempts to perform an action requiring elevated privileges, UAC may:
 
-UAC helps prevent unauthorized system changes.
+- Ask an administrator to approve the action.
+- Request administrator credentials.
+- Display a confirmation prompt.
+
+UAC helps reduce the risk of unwanted system changes.
 
 ---
 
 ## 3. Linux Users
 
-Linux is a multi-user operating system. Multiple users can have separate accounts and access the same system with different permissions.
+Linux is a multi-user operating system. Multiple users can have separate accounts and access the same computer or server with different permissions.
 
 Every Linux user has a unique **User ID (UID)**.
 
 ### Main Types of Linux Users
 
-#### 1. Root User
+#### 3.1 Root User
 
 The root user is the superuser in Linux.
 
-It has UID `0` and has extensive administrative privileges.
+It has UID `0` and extensive administrative privileges.
 
 It can:
 
-- Install software.
+- Install and remove software.
 - Manage users and groups.
-- Change system configuration.
+- Change system configurations.
 - Manage file permissions.
 - Control system services.
+- Access protected system resources.
 
-#### 2. Regular User
+**Important:** Root privileges should be used carefully because incorrect administrative commands can damage the operating system or affect other users.
+
+#### 3.2 Regular User
 
 A regular user has limited permissions.
 
@@ -133,26 +147,43 @@ It can:
 - Run applications.
 - Create personal files.
 - Execute commands allowed by its permissions.
+- Access authorized network resources.
 
-#### 3. System User
+#### 3.3 System User
 
-System users are generally created for operating system services and applications.
+System users are generally created for operating system components, services and applications.
 
-They help services run with separate identities instead of using the root account.
+They allow services to operate under separate identities instead of always using the root account.
 
-### Linux User Information
+This helps isolate services and reduce security risks.
 
-Linux stores account information in different system files.
+### Linux User and Group Identification
+
+Linux uses numerical identifiers to manage users and groups.
+
+| Identifier | Full Form | Purpose |
+|---|---|---|
+| UID | User ID | Identifies a user account. |
+| GID | Group ID | Identifies a group. |
+
+### Important Linux Account Files
+
+Linux stores local user and group information in different system files.
 
 | File | Purpose |
 |---|---|
-| `/etc/passwd` | Stores user account information |
-| `/etc/shadow` | Stores protected password information |
-| `/etc/group` | Stores group information |
+| `/etc/passwd` | Stores local user account information. |
+| `/etc/shadow` | Stores protected password hashes and password-related information. |
+| `/etc/group` | Stores local group information. |
 
-**Important:** `/etc/passwd` does not normally store actual user passwords. Password hashes are stored in `/etc/shadow`, which has restricted access.
+**Important Technical Notes:**
 
-### Example Commands
+- `/etc/passwd` does not normally store actual user passwords.
+- Password hashes and related information are maintained in `/etc/shadow`.
+- Access to `/etc/shadow` is restricted.
+- These files contain local account information; some Linux systems also obtain account information from external identity services.
+
+### Useful Linux Commands
 
 **Check Current User**
 
@@ -162,27 +193,43 @@ whoami
 
 Displays the current username.
 
-**Display User ID and Groups**
+**Display User ID and Group Memberships**
 
 ```bash
 id
 ```
 
-Displays the current user's UID, primary group and supplementary groups.
+Displays the current user's UID, primary GID and supplementary groups.
+
+**Display Local User Account Records**
+
+```bash
+getent passwd
+```
+
+Displays user account information through the system's configured account database.
+
+**Display Group Information**
+
+```bash
+getent group
+```
+
+Displays group information through the configured group database.
 
 ---
 
-## 4. What are Groups?
+## 4. What Are Groups?
 
-A **Group** is a collection of user accounts that share common permissions.
+A **Group** is a collection of user accounts that share common permissions or access to resources.
 
 Instead of assigning permissions to every user separately, an administrator can assign permissions to a group.
 
-This makes user management easier.
+This makes user and permission management easier.
 
-### Example: Office Network
+### Example: Office Departments
 
-Imagine a company with these departments:
+Imagine a company with three departments:
 
 ```text
                  Company Network
@@ -197,11 +244,11 @@ Imagine a company with these departments:
 
 Each department has its own group.
 
-| Group | Members | Access |
+| Group | Members | Authorized Access |
 |---|---|---|
-| ADMIN | User 1, User 2 | Administrative files |
-| HR | User 3, User 4 | HR files |
-| IT | User 5, User 6 | IT resources |
+| ADMIN | User 1, User 2 | Administrative resources. |
+| HR | User 3, User 4 | HR files and applications. |
+| IT | User 5, User 6 | IT resources and support tools. |
 
 If a new employee joins HR, the administrator can add the account to the HR group instead of assigning every permission separately.
 
@@ -209,78 +256,95 @@ If a new employee joins HR, the administrator can add the account to the HR grou
 
 - Easier user management.
 - Centralized permission assignment.
-- Better security.
+- Better access control.
 - Less administrative work.
-- Easier access control.
+- Consistent resource permissions.
+- Easier employee onboarding and offboarding.
 
 ### Windows Groups
 
-Common built-in Windows groups include:
+Windows includes built-in local groups that help manage permissions.
 
 | Group | Purpose |
 |---|---|
-| Administrators | Members have administrative privileges |
-| Users | Standard users with normal permissions |
-| Guests | Limited guest-related access where supported |
-| Remote Desktop Users | Members may be allowed to sign in through Remote Desktop, subject to other security settings |
+| Administrators | Members have administrative privileges. |
+| Users | Members have standard user permissions. |
+| Guests | Provides limited guest-related access where supported. |
+| Remote Desktop Users | Members may be allowed to sign in through Remote Desktop, subject to other security settings. |
+
+**Important:** Membership in a group does not automatically guarantee access to every resource. Resource permissions and other security policies also matter.
 
 ### Linux Groups
 
-Linux uses groups to manage access to files and system resources.
+Linux uses groups to manage access to files, directories and other system resources.
+
+A Linux user normally has:
+
+- A primary group.
+- Zero or more supplementary groups.
+
+**Primary Group:** The default group associated with the user.
+
+**Supplementary Groups:** Additional groups that provide access to other resources.
 
 Useful commands:
+
+**Display Current User's Groups**
 
 ```bash
 groups
 ```
 
-Displays the groups of the current user.
+**Display User ID and Group Memberships**
 
 ```bash
-getent group
+id
 ```
 
-Displays group information.
+**Display a Specific User's Information**
 
 ```bash
 id username
 ```
 
-Displays the UID and group memberships of a specific user.
+Replace `username` with the actual account name.
 
 ---
 
-## 5. What is Access Control?
+## 5. What Is Access Control?
 
-**Access Control** is a security method that determines who can access a system, file, application or network resource and what actions they are allowed to perform.
+**Access Control** is a security mechanism that determines who can access a system, file, folder, application or network resource and which actions they are allowed to perform.
 
-It prevents unauthorized users from accessing protected resources.
+It helps prevent unauthorized access and protects important resources.
 
-### Main Access Permissions
+### Common Access Permissions
 
 | Permission | Meaning |
 |---|---|
-| Read | View or read data |
-| Write | Modify or create data |
-| Execute | Run a file or program |
-| Delete | Remove a file or resource |
-| Modify | Change an object and its contents, depending on the permission system |
+| Read | View or read data. |
+| Write | Create or modify data. |
+| Execute | Run a program or execute a file, subject to the operating system's rules. |
+| Delete | Remove a file or resource. |
+| Modify | Change an object and its contents, depending on the permission system. |
+| Full Control | Provides extensive control, including permission management, depending on the operating system. |
 
 The exact permissions available depend on the operating system and resource type.
 
-### Example
+For a deeper explanation of Linux and NTFS file permissions, refer to [Lesson 03 — File Systems, Files, Directories and Permissions](03-File-Systems-Files-Directories-and-Permissions.md).
 
-An office has a folder named `HR Department`.
+### Example: HR Department Folder
 
-- HR employees can read and modify HR files.
+Imagine an office has a folder named `HR Department`.
+
+- HR employees can read and modify authorized HR files.
 - IT administrators can manage access when authorized.
-- Other employees cannot access the folder.
+- Other employees cannot access the folder unless permission is granted.
 
 This is an example of access control.
 
 ### Authentication vs Authorization
 
-These are two important security concepts.
+Authentication and authorization are two important security concepts.
 
 **Authentication:** Verifies who you are.
 
@@ -290,54 +354,65 @@ Example: Entering your username and password.
 
 Example: Whether your account can open, edit or delete a particular file.
 
+### Authentication and Authorization Diagram
+
 ```text
-       User Login
-            |
-            v
-      Authentication
-       Who are you?
-            |
-            v
-       Authorization
-      What can you do?
-            |
-            v
-      Resource Access
+          User Login
+              |
+              v
+        Authentication
+          Who are you?
+              |
+              v
+         Authorization
+         What can you do?
+              |
+              v
+        Resource Access
 ```
 
 ### Principle of Least Privilege
 
-The **Principle of Least Privilege** means giving users only the permissions they need to perform their work.
+The **Principle of Least Privilege** means giving users only the permissions they need to perform their assigned tasks.
 
 Example:
 
-A normal office employee does not need administrator access to use Microsoft Word or browse the internet.
+A normal office employee does not need administrator privileges to use Microsoft Word or browse the internet.
 
-This reduces security risks.
+This principle helps:
+
+- Reduce unauthorized system changes.
+- Limit the impact of compromised accounts.
+- Protect important files and services.
+- Improve overall system security.
 
 ---
 
 ## 6. Windows vs Linux Access Control
 
-Both Windows and Linux use accounts, groups and permissions to protect system resources.
+Both Windows and Linux use user accounts, groups and permissions to protect system resources.
 
-However, their permission systems work differently.
+However, their account identification and permission management systems differ.
+
+### Comparison Table
 
 | Feature | Windows | Linux |
 |---|---|---|
 | User Identification | SID | UID |
 | Group Identification | Group SID | GID |
-| Main Permission System | NTFS Permissions / ACLs | Owner, Group, Others and ACLs |
-| Administrator | Administrator account | Root user |
-| Permission Management | Security Properties and tools | `chmod`, `chown`, ACL tools |
-| User Information | Windows account management | `/etc/passwd` and related files |
-| Group Information | Local or domain groups | `/etc/group` and related services |
+| Main Permission System | NTFS Permissions and ACLs | Owner, Group, Others and ACLs |
+| Main Administrative Identity | Administrator account / Administrators group | Root user |
+| Permission Management | Security Properties and administrative tools | `chmod`, `chown` and ACL tools |
+| Local User Information | Windows account management | `/etc/passwd` and related files |
+| Local Group Information | Windows local or domain groups | `/etc/group` and related services |
 
-### Windows Access Control
+### 6.1 Windows Access Control
 
-Windows commonly uses **NTFS Permissions** to control access to files and folders.
+Windows commonly uses **Access Control Lists (ACLs)** to manage access to files and folders.
 
-Common permissions include:
+An ACL contains entries that specify which users or groups are allowed or denied particular actions.
+
+Windows NTFS permissions include:
 
 - Full Control
 - Modify
@@ -346,13 +421,15 @@ Common permissions include:
 - Read
 - Write
 
-Administrators can manage permissions through:
+Administrators can inspect and manage permissions through:
 
-Folder Properties → Security.
+```text
+Folder Properties → Security
+```
 
-Windows also supports Access Control Lists (ACLs), which specify permissions for individual users and groups.
+Windows also supports inherited permissions, allowing folders and files to receive permissions from their parent directories.
 
-### Linux Access Control
+### 6.2 Linux Access Control
 
 Linux traditionally uses three permission categories:
 
@@ -360,7 +437,7 @@ Linux traditionally uses three permission categories:
 2. Group
 3. Others
 
-Each category can have:
+Each category can have the following permissions:
 
 - `r` = Read
 - `w` = Write
@@ -380,21 +457,22 @@ Meaning:
 | Group | Read, Execute |
 | Others | Read |
 
-Linux also supports Access Control Lists (ACLs) for more detailed permissions.
+Linux also supports Access Control Lists (ACLs), which allow more detailed permissions for additional users and groups.
 
 ### Important Difference
 
-Windows NTFS permissions and Linux permissions both control access, but their permission models are not identical.
+Windows and Linux both provide access control, but their permission models are not identical.
 
-Linux's traditional permission model uses owner, group and others, while Windows commonly uses more detailed ACL entries.
+- Windows commonly uses detailed ACL entries for users and groups.
+- Linux traditionally uses owner, group and others permissions, with optional ACL support for more detailed access rules.
 
 ---
 
-## 7. Important Linux Commands
+## 7. Important Linux User and Group Commands
 
-Network Engineers should understand basic Linux user and permission commands because Linux servers and networking tools often use them.
+Network Engineers should understand basic Linux account-management commands because Linux servers and networking tools commonly use user and group permissions.
 
-### 1. Check Current User
+### 7.1 Check Current User
 
 ```bash
 whoami
@@ -402,7 +480,7 @@ whoami
 
 Displays the current logged-in username.
 
-### 2. Display User ID and Groups
+### 7.2 Display User ID and Groups
 
 ```bash
 id
@@ -410,33 +488,47 @@ id
 
 Displays the current user's UID, GID and group memberships.
 
-### 3. Display All Users
+### 7.3 Display User Account Information
 
 ```bash
-cat /etc/passwd
+getent passwd
 ```
 
-Displays account records from the user account database.
+Displays account records through the configured user database.
 
-### 4. Display Groups
+To inspect a specific user:
 
 ```bash
-cat /etc/group
+getent passwd username
+```
+
+### 7.4 Display Group Information
+
+```bash
+getent group
 ```
 
 Displays group information.
 
-### 5. Create a New User
+### 7.5 Create a New User
 
 ```bash
 sudo useradd username
 ```
 
-Creates a user account.
+Creates a new user account.
 
-On some Linux distributions, additional options or commands such as `adduser` may be used to create a home directory and set account details.
+The exact default behavior, including home-directory creation, depends on the Linux distribution and configuration.
 
-### 6. Set or Change User Password
+On many distributions, the following command is also available:
+
+```bash
+sudo adduser username
+```
+
+It may provide an interactive process for creating the account and setting account details.
+
+### 7.6 Set or Change User Password
 
 ```bash
 sudo passwd username
@@ -444,7 +536,7 @@ sudo passwd username
 
 Sets or changes the password for the specified account.
 
-### 7. Create a Group
+### 7.7 Create a Group
 
 ```bash
 sudo groupadd groupname
@@ -452,31 +544,31 @@ sudo groupadd groupname
 
 Creates a new group.
 
-### 8. Add User to a Group
+### 7.8 Add User to a Supplementary Group
 
 ```bash
 sudo usermod -aG groupname username
 ```
 
-Adds a user to an additional group.
+Adds the specified user to an additional group.
 
-**Important:** The `-a` option keeps the user's existing supplementary group memberships. Without it, `usermod -G` can replace those memberships.
+**Important:** The `-a` option appends the group while preserving existing supplementary group memberships. Without `-a`, using `-G` can replace the user's existing supplementary groups.
 
-### 9. Check File Permissions
+### 7.9 Display File Permissions
 
 ```bash
 ls -l
 ```
 
-Displays files and their permissions.
+Displays files, directories and their permission information.
 
-### 10. Change File Permissions
+### 7.10 Change File Permissions
 
 ```bash
 chmod 755 filename
 ```
 
-Changes file permissions.
+Changes the permissions of a file.
 
 Meaning of `755`:
 
@@ -486,7 +578,9 @@ Meaning of `755`:
 | 5 | Read + Execute |
 | 5 | Read + Execute |
 
-### 11. Change File Owner
+Detailed permission calculations and directory permissions are covered in Lesson 03.
+
+### 7.11 Change File Owner
 
 ```bash
 sudo chown username filename
@@ -494,29 +588,32 @@ sudo chown username filename
 
 Changes the owner of a file.
 
-### 12. Switch User
+### 7.12 Switch User
 
 ```bash
 su username
 ```
 
-Switches to another user account, subject to authentication and system configuration.
+Attempts to switch to another user account, subject to authentication and system configuration.
 
-### Important Note
+### Important Safety Notes
 
-Use `sudo` only for commands that require administrative privileges. Avoid changing permissions or ownership of system files unless you understand the effect.
+- Use `sudo` only when administrative privileges are required.
+- Avoid changing permissions or ownership of system files without understanding the consequences.
+- Do not remove important system groups or users.
+- Always verify group membership after making changes.
 
 ---
 
-## 8. Practical Lab — Windows User Accounts
+## 8. Practical Lab — Windows User Accounts and Groups
 
-In this practical, we will explore Windows user accounts, groups and access permissions.
+In this practical, you will explore Windows user accounts, local groups and folder access permissions.
 
 ### Practical 01 — Check Your Windows Account
 
-1. Open Settings.
-2. Go to Accounts.
-3. Select Your info.
+1. Open Windows Settings.
+2. Go to **Accounts**.
+3. Select **Your info**.
 4. Observe your account information.
 
 ### Practical 02 — Open Local Users and Groups
@@ -542,25 +639,25 @@ Observe:
 - Account names
 - Group membership
 
-**Note:** Local Users and Groups is available in supported Windows editions, such as Pro and Enterprise. It is not available in the standard Home edition by default.
+**Note:** Local Users and Groups is available in supported Windows editions, such as Pro and Enterprise. It is not available in standard Windows Home installations by default.
 
 ### Practical 03 — Check User Accounts Using CMD
 
 Open Command Prompt.
 
-Display user accounts:
+**Display Local User Accounts**
 
 ```cmd
 net user
 ```
 
-Display details about a specific account:
+**Display Details of a Specific Account**
 
 ```cmd
 net user username
 ```
 
-Replace `username` with an actual account name.
+Replace `username` with an actual local account name.
 
 ### Practical 04 — Check Local Groups
 
@@ -580,29 +677,31 @@ Displays the members of the local Administrators group.
 
 ### Practical 05 — Check Current User and Group Membership
 
+**Display Current User**
+
 ```cmd
 whoami
 ```
 
-Displays the current account.
+**Display Current User's Group Memberships**
 
 ```cmd
 whoami /groups
 ```
 
-Displays the security groups associated with the current logon session.
+This displays the security groups associated with the current logon session.
 
 ### Practical 06 — Explore Folder Permissions
 
 1. Create a test folder on your Desktop.
 2. Right-click the folder.
-3. Select Properties.
-4. Open the Security tab.
-5. Observe the users and groups.
+3. Select **Properties**.
+4. Open the **Security** tab.
+5. Observe the listed users and groups.
 6. Select a user or group.
 7. Review the allowed permissions.
 
-Do not change important system folder permissions during this practical.
+Do not change important system-folder permissions during this practical.
 
 ### Practical 07 — Create a Test User
 
@@ -628,7 +727,7 @@ If you no longer need the test account, remove it:
 net user LabUser /delete
 ```
 
-**Safety:** Use a test account only. Do not delete your main account or change administrator membership without understanding the consequences.
+**Safety:** Use a test account only. Do not delete your main account or change administrator-group membership without understanding the consequences.
 
 ### Practical Record
 
@@ -649,18 +748,25 @@ net user LabUser /delete
 - A user account represents an identity on a computer or network.
 - Windows uses Security Identifiers (SIDs) to identify security accounts.
 - Linux uses User IDs (UIDs) to identify users.
+- Linux uses Group IDs (GIDs) to identify groups.
 - Administrator accounts have elevated privileges.
 - Standard users have limited permissions.
-- Linux root user has UID `0`.
+- The Linux root user has UID `0`.
 - A group is a collection of user accounts.
 - Groups make permission management easier.
-- Access Control determines who can access a resource.
+- Access Control determines who can access a resource and what actions they can perform.
 - Authentication verifies identity.
-- Authorization determines allowed actions.
+- Authorization determines permitted actions.
 - Least Privilege means giving users only the access they need.
 - Windows commonly uses NTFS permissions and ACLs.
-- Linux uses owner, group and others permissions, and also supports ACLs.
-- `whoami`, `id`, `chmod`, `chown` and `usermod` are important Linux commands.
+- Linux uses owner, group and others permissions, with optional ACL support.
+- `whoami`, `id`, `useradd`, `groupadd`, `usermod`, `chmod` and `chown` are important Linux commands.
+- Windows provides tools such as `net user`, `net localgroup` and `whoami` for account inspection.
 
 ---
 
+## 10. Lesson Navigation
+
+**Previous Lesson:** [Lesson 04 — Processes and Services](04-Processes-and-Services.md)
+
+**Next Lesson:** [Lesson 06 — Windows and Linux Command-Line Fundamentals](06-Windows-and-Linux-Command-Line-Fundamentals.md)
