@@ -1,5 +1,5 @@
 
-# Lesson 30 — Equal-Size Subnetting (FLSM)
+# Lesson 25 — Equal-Size Subnetting (FLSM)
 
 ## 1. Learning Objectives
 
