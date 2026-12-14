@@ -1,6 +1,8 @@
 # Lesson 03 — File Systems, Files, Directories & Permissions
 
-## 1. What is a File System?
+**Section:** Operating-Systems
+
+## 1. What Is a File System?
 
 A **File System** is a method used by an operating system to organize, store, manage, and retrieve data on a storage device.
 
@@ -8,83 +10,86 @@ It helps the operating system understand:
 
 - Where files are stored.
 - How files are named.
-- How folders are organized.
+- How directories are organized.
 - How much storage space is available.
-- Who can access or modify files.
+- Which users can access or modify files.
+- How file information is maintained.
 
-**Example:** When you save a document on your computer, the file system manages where and how that document is stored on the drive.
+**Example:** When you save a document on your computer, the file system manages how the document is stored and how the operating system locates it later.
 
 ### How a File System Works
 
 ```text
         User
-         |
-         v
-   Save a File
-         |
-         v
-  Operating System
-         |
-         v
-    File System
-         |
-         v
-   Storage Device
-    (HDD / SSD)
+          |
+          v
+      Save a File
+          |
+          v
+   Operating System
+          |
+          v
+      File System
+          |
+          v
+     Storage Device
+       (HDD / SSD)
 ```
 
 ### Main Functions of a File System
 
 1. **File Management:** Creates, deletes, renames, and organizes files.
-2. **Directory Management:** Organizes files into folders.
-3. **Storage Management:** Tracks available and used storage space.
-4. **File Access:** Helps the OS locate and retrieve files.
+2. **Directory Management:** Organizes files into directories and subdirectories.
+3. **Storage Management:** Tracks allocated and available storage space.
+4. **File Access:** Helps the OS locate, read, and write files.
 5. **Permissions:** Controls who can read, write, or execute files.
-6. **Data Organization:** Maintains information about files and their locations.
+6. **Metadata Management:** Maintains information about files, such as names, sizes, timestamps, and permissions.
 
 ---
 
 ## 2. Common File Systems
 
-Different operating systems use different file systems. Each file system has its own features and limitations.
+Different operating systems support different file systems. Each file system has its own features, capabilities, and limitations.
 
 ### 1. NTFS (New Technology File System)
 
-NTFS is the main file system used by modern Windows installations.
+NTFS is the primary file system used by modern Windows installations.
 
 **Features:**
 
 - Supports large files and storage volumes.
 - Supports file and folder permissions.
-- Supports encryption and compression.
-- Supports journaling to help recover from certain failures.
+- Supports file compression and encryption features.
+- Supports journaling to help recover from certain system failures.
+- Supports advanced storage management features.
 
 **Common Use:** Windows system drives and internal storage.
 
 ### 2. FAT32 (File Allocation Table 32)
 
-FAT32 is an older file system that is still supported by many devices.
+FAT32 is an older file system that is still supported by many devices and operating systems.
 
 **Features:**
 
 - Compatible with many operating systems and devices.
-- Simple file system structure.
-- Maximum individual file size is 4 GB minus 1 byte.
+- Has a relatively simple file system structure.
+- Maximum individual file size is 4 GiB minus 1 byte.
 - Does not provide NTFS-style file permissions.
 
-**Common Use:** USB drives and older devices.
+**Common Use:** USB drives, memory cards, and older devices.
 
 ### 3. exFAT (Extended File Allocation Table)
 
-exFAT is designed mainly for flash storage and file sharing between different operating systems.
+exFAT is designed mainly for flash storage and sharing files between different operating systems.
 
 **Features:**
 
-- Supports files larger than 4 GB.
+- Supports individual files larger than 4 GiB.
 - Works with many modern Windows and macOS systems.
-- Commonly used with USB flash drives and SD cards.
+- Suitable for removable storage.
+- Has broad compatibility with supported devices.
 
-**Common Use:** External drives and memory cards.
+**Common Use:** USB flash drives, SD cards, and external storage.
 
 ### 4. ext4 (Fourth Extended File System)
 
@@ -95,9 +100,10 @@ ext4 is a widely used Linux file system.
 - Supports large files and storage volumes.
 - Supports journaling.
 - Provides good performance and reliability.
-- Supports Linux permissions.
+- Supports Linux ownership and permission features.
+- Uses extents to manage file storage efficiently.
 
-**Common Use:** Linux operating systems.
+**Common Use:** Linux operating systems and servers.
 
 ### 5. APFS (Apple File System)
 
@@ -108,6 +114,7 @@ APFS is the modern file system developed by Apple.
 - Designed for modern Apple devices.
 - Supports encryption.
 - Supports snapshots.
+- Uses copy-on-write metadata techniques.
 - Optimized for flash and SSD storage.
 
 **Common Use:** Modern macOS systems and Apple devices.
@@ -118,21 +125,21 @@ APFS is the modern file system developed by Apple.
 |---|---|---|
 | NTFS | Windows | Permissions and journaling |
 | FAT32 | USB and older devices | Wide compatibility |
-| exFAT | USB and external storage | Supports files larger than 4 GB |
+| exFAT | USB and external storage | Supports files larger than 4 GiB |
 | ext4 | Linux | Linux permissions and journaling |
 | APFS | Apple devices | Encryption and snapshots |
 
-**Important:** Before formatting a drive, check which file system is suitable for your operating system and device. Formatting can erase existing data.
+**Important:** Before formatting a drive, check which file system is suitable for your operating system and device. Formatting a partition or volume can erase its existing data.
 
 ---
 
-## 3. What are Files and Directories?
+## 3. What Are Files and Directories?
 
-### What is a File?
+### What Is a File?
 
 A **File** is a named collection of data stored on a computer.
 
-A file can contain text, images, videos, programs, or other information.
+A file can contain text, images, videos, programs, configuration settings, or other information.
 
 **Examples:**
 
@@ -158,7 +165,9 @@ A file extension usually indicates the file type or format.
 | `.py` | Python source file |
 | `.md` | Markdown document |
 
-### What is a Directory?
+**Note:** A file extension is a useful identifier, but changing the extension does not automatically convert a file into another format.
+
+### What Is a Directory?
 
 A **Directory** is a container used to organize files and other directories.
 
@@ -197,13 +206,13 @@ In this example:
 | File | Directory |
 |---|---|
 | Stores data | Organizes files and directories |
-| Has a file name and often an extension | Has a directory name |
+| Has a name and may have an extension | Has a directory name |
 | Example: `notes.txt` | Example: `Documents` |
 | Contains information | Contains files and subdirectories |
 
 ---
 
-## 4. What are File Paths?
+## 4. What Are File Paths?
 
 A **File Path** is the location of a file or directory in a computer's file system.
 
@@ -264,7 +273,20 @@ CCNA\notes.txt
 | `..` | Parent directory |
 | `~` | Current user's home directory in common Linux shells |
 
-**Important:** Windows commonly uses backslashes `\` in paths, while Linux uses forward slashes `/`.
+### Windows vs Linux Path Differences
+
+- Windows commonly uses backslashes (`\`) in paths.
+- Linux uses forward slashes (`/`) in paths.
+- Windows paths commonly begin with a drive letter, such as `C:\`.
+- Linux paths begin from the root directory `/`.
+- Linux file and directory names are generally case-sensitive.
+- Windows file and directory names are generally case-insensitive by default.
+
+**Example:**
+
+On Linux, `Notes.txt` and `notes.txt` can represent two different files.
+
+On standard Windows file systems and configurations, they normally refer to the same file name.
 
 ---
 
@@ -279,17 +301,17 @@ All other directories and files exist under this root directory.
 ### Linux Directory Structure Diagram
 
 ```text
-                 /
-                 |
-   +-------------+-------------+
-   |             |             |
-  /home         /etc          /var
-   |             |             |
-Users       Config Files   Logs and Data
-   |
+                  /
+                  |
+    +-------------+-------------+
+    |             |             |
+  /home          /etc          /var
+    |             |             |
+  Users       Config Files   Logs and Data
+    |
  /arsalan
-   |
-Documents
+    |
+ Documents
 ```
 
 ### Important Linux Directories
@@ -299,19 +321,19 @@ Documents
 | `/` | Root directory; top of the file system |
 | `/home` | Home directories of regular users |
 | `/root` | Home directory of the root user |
-| `/etc` | System configuration files |
-| `/var` | Variable data such as logs |
+| `/etc` | System-wide configuration files |
+| `/var` | Variable data such as logs and service data |
 | `/tmp` | Temporary files |
 | `/bin` | Essential user command programs |
 | `/sbin` | System administration programs |
-| `/usr` | Many user applications, libraries, and shared resources |
+| `/usr` | Applications, libraries, and shared resources |
 | `/boot` | Files required for the boot process |
 | `/dev` | Device files |
 | `/proc` | Virtual information about processes and the kernel |
 | `/mnt` | Common temporary mount point |
 | `/media` | Common mount point for removable media |
 
-**Note:** Modern Linux distributions may use merged directories, such as `/bin` linking to `/usr/bin`. The exact structure can vary.
+**Note:** Modern Linux distributions may use merged directories, where paths such as `/bin` and `/sbin` link to locations under `/usr`. The exact directory structure can vary between distributions.
 
 ### Why Should Network Engineers Understand Linux Directories?
 
@@ -321,14 +343,15 @@ For example:
 
 - `/etc` may contain network service configuration files.
 - `/var/log` commonly contains system and service logs.
-- `/home` contains users' personal files.
-- `/dev` provides access to device interfaces.
+- `/home` contains regular users' personal files.
+- `/dev` provides device interfaces.
+- `/tmp` stores temporary data.
 
 Understanding this structure makes Linux administration and troubleshooting easier.
 
 ---
 
-## 6. What are Permissions?
+## 6. What Are File Permissions?
 
 **Permissions** are rules that control what users can do with files and directories.
 
@@ -340,7 +363,7 @@ For example:
 - Another user can modify a file.
 - An administrator can manage system files.
 
-### Linux File Permissions
+### Linux File Ownership and Permission Categories
 
 Linux commonly uses three permission categories:
 
@@ -348,7 +371,7 @@ Linux commonly uses three permission categories:
 2. **Group:** Users who belong to the file's assigned group.
 3. **Others:** All other users.
 
-### Three Basic Permissions
+### Three Basic Linux Permissions
 
 | Permission | Symbol | Meaning |
 |---|---|---|
@@ -359,7 +382,7 @@ Linux commonly uses three permission categories:
 For directories, these permissions have slightly different meanings:
 
 - **Read (`r`):** List directory entries.
-- **Write (`w`):** Create, delete, or rename entries, subject to other restrictions.
+- **Write (`w`):** Create, delete, or rename directory entries, subject to other restrictions.
 - **Execute (`x`):** Access or search inside the directory.
 
 ### Example of Linux Permissions
@@ -443,34 +466,62 @@ This means:
 - Group = 5 = Read, Execute.
 - Others = 5 = Read, Execute.
 
-### Windows File Permissions
+---
+
+## 7. Windows File Permissions
 
 Windows commonly uses **NTFS Permissions** to control access to files and folders.
 
-Common permissions include:
+These permissions are based on access control lists (ACLs), which define which users or groups can perform specific actions.
+
+### Common NTFS Permissions
 
 | Permission | Purpose |
 |---|---|
 | Full Control | Complete access, including changing permissions |
 | Modify | Read, write, and delete |
 | Read & Execute | View and execute permitted files |
-| Read | View file contents |
+| Read | View file contents and properties |
 | Write | Create or modify files |
 
-Windows permissions are commonly managed through file or folder Properties → Security.
+### How to View Windows File Permissions
 
-**Important:** Linux permissions and Windows NTFS permissions use different permission systems. Do not assume that the same permission rules apply to both.
+1. Right-click a file or folder.
+2. Select **Properties**.
+3. Open the **Security** tab.
+4. Select a user or group.
+5. Observe the allowed and denied permissions.
+
+### NTFS Permission Concepts
+
+**1. Allow Permissions**
+
+Allow permissions grant a user or group specific access.
+
+**2. Deny Permissions**
+
+Deny permissions explicitly block specified access.
+
+**3. Inheritance**
+
+Files and subfolders can inherit permissions from their parent folder.
+
+**4. Access Control List (ACL)**
+
+An ACL contains permission entries that define which users or groups can access an object and what actions they can perform.
+
+**Important:** Windows NTFS permissions and Linux permissions use different permission systems. Do not assume that the same permission rules apply to both.
 
 ---
 
-## 7. Practical Lab — Windows File System
+## 8. Practical Lab — Windows File System
 
 In this practical, we will inspect drives, file systems, directories, paths, and permissions in Windows.
 
 ### Practical 01 — Check Available Drives
 
 1. Open File Explorer.
-2. Select This PC.
+2. Select **This PC**.
 3. Observe available drives.
 
 Example:
@@ -494,7 +545,7 @@ Record:
 
 1. Open File Explorer.
 2. Right-click a drive.
-3. Select Properties.
+3. Select **Properties**.
 4. Find the File System field.
 
 Example:
@@ -510,7 +561,7 @@ Record the file system type of your available drives.
 
 Press `Windows + R` and type:
 
-```cmd
+```text
 diskmgmt.msc
 ```
 
@@ -571,7 +622,7 @@ mkdir Networking
 cd ..
 ```
 
-**Remove an Empty Directory**
+**Remove an Empty Subdirectory**
 
 ```cmd
 rmdir CCNA-Lab\Networking
@@ -615,8 +666,8 @@ Get-ChildItem
 
 1. Create a test folder.
 2. Right-click the folder.
-3. Select Properties.
-4. Open the Security tab.
+3. Select **Properties**.
+4. Open the **Security** tab.
 5. Select a user or group.
 6. Observe the allowed and denied permissions.
 
@@ -644,11 +695,11 @@ This displays the access control information for the selected folder.
 
 ---
 
-## 8. Quick Revision
+## 9. Quick Revision
 
 - A file system organizes and manages data on storage devices.
 - NTFS is commonly used by Windows.
-- FAT32 supports individual files up to 4 GB minus 1 byte.
+- FAT32 supports individual files up to 4 GiB minus 1 byte.
 - exFAT is useful for removable storage and large files.
 - ext4 is widely used in Linux.
 - APFS is used by modern Apple systems.
@@ -657,7 +708,28 @@ This displays the access control information for the selected folder.
 - A relative path depends on the current directory.
 - Linux uses `/` as its root directory.
 - Linux permissions include Read, Write, and Execute.
+- Linux permission categories include Owner, Group, and Others.
 - Windows commonly uses NTFS access control permissions.
+- ACLs define which users and groups can access files and folders.
 
 ---
 
+## 10. Learning Outcome
+
+After completing this lesson, you should be able to:
+
+- Explain the purpose of a file system.
+- Identify common Windows, Linux, and Apple file systems.
+- Understand files, directories, and file extensions.
+- Differentiate between absolute and relative paths.
+- Understand the basic Linux directory structure.
+- Explain Linux file ownership and permissions.
+- Understand Windows NTFS permissions and ACLs.
+- Inspect drives, volumes, files, and permissions using Windows tools.
+- Perform basic file and directory management using CMD and PowerShell.
+
+---
+
+**Previous Lesson:** [Lesson 02 — Windows vs Linux](02-Windows-vs-Linux.md)
+
+**Next Lesson:** [Lesson 04 — Processes and Services](04-Processes-and-Services.md)
