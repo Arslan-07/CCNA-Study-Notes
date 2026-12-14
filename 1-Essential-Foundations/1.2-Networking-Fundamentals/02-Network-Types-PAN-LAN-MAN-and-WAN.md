@@ -1,5 +1,5 @@
 
-# Lesson 17 — Network Types (PAN, LAN, MAN & WAN)
+# Lesson 02 — Network Types (PAN, LAN, MAN & WAN)
 
 ## 1. What is a Network?
 
