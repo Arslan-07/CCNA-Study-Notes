@@ -1,5 +1,5 @@
 
-#LESSON 01 Computer Hardware Fundamentals
+# LESSON 01 Computer Hardware Fundamentals
 ## CPU (Central Processing Unit)
 
 ---
