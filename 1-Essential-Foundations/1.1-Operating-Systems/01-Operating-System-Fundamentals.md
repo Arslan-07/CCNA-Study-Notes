@@ -1,5 +1,5 @@
 
-# Lesson 10 — Operating System Fundamentals
+# Lesson 01 — Operating System Fundamentals
 
 ## 1. What is an Operating System (OS)?
 
