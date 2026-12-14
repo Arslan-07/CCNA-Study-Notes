@@ -1,63 +1,67 @@
+# Lesson 06 — Windows and Linux Command-Line Fundamentals
 
-# Lesson 06 — Windows & Linux Command-Line Fundamentals
+**Section:** Operating-Systems
 
-## 1. What is CLI?
+## 1. What Is a Command-Line Interface (CLI)?
 
-**CLI (Command-Line Interface)** is a way to interact with a computer by typing commands instead of using graphical buttons and menus.
+A **Command-Line Interface (CLI)** is a way to interact with a computer by entering text commands instead of using graphical buttons, icons and menus.
 
-Through CLI, users can perform different tasks such as:
+Through CLI, users can perform different system and networking tasks, such as:
 
-- Managing files and folders.
+- Managing files and directories.
 - Checking system information.
 - Managing network settings.
 - Testing network connectivity.
-- Troubleshooting problems.
+- Troubleshooting network problems.
 - Managing users and services.
+- Automating repetitive tasks.
 
 ### CLI vs GUI
 
 **GUI (Graphical User Interface):** Users interact with a computer through windows, icons, buttons and menus.
 
-**CLI (Command-Line Interface):** Users interact with a computer by typing text commands.
+**CLI (Command-Line Interface):** Users interact with a computer by typing commands.
 
 | CLI | GUI |
 |---|---|
-| Uses text commands | Uses graphical elements |
-| Requires command knowledge | Usually easier for beginners |
-| Often faster for repetitive tasks | Often easier for visual tasks |
-| Supports automation and scripting | Automation may require additional tools |
-| Common in servers and network devices | Common in desktop computers |
+| Uses text commands. | Uses graphical elements. |
+| Requires knowledge of command syntax. | Usually easier for beginners. |
+| Can be faster for repetitive tasks. | Often easier for visual tasks. |
+| Supports scripting and automation. | Automation may require additional tools. |
+| Commonly used on servers and network devices. | Commonly used on desktop computers. |
 
 ### Simple Example
 
-Suppose you want to check the files inside a folder.
+Suppose you want to display the files inside a folder.
 
-Using GUI:
+**Using GUI:**
+
 1. Open File Explorer.
-2. Open the required folder.
+2. Navigate to the required folder.
 3. View the files.
 
-Using CLI:
+**Using Windows CMD:**
 
 ```cmd
 dir
 ```
 
-The command displays files and folders in the current Windows directory.
+This displays files and folders in the current directory.
 
-### Why is CLI Important for Network Engineers?
+### Why Is CLI Important for Network Engineers?
 
 Network Engineers use CLI to:
 
-- Configure network devices.
-- Check IP addresses.
-- Test connectivity.
+- Configure routers and switches.
+- Check IP addresses and network interfaces.
+- Test network connectivity.
 - Troubleshoot DNS problems.
-- Inspect network routes.
+- Inspect routing tables.
 - Manage Linux servers.
-- Automate repetitive tasks.
+- Monitor network connections.
+- Automate repetitive administrative tasks.
 
-Cisco routers and switches also provide a command-line interface for configuration and troubleshooting.
+Cisco routers and switches also provide a CLI for configuration, verification and troubleshooting.
 
 ---
 
@@ -65,18 +69,19 @@ Cisco routers and switches also provide a command-line interface for configurati
 
 Different operating systems provide different command-line environments.
 
-### 1. Windows Command Prompt (CMD)
+### 2.1 Windows Command Prompt (CMD)
 
-**CMD (Command Prompt)** is a command-line interpreter available in Windows.
+**CMD (Command Prompt)** is a traditional command-line interpreter available in Windows.
 
-It allows users to execute Windows commands and basic system operations.
+It allows users to execute Windows commands and perform basic system operations.
 
 Common uses:
 
-- Display files and folders.
-- Check IP configuration.
-- Test network connectivity.
-- Manage basic files and directories.
+- Displaying files and directories.
+- Checking IP configuration.
+- Testing network connectivity.
+- Managing basic files and folders.
+- Running batch scripts.
 
 Example:
 
@@ -86,31 +91,35 @@ ipconfig
 
 Displays network adapter IP configuration.
 
-### 2. Windows PowerShell
+### 2.2 Windows PowerShell
 
 **PowerShell** is a command-line shell and scripting language developed by Microsoft.
 
-It provides more advanced system administration and automation features than traditional CMD.
+It provides advanced system administration and automation capabilities.
 
-PowerShell works with structured objects, which makes it useful for managing Windows systems.
+Unlike traditional CMD commands that mainly work with text output, PowerShell uses structured objects that can be filtered, selected and passed between commands.
 
-Example:
+Examples:
+
+**Display Network Adapters**
 
 ```powershell
 Get-NetAdapter
 ```
 
-Displays network adapters.
+**Display Running Processes**
 
-Another example:
+```powershell
+Get-Process
+```
+
+**Display Windows Services**
 
 ```powershell
 Get-Service
 ```
 
-Displays Windows services.
-
-### 3. Linux Terminal
+### 2.3 Linux Terminal
 
 A **Linux Terminal** is an application that provides access to a command-line shell.
 
@@ -121,7 +130,7 @@ Common Linux shells include:
 - Fish
 - Sh
 
-Linux users commonly use Bash to execute commands and manage systems.
+Bash is widely used for Linux administration and shell scripting.
 
 Example:
 
@@ -129,27 +138,34 @@ Example:
 ip addr
 ```
 
-Displays network interface information.
+Displays network interface and IP address information.
 
-### CMD vs PowerShell vs Linux Terminal
+### CMD vs PowerShell vs Linux Shell
 
-| Feature | CMD | PowerShell | Linux Terminal |
+| Feature | CMD | PowerShell | Linux Shell |
 |---|---|---|---|
-| Platform | Windows | Windows and other platforms | Linux |
-| Main Purpose | Basic Windows commands | Administration and automation | Linux administration |
-| Command Style | Traditional commands | Cmdlets and commands | Shell commands |
+| Platform | Windows | Windows and other platforms | Linux and other Unix-like systems |
+| Main Purpose | Traditional Windows commands | Administration and automation | Linux administration and automation |
+| Command Style | Traditional commands | Cmdlets and other commands | Shell commands and utilities |
 | Example | `ipconfig` | `Get-NetAdapter` | `ip addr` |
 | Scripting | Batch files | PowerShell scripts | Shell scripts |
 
-**Important:** A terminal is the application that hosts a shell. Bash and PowerShell are examples of shells. CMD is both a command interpreter and the traditional Windows command-line environment.
+**Important Technical Notes:**
+
+- A terminal is the application that provides an interface to a shell.
+- CMD is a command interpreter.
+- PowerShell is a shell and scripting language.
+- Bash is a Linux shell.
+- PowerShell is also available on Linux and macOS.
+- A command entered into CMD may not work in PowerShell or Bash because command names and syntax differ.
 
 ---
 
 ## 3. Basic Command Syntax
 
-A command is an instruction given to the operating system.
+A command is an instruction given to an operating system through its command-line environment.
 
-Most commands contain a command name and may include options, parameters or arguments.
+A command may contain a command name, options, arguments and paths.
 
 ### Basic Command Structure
 
@@ -165,11 +181,11 @@ ping -n 4 192.168.1.1
 
 | Part | Meaning |
 |---|---|
-| `ping` | Command name |
-| `-n 4` | Option to send 4 requests in Windows |
-| `192.168.1.1` | Destination IP address |
+| `ping` | Command name. |
+| `-n 4` | Windows option to send four requests. |
+| `192.168.1.1` | Destination IP address. |
 
-### Important Terms
+### Important Command-Line Terms
 
 **Command:** The instruction executed by the system.
 
@@ -179,6 +195,8 @@ ping -n 4 192.168.1.1
 
 **Path:** The location of a file or directory.
 
+**Current Working Directory:** The directory in which the command-line shell is currently operating.
+
 ### Example — Windows CMD
 
 ```cmd
@@ -186,7 +204,7 @@ dir /w
 ```
 
 - `dir` displays files and folders.
-- `/w` changes the display format to wide view.
+- `/w` changes the display format to a wide view.
 
 ### Example — Linux
 
@@ -198,22 +216,56 @@ ls -l /home
 - `-l` displays detailed information.
 - `/home` is the directory being listed.
 
+### Getting Command Help
+
+Different command-line environments provide different help methods.
+
+**Windows CMD:**
+
+```cmd
+ipconfig /?
+```
+
+Displays help for the `ipconfig` command.
+
+**PowerShell:**
+
+```powershell
+Get-Help Get-NetAdapter
+```
+
+Displays help for a PowerShell command when the relevant help content is available.
+
+**Linux:**
+
+```bash
+man ls
+```
+
+Displays the manual page for the `ls` command when manual pages are installed.
+
+You can also use:
+
+```bash
+ls --help
+```
+
 ### Important Command-Line Tips
 
-- Read command syntax before executing it.
-- Use `command /?` in CMD to view help for many commands.
-- Use `Get-Help CommandName` in PowerShell.
-- Use `man command` in Linux where manual pages are installed.
+- Understand a command before executing it.
+- Check command syntax and available options.
+- Use quotes around paths containing spaces.
 - Be careful with commands that delete files or modify system settings.
 - Some commands require administrator or root privileges.
+- Do not execute unfamiliar commands copied from untrusted sources.
 
 ---
 
 ## 4. Windows CMD Basic Commands
 
-These commands are useful for everyday Windows system management.
+These commands are useful for everyday Windows system and file management.
 
-### 1. Display Current Directory
+### 4.1 Display Current Directory
 
 ```cmd
 cd
@@ -221,7 +273,7 @@ cd
 
 Displays the current working directory.
 
-### 2. List Files and Folders
+### 4.2 List Files and Folders
 
 ```cmd
 dir
@@ -229,7 +281,7 @@ dir
 
 Displays files and folders in the current directory.
 
-### 3. Change Directory
+### 4.3 Change Directory
 
 ```cmd
 cd Documents
@@ -237,7 +289,7 @@ cd Documents
 
 Moves into the Documents directory if it exists in the current location.
 
-### 4. Move to Parent Directory
+### 4.4 Move to Parent Directory
 
 ```cmd
 cd ..
@@ -245,7 +297,17 @@ cd ..
 
 Moves one directory level up.
 
-### 5. Clear Command Screen
+### 4.5 Change Drive and Directory
+
+```cmd
+cd /d D:\CCNA
+```
+
+Changes both the current drive and directory.
+
+The `/d` option is useful when moving between different Windows drives.
+
+### 4.6 Clear Command Screen
 
 ```cmd
 cls
@@ -253,39 +315,47 @@ cls
 
 Clears the CMD screen.
 
-### 6. Create a Directory
+### 4.7 Create a Directory
 
 ```cmd
 mkdir CCNA
 ```
 
-Creates a folder named CCNA in the current directory.
+Creates a folder named `CCNA` in the current directory.
 
-### 7. Create a Text File
+### 4.8 Create a Text File
 
 ```cmd
 echo Hello CCNA > notes.txt
 ```
 
-Creates a file named `notes.txt` and writes text into it. If the file already exists, its previous contents are overwritten.
+Creates a file named `notes.txt` and writes text into it.
 
-### 8. Display File Contents
+**Important:** If the file already exists, `>` overwrites its previous contents.
+
+To append text instead of overwriting:
+
+```cmd
+echo More CCNA Notes >> notes.txt
+```
+
+### 4.9 Display File Contents
 
 ```cmd
 type notes.txt
 ```
 
-Displays the contents of the text file.
+Displays the contents of a text file.
 
-### 9. Copy a File
+### 4.10 Copy a File
 
 ```cmd
 copy notes.txt backup.txt
 ```
 
-Copies the file to a new file named `backup.txt`.
+Copies the file into a new file named `backup.txt`.
 
-### 10. Rename a File
+### 4.11 Rename a File
 
 ```cmd
 ren notes.txt lesson.txt
@@ -293,15 +363,25 @@ ren notes.txt lesson.txt
 
 Renames the file.
 
-### 11. Delete a File
+### 4.12 Delete a File
 
 ```cmd
 del lesson.txt
 ```
 
-Deletes the specified file. Use carefully because the file may not be recoverable through the normal Recycle Bin.
+Deletes the specified file.
 
-### 12. Display Help
+**Warning:** CMD's `del` command does not normally move the file to the Recycle Bin. Use it carefully.
+
+### 4.13 Remove an Empty Directory
+
+```cmd
+rmdir CCNA
+```
+
+Removes an empty directory.
+
+### 4.14 Display Help
 
 ```cmd
 help
@@ -311,11 +391,148 @@ Displays a list of available CMD commands.
 
 ---
 
-## 5. Linux Basic Commands
+## 5. Windows PowerShell Basic Commands
+
+PowerShell is especially useful for system administration, network management and automation.
+
+PowerShell commands are commonly known as **cmdlets**.
+
+Many cmdlets follow a `Verb-Noun` naming convention.
+
+Examples:
+
+- `Get-Process`
+- `Get-Service`
+- `Get-ChildItem`
+- `Get-NetAdapter`
+
+### 5.1 Display Current Directory
+
+```powershell
+Get-Location
+```
+
+Displays the current working directory.
+
+### 5.2 List Files and Folders
+
+```powershell
+Get-ChildItem
+```
+
+Displays files and directories in the current location.
+
+The following alias can also be used:
+
+```powershell
+ls
+```
+
+### 5.3 Change Directory
+
+```powershell
+Set-Location Documents
+```
+
+Moves into the Documents directory.
+
+### 5.4 Create a Directory
+
+```powershell
+New-Item -ItemType Directory -Name CCNA
+```
+
+Creates a new directory named `CCNA`.
+
+### 5.5 Create a File
+
+```powershell
+New-Item -ItemType File -Name notes.txt
+```
+
+Creates an empty file named `notes.txt`.
+
+### 5.6 Write Text to a File
+
+```powershell
+Set-Content -Path notes.txt -Value "My CCNA Notes"
+```
+
+Creates or replaces the file contents with the specified text.
+
+### 5.7 Read File Contents
+
+```powershell
+Get-Content notes.txt
+```
+
+Displays the contents of a file.
+
+### 5.8 Copy a File
+
+```powershell
+Copy-Item notes.txt backup.txt
+```
+
+Copies the file.
+
+### 5.9 Rename a File
+
+```powershell
+Rename-Item notes.txt lesson.txt
+```
+
+Renames the file.
+
+### 5.10 Remove a File
+
+```powershell
+Remove-Item lesson.txt
+```
+
+Removes the specified file.
+
+**Warning:** Check the path carefully before using `Remove-Item`.
+
+### 5.11 Display Network Adapters
+
+```powershell
+Get-NetAdapter
+```
+
+Displays network adapters and their status.
+
+### 5.12 Display IP Configuration
+
+```powershell
+Get-NetIPConfiguration
+```
+
+Displays IP configuration information.
+
+### 5.13 Display Running Processes
+
+```powershell
+Get-Process
+```
+
+Displays running processes.
+
+### 5.14 Display Windows Services
+
+```powershell
+Get-Service
+```
+
+Displays Windows services.
+
+---
+
+## 6. Linux Basic Commands
 
 Linux commands are widely used for server administration, network management and troubleshooting.
 
-### 1. Display Current Directory
+### 6.1 Display Current Directory
 
 ```bash
 pwd
@@ -323,7 +540,7 @@ pwd
 
 Displays the current working directory.
 
-### 2. List Files and Directories
+### 6.2 List Files and Directories
 
 ```bash
 ls
@@ -331,7 +548,7 @@ ls
 
 Displays files and directories.
 
-### 3. Display Detailed File Information
+### 6.3 Display Detailed File Information
 
 ```bash
 ls -l
@@ -339,15 +556,15 @@ ls -l
 
 Displays file permissions, ownership, size and modification information.
 
-### 4. Change Directory
+### 6.4 Change Directory
 
 ```bash
 cd Documents
 ```
 
-Moves into the Documents directory.
+Moves into the Documents directory if it exists in the current location.
 
-### 5. Move to Parent Directory
+### 6.5 Move to Parent Directory
 
 ```bash
 cd ..
@@ -355,7 +572,15 @@ cd ..
 
 Moves one directory level up.
 
-### 6. Clear Terminal
+### 6.6 Move to Home Directory
+
+```bash
+cd ~
+```
+
+Moves to the current user's home directory.
+
+### 6.7 Clear Terminal
 
 ```bash
 clear
@@ -363,23 +588,25 @@ clear
 
 Clears the terminal screen.
 
-### 7. Create a Directory
+### 6.8 Create a Directory
 
 ```bash
 mkdir CCNA
 ```
 
-Creates a directory named CCNA.
+Creates a directory named `CCNA`.
 
-### 8. Create a File
+### 6.9 Create a File
 
 ```bash
 touch notes.txt
 ```
 
-Creates an empty file if it does not already exist. If it exists, its timestamps are updated.
+Creates an empty file if it does not already exist.
 
-### 9. Display File Contents
+If the file already exists, `touch` updates its timestamps.
+
+### 6.10 Display File Contents
 
 ```bash
 cat notes.txt
@@ -387,7 +614,7 @@ cat notes.txt
 
 Displays the contents of a file.
 
-### 10. Copy a File
+### 6.11 Copy a File
 
 ```bash
 cp notes.txt backup.txt
@@ -395,7 +622,7 @@ cp notes.txt backup.txt
 
 Copies the file.
 
-### 11. Rename or Move a File
+### 6.12 Rename or Move a File
 
 ```bash
 mv notes.txt lesson.txt
@@ -403,51 +630,63 @@ mv notes.txt lesson.txt
 
 Renames the file or moves it to another location.
 
-### 12. Remove a File
+### 6.13 Remove a File
 
 ```bash
 rm lesson.txt
 ```
 
-Removes the specified file. Use carefully because it does not normally move the file to a Recycle Bin.
+Removes the specified file.
 
-### 13. Display Command Help
+**Warning:** Linux `rm` does not normally move files to a graphical Trash or Recycle Bin. Use it carefully.
+
+### 6.14 Remove an Empty Directory
+
+```bash
+rmdir CCNA
+```
+
+Removes an empty directory.
+
+### 6.15 Display Command Help
 
 ```bash
 man ls
 ```
 
-Displays the manual page for the `ls` command, where manual pages are available.
+Displays the manual page for the `ls` command where manual pages are available.
 
 ---
 
-## 6. Windows vs Linux Commands
+## 7. Windows vs Linux Command Comparison
 
 Windows and Linux use different command names and syntax for many common tasks.
 
 However, some commands are similar.
 
-### Command Comparison Table
+### Basic Command Comparison
 
-| Task | Windows CMD | Linux |
-|---|---|---|
-| Current Directory | `cd` | `pwd` |
-| List Files | `dir` | `ls` |
-| Change Directory | `cd folder` | `cd folder` |
-| Parent Directory | `cd ..` | `cd ..` |
-| Clear Screen | `cls` | `clear` |
-| Create Folder | `mkdir folder` | `mkdir folder` |
-| Create File | `echo text > file.txt` | `touch file.txt` |
-| Display File | `type file.txt` | `cat file.txt` |
-| Copy File | `copy a.txt b.txt` | `cp a.txt b.txt` |
-| Rename File | `ren a.txt b.txt` | `mv a.txt b.txt` |
-| Delete File | `del file.txt` | `rm file.txt` |
+| Task | Windows CMD | PowerShell | Linux |
+|---|---|---|---|
+| Current Directory | `cd` | `Get-Location` | `pwd` |
+| List Files | `dir` | `Get-ChildItem` | `ls` |
+| Change Directory | `cd folder` | `Set-Location folder` | `cd folder` |
+| Parent Directory | `cd ..` | `cd ..` | `cd ..` |
+| Clear Screen | `cls` | `Clear-Host` | `clear` |
+| Create Folder | `mkdir folder` | `New-Item -ItemType Directory` | `mkdir folder` |
+| Create File | `echo text > file.txt` | `New-Item -ItemType File` | `touch file.txt` |
+| Display File | `type file.txt` | `Get-Content file.txt` | `cat file.txt` |
+| Copy File | `copy a.txt b.txt` | `Copy-Item a.txt b.txt` | `cp a.txt b.txt` |
+| Rename File | `ren a.txt b.txt` | `Rename-Item a.txt b.txt` | `mv a.txt b.txt` |
+| Delete File | `del file.txt` | `Remove-Item file.txt` | `rm file.txt` |
+
+**Note:** PowerShell supports aliases such as `dir`, `ls` and `cd`. These aliases do not necessarily behave exactly like their CMD or Linux counterparts.
 
 ### Important Differences
 
-**1. Command Case Sensitivity**
+#### 1. Command and Path Case Sensitivity
 
-Windows commands and file paths are generally case-insensitive by default.
+Windows commands and standard Windows file paths are generally case-insensitive by default.
 
 Linux command names and file paths are generally case-sensitive.
 
@@ -458,9 +697,9 @@ Documents
 documents
 ```
 
-These may refer to two different directories in Linux.
+These can refer to two different directories in Linux.
 
-**2. File Paths**
+#### 2. File Path Format
 
 Windows commonly uses backslashes:
 
@@ -474,9 +713,9 @@ Linux uses forward slashes:
 /home/Name/Documents
 ```
 
-**3. Administrator Privileges**
+#### 3. Administrator Privileges
 
-Windows CMD may require opening the terminal as Administrator.
+Windows CMD or PowerShell may need to be opened as Administrator for certain operations.
 
 Linux commonly uses `sudo` to execute commands with elevated privileges.
 
@@ -488,17 +727,24 @@ sudo apt update
 
 This updates package information on Debian-based Linux distributions.
 
-**Important:** Linux distributions may use different package managers. For example, Ubuntu uses APT, while Fedora commonly uses DNF.
+**Important:** Linux distributions can use different package managers.
+
+| Distribution | Common Package Manager |
+|---|---|
+| Ubuntu | APT |
+| Debian | APT |
+| Fedora | DNF |
+| Arch Linux | Pacman |
 
 ---
 
-## 7. Networking Commands — Introduction
+## 8. Networking Commands — Introduction
 
 Networking commands are among the most important tools for a Network Engineer.
 
-They help identify IP configuration, test connectivity, investigate DNS and inspect network routes.
+They help identify IP configuration, test connectivity, investigate DNS resolution, inspect routing information and troubleshoot network problems.
 
-### 1. ipconfig — Windows
+### 8.1 ipconfig — Windows
 
 ```cmd
 ipconfig
@@ -506,30 +752,31 @@ ipconfig
 
 Displays basic IP configuration.
 
-To display detailed information:
+For detailed information:
 
 ```cmd
 ipconfig /all
 ```
 
-Shows details such as:
+It can display:
 
-- IP address.
+- Network adapter name.
+- IPv4 and IPv6 addresses.
 - Subnet mask.
 - Default gateway.
-- MAC address.
-- DHCP status.
-- DNS servers.
+- Physical address (MAC).
+- DHCP information.
+- DNS server addresses.
 
-### 2. ping — Windows and Linux
+### 8.2 ping — Windows and Linux
 
-Windows:
+**Windows:**
 
 ```cmd
 ping 8.8.8.8
 ```
 
-Linux:
+**Linux:**
 
 ```bash
 ping -c 4 8.8.8.8
@@ -539,88 +786,113 @@ Tests whether a destination responds to ICMP Echo Requests.
 
 The Linux `-c 4` option sends four requests. Windows normally sends four requests by default when using `ping` without additional options.
 
-### 3. tracert — Windows
+### 8.3 tracert — Windows
 
 ```cmd
 tracert google.com
 ```
 
-Shows the network hops taken towards a destination.
+Displays the network hops towards a destination.
 
-### 4. traceroute — Linux
+### 8.4 traceroute — Linux
 
 ```bash
 traceroute google.com
 ```
 
-Shows the route towards a destination.
+Displays the network path towards a destination.
 
-Some Linux systems may require installing the traceroute utility.
+Some Linux systems may require installing the traceroute utility first.
 
-### 5. nslookup — Windows and Linux
+### 8.5 nslookup — Windows and Linux
 
 ```cmd
 nslookup google.com
 ```
 
-Queries DNS to find information about a domain name.
+Queries DNS to obtain information about a domain name.
 
-### 6. netstat — Windows and Linux
+The command is also available on many Linux distributions.
 
-Windows:
+### 8.6 netstat — Windows
 
 ```cmd
 netstat -ano
 ```
 
-Linux:
+Displays network connections and listening ports, including associated process IDs.
+
+Common options:
+
+- `-a` displays active connections and listening ports.
+- `-n` displays addresses and ports numerically.
+- `-o` displays the associated process ID.
+
+### 8.7 netstat and ss — Linux
+
+Traditional Linux command:
 
 ```bash
 netstat -tuln
 ```
 
-Displays network connection or listening-port information. On many modern Linux systems, `ss` is preferred.
+Displays listening TCP and UDP ports numerically.
 
-### 7. ip — Linux
+On many modern Linux distributions, `ss` is preferred:
+
+```bash
+ss -tuln
+```
+
+It displays listening TCP and UDP sockets.
+
+### 8.8 ip — Linux
+
+**Display Network Interfaces and IP Addresses**
 
 ```bash
 ip addr
 ```
 
-Displays IP addresses and network interface information.
+Displays network interfaces and their IP addresses.
+
+**Display Routing Table**
 
 ```bash
 ip route
 ```
 
-Displays the routing table.
+Displays the Linux routing table.
 
 ### Networking Command Summary
 
 | Command | Purpose |
 |---|---|
-| `ipconfig` | Displays Windows IP configuration |
-| `ping` | Tests basic IP connectivity |
-| `tracert` | Displays network path in Windows |
-| `traceroute` | Displays network path in Linux |
-| `nslookup` | Checks DNS name resolution |
-| `netstat` | Displays network connections and ports |
-| `ip addr` | Displays Linux IP addresses |
-| `ip route` | Displays Linux routing information |
+| `ipconfig` | Displays Windows IP configuration. |
+| `ping` | Tests basic IP connectivity. |
+| `tracert` | Displays network path in Windows. |
+| `traceroute` | Displays network path in Linux. |
+| `nslookup` | Checks DNS name resolution. |
+| `netstat -ano` | Displays Windows connections and associated PIDs. |
+| `ss -tuln` | Displays Linux listening TCP/UDP sockets. |
+| `ip addr` | Displays Linux IP addresses and interfaces. |
+| `ip route` | Displays Linux routing information. |
 
-### Important Troubleshooting Note
+### Important Troubleshooting Notes
 
-A successful ping does not always mean that every application or service is working.
-
-Similarly, a failed ping does not always mean the destination is offline. Firewalls and network policies may block ICMP traffic.
+- A successful ping does not guarantee that every application or service is working.
+- A failed ping does not always mean the destination is offline.
+- Firewalls and network policies may block ICMP traffic.
+- A DNS lookup can succeed even when the website itself is unavailable.
+- A routing problem may prevent communication even when local IP configuration is correct.
 
 Network Engineers use multiple commands and tests to identify the actual problem.
 
 ---
 
-## 8. Practical Lab — Windows CMD
+## 9. Practical Lab — Windows CMD and PowerShell
 
-In this practical, we will use Windows Command Prompt to explore directories, create files and run basic networking commands.
+In this practical, you will use Windows CMD and PowerShell to explore directories, create files and inspect basic network configuration.
 
 ### Practical 01 — Open CMD
 
@@ -719,7 +991,7 @@ Observe:
 - DNS servers.
 - Physical address (MAC).
 
-### Practical 11 — Test Local TCP/IP
+### Practical 11 — Test Local TCP/IP Stack
 
 ```cmd
 ping 127.0.0.1
@@ -765,6 +1037,40 @@ Observe the network hops.
 
 Some hops may not respond because of filtering or network policies.
 
+### Practical 15 — Explore PowerShell
+
+Open PowerShell and run:
+
+**Check Current Directory**
+
+```powershell
+Get-Location
+```
+
+**Display Network Adapters**
+
+```powershell
+Get-NetAdapter
+```
+
+**Display IP Configuration**
+
+```powershell
+Get-NetIPConfiguration
+```
+
+**Display Running Processes**
+
+```powershell
+Get-Process
+```
+
+**Display Windows Services**
+
+```powershell
+Get-Service
+```
+
 ### Practical Record
 
 | Task | Result |
@@ -781,25 +1087,34 @@ Some hops may not respond because of filtering or network policies.
 | Gateway Ping Result | |
 | DNS Lookup Result | |
 | Tracert Result | |
+| Network Adapters Checked in PowerShell | |
 
 ---
 
-## 9. Quick Revision
+## 10. Quick Revision
 
 - CLI stands for Command-Line Interface.
-- CLI allows users to interact with a system using text commands.
+- CLI allows users to interact with a computer using text commands.
 - GUI uses windows, icons, buttons and menus.
 - CMD is the traditional Windows command interpreter.
 - PowerShell is a shell and scripting language.
 - Linux Terminal provides access to a shell such as Bash.
 - Commands can contain options and arguments.
 - `dir` lists files in Windows CMD.
+- `Get-ChildItem` lists files in PowerShell.
 - `ls` lists files in Linux.
 - `ipconfig` displays Windows IP configuration.
 - `ip addr` displays Linux IP information.
 - `ping` tests basic IP connectivity.
 - `nslookup` checks DNS resolution.
 - `tracert` and `traceroute` help inspect network paths.
-- CLI knowledge is essential for network troubleshooting and device management.
+- `netstat` and `ss` help inspect network connections and sockets.
+- CLI knowledge is essential for network troubleshooting, system administration and device management.
 
 ---
+
+## 11. Lesson Navigation
+
+**Previous Lesson:** [Lesson 05 — Users, Groups and Access Control](05-Users-Groups-and-Access-Control.md)
+
+**Next Lesson:** [Networking Fundamentals — Lesson 01](../1.2-Networking-Fundamentals/01-Network-Adapter-and-IP-Configuration-in-Windows.md)
