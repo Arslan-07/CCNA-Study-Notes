@@ -1,5 +1,7 @@
 # Lesson 01 — CPU (Central Processing Unit)
 
+**Section:** Computer Hardware Fundamentals
+
 ## 1. What Is a CPU?
 
 CPU stands for **Central Processing Unit**. It is the main processing component of a computer system and is commonly known as the **brain of the computer**.
