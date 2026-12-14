@@ -1,122 +1,126 @@
+# Lesson 01 — CPU (Central Processing Unit)
 
-# LESSON 01 Computer Hardware Fundamentals
-## CPU (Central Processing Unit)
+## 1. What Is a CPU?
 
----
-
-## 1. What is a CPU?
-
-CPU stands for **Central Processing Unit**. It is the main processing component of a computer system. It is commonly known as the **brain of the computer**.
+CPU stands for **Central Processing Unit**. It is the main processing component of a computer system and is commonly known as the **brain of the computer**.
 
 The CPU executes program instructions, processes data, performs arithmetic and logical operations, and coordinates with other hardware components. It also executes instructions belonging to the operating system and applications.
 
 ### Simple Example
 
-When we open the Calculator application and enter `10 + 20`, the CPU executes the required instructions to perform the calculation. The result, `30`, is then displayed on the screen.
+When we open the Calculator application and enter `10 + 20`, the CPU executes the required instructions to perform the calculation. The result, `30`, is then made available to the application and displayed on the screen.
 
 ---
 
 ## 2. How Does a CPU Work?
 
-The CPU processes instructions by following a basic process called the **Fetch–Decode–Execute Cycle**.
+The CPU processes instructions through a basic process called the **Fetch–Decode–Execute Cycle**.
 
-This cycle has three main steps:
+This simplified cycle has three main stages:
 
-### Fetch–Decode–Execute Cycle
+1. **Fetch** — Retrieve the next instruction.
+2. **Decode** — Understand the instruction.
+3. **Execute** — Perform the required operation.
 
-1. **FETCH** – Get the instruction.
-2. **DECODE** – Understand the instruction.
-3. **EXECUTE** – Perform the instruction.
+The cycle repeats as the CPU processes further instructions.
 
-The cycle repeats for the next instruction.
+### 2.1 Fetch — Retrieve the Instruction
 
-### 2.1. Fetch — Get the Instruction
+Fetch means retrieving the next instruction that the CPU needs to process.
 
-Fetch means getting the next instruction that the CPU needs to process. The CPU retrieves instructions through the memory hierarchy. Instructions may be available in CPU cache or fetched from RAM when needed.
+Instructions are retrieved through the memory hierarchy. They may already be available in CPU cache or need to be fetched from RAM.
 
-**Example:**
+**Example:** When using Calculator, the CPU retrieves the instructions required to perform an addition operation.
 
-When we use a Calculator to calculate `10 + 20`, the CPU needs to get the required instruction to perform the addition.
+### 2.2 Decode — Understand the Instruction
 
-### 2.2. Decode — Understand the Instruction
-
-Decode means understanding what the instruction tells the CPU to do.
+Decode means interpreting the instruction to determine what operation needs to be performed.
 
 The CPU identifies:
 
 - What operation is required?
-- Which values are needed?
-- Which processing unit is required?
+- Which data or operands are needed?
+- Which processing resources are required?
+
+**Example:** The CPU interprets an instruction that requires adding two values.
+
+### 2.3 Execute — Perform the Instruction
+
+Execute means carrying out the operation specified by the instruction.
+
+The CPU uses the appropriate processing resources to perform the required task.
 
 **Example:**
-
-The CPU understands that it needs to add `10` and `20`.
-
-### 2.3. Execute — Perform the Instruction
-
-Execute means performing the operation according to the instruction. The CPU uses the appropriate processing unit to perform the required task.
-
-**Example:**
-
-The CPU performs the addition:
 
 `10 + 20 = 30`
 
-The result is made available to the Calculator application.
+The result becomes available to the Calculator application.
 
-### 2.4. Complete Example: How CPU Calculates 10 + 20
+### 2.4 Complete Example — Calculating 10 + 20
 
-Imagine that we open the Calculator application and enter `10 + 20`.
-
-| Step | What Happens |
+| Stage | What Happens |
 |---|---|
-| Fetch | CPU gets the required instructions. |
-| Decode | CPU understands that addition is required. |
-| Execute | CPU calculates `10 + 20`. |
-| Result | The result `30` becomes available and is displayed on the screen. |
+| Fetch | CPU retrieves the required instructions. |
+| Decode | CPU interprets the instruction as an addition operation. |
+| Execute | CPU performs the calculation. |
+| Result | The result `30` becomes available to the application. |
 
-> **Important Note:** Fetch–Decode–Execute is a simplified model of CPU instruction processing. Modern CPUs use advanced technologies such as pipelining and can process multiple instructions at different stages.
+> **Important:** Fetch–Decode–Execute is a simplified model of instruction processing. Modern CPUs use advanced techniques such as pipelining, instruction-level parallelism and out-of-order execution to improve performance.
 
 ---
 
 ## 3. Main Components of a CPU
 
-A CPU has three important components:
+Three important components traditionally used to explain CPU operation are:
 
-### 3.1. ALU (Arithmetic Logic Unit)
+### 3.1 Arithmetic Logic Unit (ALU)
 
-The ALU performs mathematical and logical operations.
+The ALU performs arithmetic and logical operations.
 
-- **Arithmetic:** Addition, subtraction, multiplication and division.
-- **Logical:** Comparisons such as greater than, less than and equal to.
+**Arithmetic operations:**
+- Addition
+- Subtraction
+- Multiplication
+- Division
 
-**Example:** Calculating `10 + 20`.
+**Logical operations:**
+- Comparisons such as greater than, less than and equal to.
+- Boolean operations such as AND, OR and NOT.
 
-### 3.2. CU (Control Unit)
+**Example:** Performing the calculation `10 + 20`.
 
-The Control Unit manages and coordinates CPU operations.
+### 3.2 Control Unit (CU)
 
-- Controls instruction processing.
-- Directs other CPU components.
-- Coordinates the movement of data between components.
+The Control Unit coordinates and controls CPU operations.
 
-**Example:** It directs the appropriate CPU components to perform an addition operation.
+Its responsibilities include:
 
-### 3.3. Registers
+- Directing instruction processing.
+- Coordinating CPU components.
+- Controlling the movement of data between processing resources.
 
-Registers are very small and very fast storage locations inside the CPU.
+**Example:** The Control Unit helps coordinate the resources needed to execute an addition instruction.
 
-They temporarily hold data, instructions, memory addresses and intermediate results needed during processing.
+### 3.3 Registers
 
-**Example:** Registers can temporarily hold the numbers `10` and `20` while the CPU performs addition.
+Registers are very small and extremely fast storage locations inside the CPU.
+
+They temporarily hold information required during processing, including:
+
+- Data
+- Instructions
+- Memory addresses
+- Intermediate results
+
+**Example:** Registers can hold the operands and intermediate information required while the CPU performs a calculation.
 
 ### CPU Components Summary
 
 | Component | Main Function |
 |---|---|
-| ALU | Performs calculations and comparisons. |
-| Control Unit | Controls and coordinates CPU operations. |
-| Registers | Temporarily hold data and instructions. |
+| ALU | Performs arithmetic and logical operations. |
+| Control Unit | Coordinates and controls CPU operations. |
+| Registers | Temporarily hold processing information. |
 
 **Remember:** ALU calculates, CU controls, and registers temporarily store information.
 
@@ -124,61 +128,104 @@ They temporarily hold data, instructions, memory addresses and intermediate resu
 
 ## 4. CPU Specifications
 
-CPU specifications describe its performance, capabilities and processing features.
+CPU specifications describe its capabilities, design and performance characteristics.
 
 | Specification | Explanation |
 |---|---|
-| Clock Speed | Number of clock cycles per second, measured in GHz. |
+| Clock Speed | Operating frequency measured in Hz, commonly GHz. |
 | Cores | Independent physical processing units inside a CPU. |
-| Threads | Execution paths supported by the CPU. |
-| Cache Memory | Small, high-speed memory used to access frequently needed data quickly. |
+| Threads | Logical execution contexts supported by a CPU. |
+| Cache Memory | Small, high-speed memory that stores frequently needed instructions and data. |
 | Architecture | CPU design and instruction-set architecture, such as x86-64 or ARM. |
-| TDP | A thermal design guideline used for cooling-system planning, not a direct measurement of maximum power consumption. |
+| TDP | Thermal Design Power, a guideline used for designing the cooling system. |
 
 ### Important Technical Terms
 
-- **Clock Speed:** A 3.0 GHz CPU has a clock frequency of 3 billion cycles per second. One cycle does not necessarily mean one instruction.
-- **Cores:** More cores can help a CPU handle multiple tasks efficiently, depending on the workload.
-- **Threads:** A CPU with 4 cores and 8 logical processors can support 8 logical execution contexts.
-- **Cache:** L1 is generally the smallest and fastest cache; L2 and L3 are generally larger.
+**Clock Speed**
+
+A 3.0 GHz CPU has a clock frequency of approximately 3 billion cycles per second.
+
+One clock cycle does not necessarily represent one instruction. Actual performance also depends on CPU architecture, workload, core count and other factors.
+
+**Cores**
+
+Cores are physical processing units inside a CPU. Multiple cores allow a processor to handle multiple tasks or instruction streams more efficiently, depending on the workload.
+
+**Threads**
+
+Threads are logical execution contexts. For example, a CPU with 4 physical cores and support for 8 logical processors can expose 8 logical execution contexts to the operating system.
+
+**Cache Memory**
+
+Cache is high-speed memory located inside or closely integrated with the CPU.
+
+- **L1 Cache:** Generally the smallest and fastest cache.
+- **L2 Cache:** Usually larger than L1.
+- **L3 Cache:** Often larger and may be shared among multiple CPU cores.
+
+Cache helps reduce the time required to access frequently needed information.
+
+**Architecture**
+
+CPU architecture describes how a processor is designed and which instructions it supports.
+
+Common examples include:
+
+- x86-64
+- ARM
+
+**TDP (Thermal Design Power)**
+
+TDP is a thermal design guideline used to help determine cooling requirements. It should not be treated as a direct measurement of maximum electrical power consumption.
 
 ---
 
-## 5. What Is the Role of a CPU in Networking?
+## 5. Role of a CPU in Networking
 
-CPU plays an important role in networking devices such as routers, switches, firewalls and servers.
+The CPU plays an important role in networking devices such as:
+
+- Routers
+- Switches
+- Firewalls
+- Network servers
 
 ### Main Networking Responsibilities
 
-1. **Routing Decisions:** Helps process routing protocols and maintain routing information.
-2. **Network Management:** Handles management tasks such as monitoring and configuration.
+1. **Routing Decisions:** Processes routing protocols and helps maintain routing information.
+2. **Network Management:** Handles configuration, monitoring and management operations.
 3. **Control Plane:** Processes control information used to make network decisions.
 4. **Security Operations:** Handles certain firewall, access-control and security functions.
 5. **Protocol Processing:** Processes network protocols and management messages.
 
 ### Example — Router
 
-A router uses its CPU to process routing protocol information and manage its operation.
+A router uses its CPU to process routing protocol information, maintain routing tables and manage its operation.
 
-### Important Technical Note
+### CPU vs ASIC in Networking Devices
 
-Not every network packet is processed directly by the CPU. Many modern routers and switches use specialized hardware, such as **ASICs**, to forward packets efficiently.
+Not every network packet is processed directly by the CPU.
 
-- **CPU:** Commonly handles control-plane and management tasks.
-- **ASIC:** Accelerates packet forwarding in many networking devices.
+Many modern routers and switches use specialized hardware called **Application-Specific Integrated Circuits (ASICs)** to forward packets efficiently.
+
+| Component | Main Responsibility |
+|---|---|
+| CPU | Commonly handles control-plane and management tasks. |
+| ASIC | Accelerates packet forwarding in supported networking devices. |
+
+**Important:** The division of work between the CPU and specialized forwarding hardware depends on the architecture and capabilities of the networking device.
 
 ---
 
 ## 6. Practical — Check Your Computer's CPU
 
-You can check your CPU information using Windows.
+Windows provides several ways to inspect CPU information.
 
 ### Method 1 — Task Manager
 
 1. Press `Ctrl + Shift + Esc`.
 2. Open the **Performance** tab.
 3. Select **CPU**.
-4. Check the following information:
+4. Review the following information:
    - Processor name
    - Current speed
    - Base speed
@@ -193,14 +240,14 @@ Open PowerShell and execute:
 Get-CimInstance Win32_Processor | Format-List Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed
 ```
 
-### What These Values Mean
+### Understanding the Output
 
 | Property | Meaning |
 |---|---|
-| Name | CPU model |
-| NumberOfCores | Number of physical cores |
-| NumberOfLogicalProcessors | Number of logical processors |
-| MaxClockSpeed | Reported maximum clock speed in MHz |
+| Name | CPU model name. |
+| NumberOfCores | Number of physical CPU cores. |
+| NumberOfLogicalProcessors | Number of logical processors reported to Windows. |
+| MaxClockSpeed | Reported maximum clock speed in MHz. |
 
 ### Method 3 — Check Current CPU Speed
 
@@ -210,7 +257,7 @@ Execute:
 Get-CimInstance Win32_Processor | Select-Object Name, CurrentClockSpeed, MaxClockSpeed
 ```
 
-> **Note:** These PowerShell values are reported by Windows. MaxClockSpeed is not necessarily the CPU's maximum Turbo frequency.
+**Note:** These values are reported by Windows. `MaxClockSpeed` is not necessarily the processor's maximum Turbo frequency. Actual CPU speed can change depending on workload, temperature and power settings.
 
 ---
 
@@ -220,16 +267,15 @@ Get-CimInstance Win32_Processor | Select-Object Name, CurrentClockSpeed, MaxCloc
 |---|---|
 | CPU | Executes instructions and processes data. |
 | CPU Cycle | Fetch → Decode → Execute. |
-| ALU | Performs calculations and logical operations. |
-| CU | Controls CPU operations. |
-| Registers | Hold temporary processing information. |
-| Clock Speed | Measured in GHz. |
+| ALU | Performs arithmetic and logical operations. |
+| Control Unit | Coordinates CPU operations. |
+| Registers | Temporarily hold processing information. |
+| Clock Speed | Operating frequency measured in GHz. |
 | Cores | Physical processing units. |
-| Threads | Logical execution paths. |
+| Threads | Logical execution contexts. |
 | Cache Memory | Stores frequently needed data for faster access. |
-| Architecture | Defines CPU design and instruction set. |
-| Networking | Supports control, management and processing tasks. |
+| Architecture | Defines CPU design and instruction-set capabilities. |
+| Networking | Supports control-plane, management and processing tasks. |
+| ASIC | Accelerates packet forwarding in many networking devices. |
 
 ---
-
-**End of Lesson 01 — CPU (Central Processing Unit)**
