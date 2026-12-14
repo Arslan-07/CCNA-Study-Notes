@@ -605,6 +605,6 @@ Replace `192.168.1.1` with your actual default gateway address.
 
 ---
 
-**Previous Lesson:** [Lesson 07 — BIOS, UEFI and POST](07-BIOS-UEFI-and-POST.md)
+**Previous Lesson:** [Lesson 08 — Power Supply and Basic Hardware Checks](08-Power-Supply-and-Basic-Hardware-Checks.md)
 
-**Next Lesson:** To Be Announced
+Basic Topics Covered In **Section:** Computer Hardware Fundamentals
