@@ -1,4 +1,4 @@
-# Lesson 12 — File Systems, Files, Directories & Permissions
+# Lesson 03 — File Systems, Files, Directories & Permissions
 
 ## 1. What is a File System?
 
