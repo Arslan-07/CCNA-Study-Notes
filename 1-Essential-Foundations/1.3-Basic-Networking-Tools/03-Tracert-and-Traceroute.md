@@ -1,6 +1,6 @@
 
 
-# 03 Tracert and Traceroute – Network Path Tracing
+# 03 - Tracert and Traceroute – Network Path Tracing
 
 ## 1. Introduction
 
