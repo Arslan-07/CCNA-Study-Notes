@@ -1,26 +1,32 @@
-# Lesson 07: Route Command and Routing Table Management
+
+# 07 - Route Command and Routing Table Management
 
 ## 1. Introduction
 
-The `route` command is a network troubleshooting and administration tool used to view and manage a computer's routing table.
+The `route` command and routing-table utilities are used to inspect and manage the routes maintained by an operating system.
 
-A routing table contains information that helps a computer decide where to send outgoing IP packets.
+A routing table contains information that helps a computer determine where to forward outgoing IP packets.
 
-Whenever a computer communicates with another device, it checks the destination IP address and uses its routing table to determine the appropriate next hop or network interface.
+Whenever a computer sends an IP packet, its operating system examines the destination IP address and selects an appropriate route. This route identifies the outgoing network interface and, when required, the next-hop gateway.
 
 **Example:**
 
-Suppose your computer has the following network configuration:
+Suppose a computer has the following network configuration:
 
-- IP Address: `192.168.1.10`
-- Subnet Mask: `255.255.255.0`
-- Default Gateway: `192.168.1.1`
+```text
+IP Address:      192.168.1.10
+Subnet Mask:     255.255.255.0
+Default Gateway: 192.168.1.1
+```
 
-If your computer wants to communicate with `192.168.1.20`, the destination is on the local network.
+Consider two destinations:
 
-However, if it wants to communicate with `8.8.8.8`, it needs to forward the packet through its default gateway.
+- `192.168.1.20`: This destination belongs to the computer's local subnet. The computer can communicate with it directly.
+- `8.8.8.8`: This destination is outside the local subnet. The computer normally forwards the packet through its default gateway.
 
-The routing table helps the computer make this decision.
+The routing table helps the operating system make this forwarding decision.
+
+**Important:** This lesson focuses on routing tables maintained by Windows and Linux computers. Router routing tables and routing protocols are related concepts but are not the same as a computer's operating-system routing table.
 
 ## 2. What Is a Routing Table?
 
@@ -32,9 +38,9 @@ Each routing entry generally contains:
 |---|---|
 | Destination | Destination network or host |
 | Netmask / Prefix | Identifies the destination network size |
-| Gateway / Next Hop | Router address used to reach a destination |
+| Gateway / Next Hop | Router address used to reach a destination, when required |
 | Interface | Local network interface used to forward packets |
-| Metric | Cost or preference of a route |
+| Metric | Route preference or cost used by the operating system |
 
 The exact columns and terminology differ between Windows and Linux.
 
@@ -47,67 +53,74 @@ The exact columns and terminology differ between Windows and Linux.
 
 The first entry represents the directly connected local network.
 
-The second entry represents the default route.
+The second entry represents the IPv4 default route.
+
+**Note:** This is a simplified example. Actual routing tables may contain additional routes for host addresses, loopback networks, VPNs, IPv6, and other network interfaces.
 
 ## 3. How Does Routing Work?
 
-When a computer needs to send an IP packet, it checks its routing table to determine the best matching route.
+When a computer needs to send an IP packet, its operating system checks the routing table to determine the appropriate route.
 
 A simplified process:
 
 1. The computer identifies the destination IP address.
-2. It checks the available routing entries.
-3. It selects the most specific matching route.
-4. It identifies the next hop and outgoing interface.
-5. It forwards the packet through the selected interface.
+2. It examines the available routing entries.
+3. It identifies routes that match the destination.
+4. It selects the most specific matching route.
+5. It determines the outgoing interface and next hop, if required.
+6. It forwards the packet through the selected interface.
 
 ### Routing Decision Diagram
 
 ```text
-        Computer
-            |
-            | Packet for destination IP
-            |
-     Check Routing Table
-            |
-            v
-    Find Best Matching Route
-            |
-       +----+----+
-       |         |
-       v         v
-   Local       Remote
-   Network     Network
-       |         |
-       v         v
-   Directly   Default Gateway
-   Connected       |
-       |           v
-       v        Router
-   Destination
+             Computer
+                 |
+                 v
+        Packet for Destination
+                 |
+                 v
+         Check Routing Table
+                 |
+                 v
+       Find Best Matching Route
+                 |
+          +------+------+
+          |             |
+          v             v
+      Local Route    Remote Route
+          |             |
+          v             v
+    Direct Delivery  Next-Hop Gateway
+          |             |
+          v             v
+      Destination     Router
 ```
 
-**Important:** Routers also maintain routing tables, but a computer's operating-system routing table and a router's routing table are separate. A computer normally uses its default gateway to reach remote networks.
+**Important:** The computer's routing table determines how the computer forwards its own packets. A router independently examines its routing table when forwarding packets received from other devices.
 
 ## 4. Important Routing Concepts
 
 ### 4.1 Directly Connected Route
 
-A directly connected route represents a network that is available through one of the computer's active network interfaces.
+A directly connected route represents a network available through an active local network interface.
 
 Example:
 
 ```text
-IP Address: 192.168.1.10
+IP Address:  192.168.1.10
 Subnet Mask: 255.255.255.0
-Network:    192.168.1.0/24
+Network:     192.168.1.0/24
 ```
 
-The computer can communicate with other devices on this local subnet without sending traffic to its default gateway.
+The computer can communicate with other devices in the same local subnet without sending the packet to its default gateway.
+
+The operating system uses the local interface to deliver the packet.
+
+For IPv4 Ethernet networks, the computer may need to resolve the destination's MAC address before sending the frame. IPv6 uses Neighbor Discovery for address resolution.
 
 ### 4.2 Default Route
 
-A default route is used when no more specific routing-table entry matches the destination.
+A default route is used when no more specific route matches the destination.
 
 It is commonly used to reach networks outside the local network.
 
@@ -121,16 +134,19 @@ Example:
 
 ```text
 Destination: 0.0.0.0
+Netmask:     0.0.0.0
 Gateway:     192.168.1.1
 ```
 
-This tells the computer to send otherwise-unmatched IPv4 traffic to `192.168.1.1`.
+This tells the computer to forward otherwise-unmatched IPv4 traffic through `192.168.1.1`.
 
 For IPv6, the default route is:
 
 ```text
 ::/0
 ```
+
+A computer does not necessarily have a default route. If no matching route exists, the operating system may be unable to forward the packet.
 
 ### 4.3 Static Route
 
@@ -143,19 +159,43 @@ Destination Network: 10.10.10.0/24
 Next-Hop Gateway:    192.168.1.254
 ```
 
-A static route tells the computer to use `192.168.1.254` to reach `10.10.10.0/24`.
+This route tells the computer to use `192.168.1.254` to reach `10.10.10.0/24`.
 
-### 4.4 Metric
+The next-hop gateway must be reachable through an appropriate network interface.
 
-A metric represents the cost or preference associated with a route.
+Static routes are useful when a computer needs to access a specific remote network through a gateway other than its normal default gateway.
 
-When multiple routes match a destination with the same prefix length, the routing implementation can use metrics and other route-selection rules to choose between them.
+### 4.4 Dynamic Routes
+
+Some routes are learned or installed automatically rather than manually configured.
+
+Examples include:
+
+- Routes associated with active network interfaces.
+- Default gateways received through DHCP.
+- IPv6 routes learned through Router Advertisements.
+- Routes installed by VPN software.
+- Routes learned through routing protocols on systems configured to participate in routing.
+
+The exact route sources depend on the operating system and network configuration.
+
+### 4.5 Route Metric
+
+A metric represents a route's cost or preference.
+
+When multiple routes have the same destination prefix length, the operating system may use metrics and other route-selection rules to choose between them.
 
 A lower metric is generally preferred when comparing otherwise equivalent routes.
 
-### 4.5 Longest Prefix Match
+**Windows:** Route selection can consider both the route metric and interface metric.
 
-The most specific matching route is normally selected.
+**Linux:** Route metrics help distinguish routes with otherwise equivalent destinations and priorities.
+
+Metric behaviour is platform-dependent, so do not assume that a metric value has identical meaning across every operating system.
+
+### 4.6 Longest Prefix Match
+
+The most specific matching route is normally preferred.
 
 For example, suppose a routing table contains:
 
@@ -165,25 +205,27 @@ For example, suppose a routing table contains:
 10.10.10.0/24
 ```
 
-For destination `10.10.10.25`, the `/24` route is the most specific match.
+For destination `10.10.10.25`, all three entries match.
 
-This selection principle is called **Longest Prefix Match**.
+However, the `/24` route is the most specific match because it contains the greatest number of network bits.
+
+This selection principle is called **Longest Prefix Match (LPM)**.
+
+**Important:** Longest Prefix Match is evaluated before comparing route preferences for routes with the same prefix length. A less-specific route with a lower metric does not normally override a more-specific matching route.
 
 ## 5. Windows Route Command
 
-Windows provides the `route` command to display and modify the IPv4 and IPv6 routing tables.
+Windows provides the `route` command to display and modify IPv4 and IPv6 routing tables.
 
-Open Command Prompt or PowerShell.
+Open Command Prompt or PowerShell to execute these commands.
 
 ### 5.1 Display the Routing Table
-
-Command:
 
 ```cmd
 route print
 ```
 
-Displays the routing table and related network interface information.
+Displays routing-table information and network interface details.
 
 ### 5.2 Display IPv4 Routes
 
@@ -207,7 +249,7 @@ Displays IPv6 routing entries.
 route print 192.168.1.0
 ```
 
-Displays matching route information for the specified destination.
+Displays matching routing information for the specified destination.
 
 ### 5.5 Add a Static Route
 
@@ -225,7 +267,7 @@ route add 10.10.10.0 mask 255.255.255.0 192.168.1.254
 
 This adds a route to `10.10.10.0/24` through gateway `192.168.1.254`.
 
-**Note:** Run Command Prompt as Administrator when administrative privileges are required.
+Administrative privileges may be required. Open Command Prompt as Administrator when necessary.
 
 ### 5.6 Add a Persistent Static Route
 
@@ -243,7 +285,7 @@ route -p add 10.10.10.0 mask 255.255.255.0 192.168.1.254
 
 The `-p` option makes the route persistent across system restarts.
 
-Without `-p`, the manually added route is generally temporary.
+Without `-p`, a manually added route is generally temporary and may disappear after a restart.
 
 ### 5.7 Delete a Static Route
 
@@ -261,6 +303,8 @@ route delete 10.10.10.0
 
 Removes the matching route to the specified destination.
 
+If multiple matching entries exist, verify the routing table before deleting a route.
+
 ### 5.8 Change an Existing Route
 
 Syntax:
@@ -275,7 +319,9 @@ Example:
 route change 10.10.10.0 mask 255.255.255.0 192.168.1.253
 ```
 
-Changes the gateway for the existing route.
+Changes the gateway associated with an existing route.
+
+The destination route must already exist.
 
 ### 5.9 Set a Route Metric
 
@@ -285,7 +331,9 @@ Example:
 route add 10.20.20.0 mask 255.255.255.0 192.168.1.254 metric 20
 ```
 
-Adds a route with a metric of `20`.
+Adds a route with a route metric of `20`.
+
+The effective route preference on Windows can also be influenced by the interface metric.
 
 ### 5.10 Use a Specific Network Interface
 
@@ -303,13 +351,15 @@ Then use the interface index:
 route add 10.30.30.0 mask 255.255.255.0 192.168.1.254 if 12
 ```
 
-Here, `12` is an example interface index. Use the actual index from your computer.
+Here, `12` is an example interface index.
+
+Use the actual index displayed by your computer.
 
 ## 6. Linux Route Management
 
 Linux provides the legacy `route` command and the modern `ip route` command.
 
-The `ip route` command is preferred on modern Linux distributions.
+The `ip route` command is preferred on modern Linux distributions and is part of the `iproute2` utility suite.
 
 ### 6.1 Display the Routing Table
 
@@ -325,7 +375,7 @@ Alternative:
 ip route show
 ```
 
-Displays the IPv4 routing table.
+Displays the main IPv4 routing table.
 
 ### 6.2 Display the Default Gateway
 
@@ -345,15 +395,23 @@ Explanation:
 - `via 192.168.1.1`: Next-hop gateway.
 - `dev eth0`: Outgoing network interface.
 
-### 6.3 Display IPv6 Routes
+### 6.3 Display IPv4 Routes
+
+```bash
+ip -4 route
+```
+
+Displays IPv4 routing entries.
+
+### 6.4 Display IPv6 Routes
 
 ```bash
 ip -6 route
 ```
 
-Displays the IPv6 routing table.
+Displays IPv6 routing entries.
 
-### 6.4 Find the Route to a Specific Destination
+### 6.5 Find the Route to a Specific Destination
 
 ```bash
 ip route get 8.8.8.8
@@ -361,9 +419,11 @@ ip route get 8.8.8.8
 
 This command asks the Linux routing system how it would reach `8.8.8.8`.
 
-It can display the selected gateway, interface, and source address.
+It can display the selected gateway, outgoing interface, and source address.
 
-### 6.5 Add a Static Route
+This is particularly useful when a computer has multiple network interfaces or gateways.
+
+### 6.6 Add a Static Route
 
 Syntax:
 
@@ -379,7 +439,9 @@ sudo ip route add 10.10.10.0/24 via 192.168.1.254
 
 Adds a route to `10.10.10.0/24` through `192.168.1.254`.
 
-### 6.6 Add a Default Route
+The next-hop gateway must be reachable through an appropriate interface.
+
+### 6.7 Add a Default Route
 
 ```bash
 sudo ip route add default via 192.168.1.1
@@ -387,9 +449,9 @@ sudo ip route add default via 192.168.1.1
 
 Adds a default route through `192.168.1.1`.
 
-Only configure a default route when the gateway is reachable through the appropriate interface and the configuration is intended for that machine.
+Only configure a default route when the gateway is reachable and the configuration is intended for that computer.
 
-### 6.7 Delete a Static Route
+### 6.8 Delete a Static Route
 
 ```bash
 sudo ip route del 10.10.10.0/24
@@ -397,15 +459,15 @@ sudo ip route del 10.10.10.0/24
 
 Removes the specified route.
 
-### 6.8 Change or Replace a Route
+### 6.9 Change or Replace a Route
 
 ```bash
 sudo ip route replace 10.10.10.0/24 via 192.168.1.253
 ```
 
-Creates the route if it does not exist or replaces the existing matching route.
+Creates the route if it does not exist or replaces the matching route if it already exists.
 
-### 6.9 Specify a Network Interface
+### 6.10 Specify a Network Interface
 
 ```bash
 sudo ip route add 10.20.20.0/24 via 192.168.1.254 dev eth0
@@ -415,7 +477,7 @@ Specifies `eth0` as the outgoing interface.
 
 Replace `eth0` with the actual interface name on your Linux system.
 
-### 6.10 Set a Route Metric
+### 6.11 Set a Route Metric
 
 ```bash
 sudo ip route add 10.30.30.0/24 via 192.168.1.254 metric 100
@@ -423,7 +485,9 @@ sudo ip route add 10.30.30.0/24 via 192.168.1.254 metric 100
 
 Adds the route with a metric of `100`.
 
-### 6.11 Legacy Linux Route Command
+When comparing otherwise equivalent routes, the metric helps determine route preference.
+
+### 6.12 Legacy Linux Route Command
 
 Some Linux systems also support the older `route` command.
 
@@ -445,7 +509,11 @@ Delete a network route:
 sudo route del -net 10.10.10.0 netmask 255.255.255.0
 ```
 
-The legacy command may not be installed by default. Prefer `ip route` for modern Linux administration.
+The legacy command may not be installed by default.
+
+Prefer `ip route` for modern Linux administration.
+
+**Important:** Routes added with `ip route` are normally runtime configuration. They may disappear after a restart or network service reconfiguration. Persistent routes should be configured through the appropriate network management system, such as NetworkManager, Netplan, or systemd-networkd.
 
 ## 7. Windows vs Linux Route Commands
 
@@ -461,7 +529,7 @@ The legacy command may not be installed by default. Prefer `ip route` for modern
 | Check destination route | `route print` | `ip route get` |
 | Set route metric | `metric` option | `metric` option |
 
-## 8. Practical Routing Examples
+## 8. Understanding Route Selection with Examples
 
 ### Scenario 1: Reach a Remote Network
 
@@ -493,7 +561,29 @@ sudo ip route add 10.10.10.0/24 via 192.168.1.254
 
 The computer can now use the specified next hop for matching destinations, provided the gateway and remote network are correctly configured.
 
-### Scenario 2: Incorrect Default Gateway
+### Scenario 2: Longest Prefix Match
+
+Suppose a routing table contains these routes:
+
+```text
+10.0.0.0/8       via 192.168.1.1
+10.10.0.0/16    via 192.168.1.2
+10.10.10.0/24   via 192.168.1.254
+```
+
+A computer needs to reach:
+
+```text
+Destination: 10.10.10.25
+```
+
+All three routes match the destination.
+
+The `/24` route is selected because it is the most specific matching route.
+
+This is an example of Longest Prefix Match.
+
+### Scenario 3: Incorrect Default Gateway
 
 Suppose a computer has an incorrect default gateway:
 
@@ -502,7 +592,7 @@ Incorrect Gateway: 192.168.1.254
 Correct Gateway:   192.168.1.1
 ```
 
-Check the routing table:
+Check the routing table.
 
 Windows:
 
@@ -518,9 +608,11 @@ ip route
 
 An incorrect default route may prevent the computer from reaching external networks.
 
-Correct the configuration using the appropriate network configuration method for your operating system. Do not blindly add another default route, as multiple defaults can affect route selection.
+Correct the configuration using the appropriate network configuration method for your operating system.
 
-### Scenario 3: Multiple Network Interfaces
+Do not blindly add another default route, because multiple default routes can affect route selection.
+
+### Scenario 4: Multiple Network Interfaces
 
 A computer has two interfaces:
 
@@ -534,7 +626,7 @@ Wi-Fi:
 
 It may have multiple routes and gateways.
 
-Check which interface and gateway will be used:
+Check which interface and gateway will be used.
 
 Windows:
 
@@ -561,8 +653,8 @@ The routing table is an important part of network troubleshooting.
 | Cannot reach remote network | Missing route | Check routing table |
 | Internet not working | Incorrect default gateway | Verify default route |
 | Traffic uses wrong interface | Incorrect route or metric | Check route selection |
-| Static route not working | Incorrect next-hop address | Verify gateway reachability |
-| Route disappears after restart | Route was not persistent | Configure persistent routing |
+| Static route not working | Incorrect or unreachable next hop | Verify gateway reachability |
+| Route disappears after restart | Route was not configured persistently | Configure persistent routing |
 | Some destinations work, others fail | Missing or incorrect specific route | Check matching destination routes |
 
 ### Recommended Troubleshooting Sequence
@@ -581,6 +673,8 @@ Linux:
 ip addr
 ```
 
+Verify the IP address, subnet configuration, and active network interface.
+
 **Step 2: Check the Routing Table**
 
 Windows:
@@ -594,6 +688,8 @@ Linux:
 ```bash
 ip route
 ```
+
+Look for directly connected routes, static routes, and the default route.
 
 **Step 3: Check the Default Gateway**
 
@@ -609,13 +705,17 @@ Linux:
 ip route show default
 ```
 
+Confirm that the configured gateway is correct for the network.
+
 **Step 4: Test the Gateway**
 
 ```cmd
 ping 192.168.1.1
 ```
 
-**Step 5: Check the Route to a Remote Destination**
+A successful response provides evidence of connectivity to the gateway. A failed response does not automatically prove that the gateway is unreachable because ICMP may be filtered.
+
+**Step 5: Check the Selected Route**
 
 Linux:
 
@@ -628,6 +728,8 @@ Windows:
 ```cmd
 route print
 ```
+
+Inspect the matching destination route, gateway, interface, and metric.
 
 **Step 6: Trace the Network Path**
 
@@ -643,6 +745,8 @@ Linux:
 traceroute 8.8.8.8
 ```
 
+These commands help investigate the network path beyond the local computer.
+
 A missing or incorrect route is only one possible cause of connectivity failure. Firewalls, interface status, DNS, and remote network configuration can also affect communication.
 
 ## 10. Practical Lab: Inspect and Understand Your Routing Table
@@ -653,9 +757,10 @@ Learn how to inspect your computer's routing table, identify its default gateway
 
 ### Requirements
 
-- Windows computer
-- Command Prompt or PowerShell
-- Internet connection (optional)
+- Windows computer.
+- Command Prompt or PowerShell.
+- Internet connection (optional).
+- Linux system or virtual machine for the optional Linux section.
 
 ### Part A: Windows Practical
 
@@ -683,12 +788,12 @@ ipconfig /all
 
 Record:
 
-- IPv4 Address
-- Subnet Mask
-- Default Gateway
-- Network Interface
+- IPv4 Address.
+- Subnet Mask.
+- Default Gateway.
+- Network Interface.
 
-**Step 3: Display Routing Table**
+**Step 3: Display the Routing Table**
 
 ```cmd
 route print
@@ -696,11 +801,11 @@ route print
 
 Identify:
 
-- Network Destination
-- Netmask
-- Gateway
-- Interface
-- Metric
+- Network Destination.
+- Netmask.
+- Gateway.
+- Interface.
+- Metric.
 
 **Step 4: Identify the Default Route**
 
@@ -732,13 +837,13 @@ If Linux is available, open the terminal.
 ip addr
 ```
 
-**Step 2: Display Routing Table**
+**Step 2: Display the Routing Table**
 
 ```bash
 ip route
 ```
 
-**Step 3: Identify Default Gateway**
+**Step 3: Identify the Default Gateway**
 
 ```bash
 ip route show default
@@ -770,7 +875,7 @@ Record your results:
 | Default Route | |
 | Route to `8.8.8.8` | |
 
-**Important:** This initial lab is read-only. Do not modify your computer's routing table unless you understand the route and have permission to make the change.
+**Important:** This initial lab is read-only. Do not modify your computer's routing table unless you understand the route, have permission to make the change, and can restore the original configuration.
 
 ## 11. Security Considerations
 
@@ -785,6 +890,7 @@ Important security practices:
 - Avoid exposing internal networks through unintended routes.
 - Document changes made to static routes.
 - Understand the impact before changing a default route.
+- Review routes installed by unfamiliar VPNs or network software.
 
 ## 12. Important Commands Quick Reference
 
@@ -794,9 +900,13 @@ Important security practices:
 route print
 route print -4
 route print -6
+
 route add 10.10.10.0 mask 255.255.255.0 192.168.1.254
+
 route -p add 10.10.10.0 mask 255.255.255.0 192.168.1.254
+
 route delete 10.10.10.0
+
 route change 10.10.10.0 mask 255.255.255.0 192.168.1.253
 ```
 
@@ -805,11 +915,16 @@ route change 10.10.10.0 mask 255.255.255.0 192.168.1.253
 ```bash
 ip route
 ip route show default
+ip -4 route
 ip -6 route
 ip route get 8.8.8.8
+
 sudo ip route add 10.10.10.0/24 via 192.168.1.254
+
 sudo ip route add default via 192.168.1.1
+
 sudo ip route del 10.10.10.0/24
+
 sudo ip route replace 10.10.10.0/24 via 192.168.1.253
 ```
 
@@ -836,14 +951,14 @@ In this lesson, you learned:
 
 - What a routing table is and why it is important.
 - How computers select routes for outgoing packets.
-- Directly connected routes, default routes, and static routes.
+- Directly connected routes, default routes, static routes, and dynamically installed routes.
 - Routing metrics and Longest Prefix Match.
 - How to display and manage routes in Windows.
 - How to inspect and manage routes in Linux.
 - How to identify routing problems.
 - How to inspect your own routing table through a practical lab.
 
-**Key Takeaway:** A routing table helps a computer decide where to send IP packets. Understanding routing-table entries is essential for troubleshooting local and remote network connectivity.
+**Key Takeaway:** A routing table helps a computer decide where to send IP packets. Understanding routing-table entries, route selection, and next-hop information is essential for troubleshooting local and remote network connectivity.
 
 ---
 
