@@ -1,5 +1,6 @@
 
 # 02 - Ping: Network Connectivity Testing
+**Section:** Basic Networking Tools
 
 ## 1. Introduction
 
