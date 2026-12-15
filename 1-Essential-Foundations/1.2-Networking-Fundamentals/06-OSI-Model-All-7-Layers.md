@@ -1,509 +1,700 @@
 
 # Lesson 06 — OSI Model (All 7 Layers in Detail)
 
-## 1. What is the OSI Model?
-
-OSI stands for **Open Systems Interconnection**.
-
-The OSI Model is a reference model that explains how two devices communicate over a network.
-
-It divides network communication into seven separate layers. Each layer performs a specific function and works with the layers above and below it.
-
-### Why was the OSI Model created?
-
-Different companies developed different networking technologies. Communication between these technologies needed a common reference.
-
-The OSI Model helps:
-
-- Standardize network communication concepts.
-- Understand how data travels between devices.
-- Identify the responsibilities of each layer.
-- Troubleshoot network problems systematically.
-- Understand where protocols and network devices operate.
-
-**Important:** The OSI Model is a conceptual reference model. Real-world networks commonly use the TCP/IP model, but the OSI Model remains extremely useful for learning and troubleshooting.
+**Section:** Networking-Fundamentals  
 
 ---
+
+## 1. Introduction to the OSI Model
+
+The **OSI (Open Systems Interconnection) Model** is a conceptual framework that explains how data travels from one device to another across a network.
+
+It divides network communication into seven layers. Each layer has specific responsibilities and works with the layers above and below it.
+
+The OSI Model helps Network Engineers:
+
+- Understand network communication.
+- Identify where network problems occur.
+- Troubleshoot connectivity issues systematically.
+- Understand the responsibilities of network protocols and devices.
+- Learn how different networking technologies work together.
+
+**Important:** The OSI Model is a reference model. Real-world network protocols do not always fit perfectly into one specific layer.
 
 ## 2. The Seven Layers of the OSI Model
 
-The seven layers are arranged from top to bottom:
+The OSI Model contains seven layers.
 
-| Layer | Name | Main Function |
+| Layer | Name | Main Responsibility |
 |---|---|---|
 | 7 | Application | Network services for applications |
-| 6 | Presentation | Data format, encryption and compression |
-| 5 | Session | Manages communication sessions |
-| 4 | Transport | End-to-end delivery and ports |
+| 6 | Presentation | Data representation, encryption and compression |
+| 5 | Session | Session establishment and management |
+| 4 | Transport | End-to-end communication and delivery |
 | 3 | Network | Logical addressing and routing |
-| 2 | Data Link | Frames and MAC addressing |
-| 1 | Physical | Signals, cables and bits |
+| 2 | Data Link | Framing and local network delivery |
+| 1 | Physical | Transmission of raw bits |
 
-### Layer Order
+### OSI Layer Diagram
 
-- Top to Bottom: Application → Physical (7 to 1).
-- Bottom to Top: Physical → Application (1 to 7).
+```text
++------------------------------+
+| 7. Application               |
++------------------------------+
+| 6. Presentation              |
++------------------------------+
+| 5. Session                   |
++------------------------------+
+| 4. Transport                 |
++------------------------------+
+| 3. Network                   |
++------------------------------+
+| 2. Data Link                 |
++------------------------------+
+| 1. Physical                  |
++------------------------------+
+```
 
----
+**Memory Trick — Top to Bottom:**
+
+All People Seem To Need Data Processing
+
+- All = Application
+- People = Presentation
+- Seem = Session
+- To = Transport
+- Need = Network
+- Data = Data Link
+- Processing = Physical
 
 ## 3. Layer 7 — Application Layer
 
-**Purpose:** Provides network services to applications that users interact with.
+The Application Layer is the closest layer to the end user.
 
-The Application Layer is the closest OSI layer to the end user. It allows applications to access network services.
+It provides network services that applications use to communicate over a network.
 
-### Main Functions
+### Main Responsibilities
 
 - Provides network services to applications.
-- Supports web browsing and email communication.
-- Supports file transfers.
-- Helps applications communicate with remote servers.
+- Supports communication between client and server applications.
+- Allows applications to access network resources.
+- Provides interfaces for network-based services.
 
 ### Common Protocols
 
-| Protocol | Purpose |
-|---|---|
-| HTTP | Transfers web pages |
-| HTTPS | Secure web communication |
-| FTP | File transfer |
-| SMTP | Sends emails |
-| DNS | Resolves domain names |
-| DHCP | Provides IP configuration |
-| SSH | Secure remote access |
+| Protocol | Purpose | Port |
+|---|---|---|
+| HTTP | Web communication | TCP 80 |
+| HTTPS | Secure web communication | TCP 443 |
+| FTP | File transfer | TCP 20/21 |
+| SSH | Secure remote access | TCP 22 |
+| DNS | Domain name resolution | UDP/TCP 53 |
+| SMTP | Sending email | TCP 25 |
+| DHCP | Automatic IP configuration | UDP 67/68 |
 
-### Example
+**Note:** HTTP/3 uses QUIC over UDP rather than TCP. Protocol implementations can differ.
 
-When you open `https://google.com`, your browser uses application-layer protocols to communicate with Google's web server.
+### Real-World Example
 
-**Important:** Applications such as Chrome and Outlook are not themselves OSI protocols. They use protocols that operate at or are commonly associated with the Application Layer.
+When you open a website:
 
----
+1. You enter a website address in your browser.
+2. The browser uses application-layer protocols to request the website.
+3. The server processes the request.
+4. The server sends the response back to your browser.
+
+### Network Engineer Perspective
+
+If a website does not open but basic network connectivity is working, investigate:
+
+- DNS resolution.
+- HTTP/HTTPS connectivity.
+- Application server availability.
+- Firewall policies.
 
 ## 4. Layer 6 — Presentation Layer
 
-**Purpose:** Handles data representation so that the receiving system can understand the information.
+The Presentation Layer is responsible for how data is represented and understood by communicating systems.
 
-It focuses on how data is formatted and represented.
+It helps ensure that data is presented in a usable format.
 
-### Main Functions
+### Main Responsibilities
 
-1. **Data Translation:** Converts data into a suitable format.
-2. **Encryption:** Protects information by converting it into an encrypted form.
-3. **Decryption:** Converts encrypted information back into readable data.
-4. **Compression:** Reduces data size for efficient transmission.
-5. **Data Formatting:** Handles different data representations.
+- Data formatting and translation.
+- Data encoding and decoding.
+- Data compression and decompression.
+- Encryption and decryption.
 
 ### Examples
 
-- UTF-8 — Text encoding.
-- JPEG — Image format.
-- PNG — Image format.
-- ASCII — Character encoding.
-- TLS — Commonly associated with presentation-layer encryption in traditional OSI teaching.
+| Function | Example |
+|---|---|
+| Data Encoding | UTF-8 |
+| Image Format | JPEG, PNG |
+| Data Compression | Compressed data formats |
+| Encryption | TLS-related encryption functions |
 
-### Real-Life Example
+### Real-World Example
 
-You send a file containing text and images. The data must be represented in formats that the receiving application can interpret.
+When you access a secure website:
 
-**Important:** Modern encryption and data formatting are often handled by application libraries and protocols rather than a separate Presentation Layer.
+- Data needs to be protected during communication.
+- Encryption helps prevent unauthorized parties from reading transmitted information.
+- The receiving system processes and interprets the protected data.
 
----
+**Important:** TLS is traditionally associated with the Presentation Layer in OSI teaching. In modern networks, TLS functionality is implemented across protocol stacks and does not fit exclusively into one OSI layer.
 
 ## 5. Layer 5 — Session Layer
 
-**Purpose:** Establishes, manages and terminates communication sessions between applications.
+The Session Layer is responsible for establishing, managing and terminating communication sessions between applications.
 
-A session represents an ongoing communication interaction between two systems.
+### Main Responsibilities
 
-### Main Functions
+- Establishes communication sessions.
+- Maintains sessions.
+- Coordinates communication.
+- Terminates sessions when communication is complete.
+- Supports synchronization and recovery concepts.
 
-- **Session Establishment:** Starts communication.
-- **Session Management:** Maintains communication.
-- **Session Synchronization:** Helps coordinate communication.
-- **Session Recovery:** Supports recovery or continuation in suitable systems.
-- **Session Termination:** Ends communication properly.
+### Real-World Example
 
-### Important Terms
+Imagine you are using an online banking application.
 
-| Term | Meaning |
-|---|---|
-| Session | Communication interaction |
-| Establishment | Starting a session |
-| Maintenance | Managing an active session |
-| Termination | Ending a session |
+1. You log in.
+2. A communication session is established.
+3. You perform banking operations.
+4. You log out.
+5. The session is terminated.
 
-### Real-Life Example
+### Network Engineer Perspective
 
-You log in to a remote system and maintain an active communication session while working.
-
-**Important:** Modern protocols such as HTTP, TLS and SSH manage session-related functions in their own ways. The Session Layer is a conceptual separation in the OSI Model.
-
----
+Session-related functionality may be implemented by application protocols and software rather than a separate Session Layer in modern networks.
 
 ## 6. Layer 4 — Transport Layer
 
-**Purpose:** Provides communication between applications running on different devices.
+The Transport Layer provides end-to-end communication between applications running on different devices.
 
-The Transport Layer handles end-to-end data delivery.
+It is responsible for transport services, segmentation and application identification through port numbers.
 
-### Main Functions
+### Main Responsibilities
 
-- **Segmentation:** Divides application data into smaller pieces.
-- **Reassembly:** Reconstructs data at the destination.
-- **Port Addressing:** Identifies the destination application.
-- **Flow Control:** Helps control the rate of data transmission.
-- **Error Recovery:** Supports reliable delivery when the protocol provides it.
+- End-to-end data delivery.
+- Segmentation and reassembly.
+- Port number identification.
+- Flow control.
+- Reliability when supported by the transport protocol.
+- Error detection and recovery mechanisms depending on the protocol.
 
-### Main Protocols
+### Important Protocols
 
-| Protocol | Description |
-|---|---|
-| TCP | Reliable, connection-oriented transport |
-| UDP | Connectionless, low-overhead transport |
+Two major transport protocols are TCP and UDP.
+
+#### TCP — Transmission Control Protocol
+
+TCP provides reliable, connection-oriented communication.
+
+**Main Features:**
+
+- Connection-oriented communication.
+- Reliable delivery.
+- Sequence numbers.
+- Acknowledgments.
+- Retransmission of lost data.
+- Flow control.
+
+**Common Uses:**
+
+- HTTPS over TCP.
+- SSH.
+- FTP.
+- Email protocols.
+
+#### UDP — User Datagram Protocol
+
+UDP provides connectionless communication with minimal transport overhead.
+
+**Main Features:**
+
+- Connectionless communication.
+- No delivery guarantee.
+- No built-in retransmission.
+- Lower protocol overhead.
+- Supports fast communication where applications handle their own reliability if required.
+
+**Common Uses:**
+
+- DNS queries.
+- DHCP.
+- Voice and video communication.
+- Online gaming.
+- QUIC transport.
 
 ### TCP vs UDP
 
-| TCP | UDP |
-|---|---|
-| Connection-oriented | Connectionless |
-| Reliable delivery mechanisms | No built-in delivery guarantee |
-| Uses acknowledgements | No transport acknowledgements |
-| More control overhead | Lower overhead |
-| Example: HTTP/1.1, HTTPS over TCP | Example: DNS queries, VoIP |
+| Feature | TCP | UDP |
+|---|---|---|
+| Connection | Connection-oriented | Connectionless |
+| Reliability | Reliable delivery | No delivery guarantee |
+| Acknowledgment | Yes | No |
+| Retransmission | Yes | No |
+| Overhead | Higher | Lower |
+| Speed | Depends on conditions | Lower overhead |
+| Common Use | Web, SSH, FTP | DNS, DHCP, streaming |
 
-### Common Port Numbers
+### Port Numbers
 
-| Service | Port | Transport Protocol |
-|---|---:|---|
-| HTTP | 80 | TCP |
-| HTTPS | 443 | TCP (traditional HTTPS) |
-| SSH | 22 | TCP |
-| DNS | 53 | UDP and TCP |
-| DHCP Server | 67 | UDP |
-| DHCP Client | 68 | UDP |
-| FTP Control | 21 | TCP |
+Port numbers identify application services at the transport layer.
 
-**Note:** HTTP/3 uses QUIC over UDP, so not all HTTPS communication uses TCP.
+| Port | Protocol | Service |
+|---|---|---|
+| 20/21 | TCP | FTP |
+| 22 | TCP | SSH |
+| 25 | TCP | SMTP |
+| 53 | UDP/TCP | DNS |
+| 67/68 | UDP | DHCP |
+| 80 | TCP | HTTP |
+| 443 | TCP | HTTPS |
 
-### PDU
-
-- TCP: Segment
-- UDP: Datagram
-
-### Real-Life Example
-
-When you download a file, TCP helps deliver the data reliably and in the correct order.
-
----
+**Important:** Port numbers identify application endpoints, not physical devices.
 
 ## 7. Layer 3 — Network Layer
 
-**Purpose:** Provides logical addressing and determines how packets travel between different networks.
+The Network Layer is responsible for logical addressing and routing packets between different networks.
 
-This layer is responsible for routing.
+This layer allows devices on separate networks to communicate.
 
-### Main Functions
+### Main Responsibilities
 
-- **Logical Addressing:** Uses IP addresses.
-- **Routing:** Selects a path toward the destination network.
-- **Packet Forwarding:** Moves packets between networks.
-- **Path Selection:** Uses routing information to select a suitable route.
+- Logical addressing.
+- IP packet forwarding.
+- Routing between networks.
+- Path selection.
+- Packet fragmentation in IPv4 where applicable.
 
-### Common Protocols
+### Important Protocols
 
 | Protocol | Purpose |
 |---|---|
 | IPv4 | Logical addressing |
 | IPv6 | Next-generation IP addressing |
-| ICMP | Network error reporting and diagnostics |
-| IPsec | Network-layer security |
+| ICMP | Network diagnostics and error reporting |
+| OSPF | Dynamic routing |
+| EIGRP | Dynamic routing |
+| BGP | Routing between autonomous systems |
 
-### Network Devices
+### Important Device: Router
 
-- Router
-- Layer 3 Switch
+A router primarily operates at Layer 3.
 
-### Addressing
+It uses the destination IP address and its routing table to determine where to forward packets.
 
-- Source IP Address
-- Destination IP Address
+### Example
 
-### PDU
+Consider two networks:
 
-**Packet**
+```text
+Network A                         Network B
 
-### Real-Life Example
+192.168.10.0/24                   192.168.20.0/24
 
-Your PC sends data to a server on another network. The router examines the destination IP address and forwards the packet toward the appropriate network.
+PC1                               PC2
+192.168.10.10                     192.168.20.10
+      |                                  |
+      |                                  |
+      +---------- Router ----------------+
+                 |
+          Routing Decision
+```
 
-**Important:** Routers use routing tables to make forwarding decisions. They do not normally use the destination MAC address to choose the remote destination network.
+When PC1 sends data to PC2:
 
----
+1. PC1 identifies that the destination belongs to another network.
+2. PC1 forwards the packet to its default gateway.
+3. The router examines the destination IP address.
+4. The router checks its routing table.
+5. The router selects the appropriate outgoing interface or next hop.
+6. The packet is forwarded toward Network B.
+
+**Important:** Routers use IP addresses for Layer 3 forwarding decisions. They also use Layer 2 addressing on each local link to deliver frames to the next hop.
 
 ## 8. Layer 2 — Data Link Layer
 
-**Purpose:** Provides communication between devices over the same local network link.
+The Data Link Layer provides communication between devices on the same local network link.
 
-It handles frames and MAC addressing.
+It organizes data into frames and uses MAC addresses for local delivery.
 
-### Main Functions
+### Main Responsibilities
 
-- **Framing:** Encapsulates network-layer packets into frames.
-- **MAC Addressing:** Identifies devices on a local Ethernet link.
-- **Error Detection:** Detects certain transmission errors using mechanisms such as FCS.
-- **Media Access Control:** Controls access to the transmission medium according to the technology.
-- **Frame Forwarding:** Switches forward Ethernet frames using MAC address tables.
+- Framing.
+- MAC addressing.
+- Local network delivery.
+- Error detection using mechanisms such as FCS.
+- Media access control.
 
-### Common Technologies and Protocols
+### Important Concepts
 
-- Ethernet (IEEE 802.3)
-- Wi-Fi MAC (IEEE 802.11)
-- VLAN tagging (IEEE 802.1Q)
-- PPP
+**MAC Address**
 
-### Network Devices
+A MAC address is a hardware address associated with a network interface.
 
-- Layer 2 Switch
-- Bridge
-- Network Interface Card (NIC)
+Example:
 
-### Addressing
-
-- Source MAC Address
-- Destination MAC Address
-
-### PDU
+```text
+00:1A:2B:3C:4D:5E
+```
 
 **Frame**
 
-### Real-Life Example
+At Layer 2, the data unit is called a frame.
 
-When PC1 sends an Ethernet frame to PC2 on the same LAN, the switch examines the destination MAC address and forwards the frame through the appropriate port.
+A typical Ethernet frame contains:
 
-**Important:** MAC addresses are used for local-link delivery. When a packet crosses a router, the Layer 2 frame is replaced for the next link.
+- Destination MAC address.
+- Source MAC address.
+- Type/Length field.
+- Payload.
+- Frame Check Sequence (FCS).
 
----
+### Important Device: Switch
+
+A Layer 2 switch forwards Ethernet frames using its MAC address table.
+
+### How a Switch Works
+
+1. Receives an Ethernet frame.
+2. Learns the source MAC address and its incoming port.
+3. Checks the destination MAC address.
+4. Looks up the destination in its MAC address table.
+5. Forwards the frame through the appropriate port.
+
+If the destination MAC address is unknown, the switch generally floods the frame within the applicable VLAN, excluding the incoming port.
+
+### Example
+
+```text
+             Switch
+          +----------+
+          |          |
+          +----------+
+           /        \
+          /          \
+        PC1          PC2
+      MAC-A         MAC-B
+```
+
+PC1 sends a frame to PC2.
+
+The switch uses its MAC address table to determine the correct outgoing port.
 
 ## 9. Layer 1 — Physical Layer
 
-**Purpose:** Transmits raw bits over a physical or wireless medium.
+The Physical Layer is responsible for transmitting raw bits across the physical medium.
 
-It defines how binary data is represented as electrical, optical or radio signals.
+It defines the electrical, optical, mechanical and signaling characteristics required for communication.
 
-### Main Functions
+### Main Responsibilities
 
-- Transmits bits (0s and 1s).
-- Defines physical connections.
-- Specifies signal characteristics.
-- Defines cable and connector standards.
-- Handles transmission speed and physical media characteristics.
+- Transmission of bits.
+- Electrical and optical signaling.
+- Cable and connector specifications.
+- Signal timing.
+- Physical media characteristics.
+- Data transmission rates.
 
-### Common Components
+### Common Physical Media
 
-- Ethernet cables
-- Fiber-optic cables
-- Connectors
-- Hubs
-- Repeaters
-- Wireless radio signals
+| Medium | Description |
+|---|---|
+| UTP Cable | Unshielded twisted-pair copper cable |
+| STP Cable | Shielded twisted-pair cable |
+| Fiber Optic | Transmits data using light |
+| Coaxial Cable | Uses a central conductor and shielding |
 
-### Examples of Standards
+### Common Ethernet Standards
 
-- Ethernet physical standards
-- 1000BASE-T
-- 10GBASE-SR
-- Fiber-optic physical interfaces
+| Standard | Speed | Medium |
+|---|---|---|
+| 100BASE-TX | 100 Mbps | Copper |
+| 1000BASE-T | 1 Gbps | Copper |
+| 10GBASE-SR | 10 Gbps | Multimode Fiber |
 
-### PDU
+### Important Devices
 
-**Bits**
+- Hub.
+- Repeater.
+- Physical network interface.
+- Cables and connectors.
 
-### Real-Life Example
+### Real-World Example
 
-When a computer sends data through an Ethernet cable, the Physical Layer represents the bits as electrical signals that travel through the cable.
+When you connect a computer to a switch using an Ethernet cable:
 
----
+1. The cable provides the physical connection.
+2. The network interfaces establish the required link signaling.
+3. Bits are transmitted through the physical medium.
 
-## 10. OSI Layers — Complete Comparison
+### Network Engineer Perspective
 
-| Layer | Name | PDU | Main Address / Identifier |
-|---:|---|---|---|
-| 7 | Application | Data | Application/service |
-| 6 | Presentation | Data | Data format |
-| 5 | Session | Data | Session |
-| 4 | Transport | Segment/Datagram | Port number |
-| 3 | Network | Packet | IP address |
-| 2 | Data Link | Frame | MAC address |
-| 1 | Physical | Bits | No logical address |
+If a device cannot establish a physical link, investigate:
 
-**Remember:** Upper three layers commonly use the PDU name Data. The Transport Layer uses segments or datagrams, Network Layer uses packets, Data Link Layer uses frames, and Physical Layer transmits bits.
+- Cable condition.
+- Connector condition.
+- Switch port status.
+- Network interface status.
+- Speed and duplex configuration.
+- Fiber transceiver and optical signal where applicable.
 
----
+## 10. Complete OSI Layer Comparison
 
-## 11. Encapsulation and Decapsulation Across OSI Layers
+| Layer | Name | PDU | Addressing / Identifier | Example |
+|---|---|---|---|---|
+| 7 | Application | Data | Application-level identifiers | HTTP |
+| 6 | Presentation | Data | Data format | Encryption/Encoding |
+| 5 | Session | Data | Session identifiers | Session management |
+| 4 | Transport | Segment / Datagram | Port Number | TCP / UDP |
+| 3 | Network | Packet | IP Address | Router |
+| 2 | Data Link | Frame | MAC Address | Switch |
+| 1 | Physical | Bits | Physical signaling | Cable |
 
-When data travels from one device to another, it passes through the OSI layers.
+**Note:** PDU names and layer mappings are simplified teaching conventions. Actual protocol stacks may combine functions across layers.
+
+## 11. Encapsulation and Decapsulation
+
+Encapsulation and decapsulation describe how data is prepared for transmission and processed at the receiving device.
+
+These concepts were introduced in the Network Communication Fundamentals lesson. Here, we connect them to the OSI layers.
 
 ### Encapsulation
 
-The sender adds the necessary protocol information as data moves down the layers.
+When a device sends data, each relevant lower layer adds its own control information.
+
+```text
+Application Layer
+       |
+      Data
+       |
+Transport Layer
+       |
+   TCP Segment
+       |
+Network Layer
+       |
+    IP Packet
+       |
+Data Link Layer
+       |
+  Ethernet Frame
+       |
+Physical Layer
+       |
+      Bits
+```
 
 ### Decapsulation
 
-The receiver processes and removes the corresponding protocol information as data moves up the layers.
+At the receiving device, the process happens in reverse.
 
-### Sender — Encapsulation
+```text
+      Bits
+       |
+Physical Layer
+       |
+  Ethernet Frame
+       |
+Data Link Layer
+       |
+    IP Packet
+       |
+Network Layer
+       |
+   TCP Segment
+       |
+Transport Layer
+       |
+      Data
+       |
+Application Layer
+```
 
-| Layer | PDU | What Happens |
+## 12. How the OSI Model Helps in Troubleshooting
+
+Network Engineers use the OSI Model to troubleshoot problems layer by layer.
+
+| Layer | Possible Problem | What to Check |
 |---|---|---|
-| 7–5 | Data | Application, Presentation and Session functions |
-| 4 | Segment / Datagram | Transport header added |
-| 3 | Packet | IP header added |
-| 2 | Frame | Ethernet header and trailer added |
-| 1 | Bits | Signals transmitted |
+| 7 | Website unavailable | Application service, HTTP/HTTPS |
+| 6 | Data interpretation issue | Encoding, encryption compatibility |
+| 5 | Session failure | Session handling and application logs |
+| 4 | Port connectivity issue | TCP/UDP ports and firewall |
+| 3 | Routing failure | IP address, gateway, routing table |
+| 2 | Local delivery issue | VLAN, MAC table, trunk |
+| 1 | Physical connectivity issue | Cable, link light, interface status |
 
-### Receiver — Decapsulation
+### Practical Troubleshooting Sequence
 
-| Layer | PDU | What Happens |
-|---|---|---|
-| 1 | Bits | Signals received |
-| 2 | Frame | Frame information processed |
-| 3 | Packet | IP information processed |
-| 4 | Segment / Datagram | Transport information processed |
-| 7–5 | Data | Data delivered to application |
+```text
+Start
+  |
+Check Physical Connectivity
+  |
+Check Data Link / VLAN
+  |
+Check IP Configuration
+  |
+Check Routing
+  |
+Check Transport Connectivity
+  |
+Check Application Service
+  |
+Identify and Resolve the Issue
+```
 
----
+**Important:** Troubleshooting does not always have to start at Layer 1. Begin with the available symptoms and use the OSI Model to isolate the problem logically.
 
-## 12. How to Remember All Seven Layers
+## 13. Practical Understanding — Packet Tracer
 
-### Top to Bottom
+### Lab Objective
 
-Application → Presentation → Session → Transport → Network → Data Link → Physical
+Build a small LAN and observe how devices communicate through a switch.
 
-### Mnemonic
+### Required Devices
 
-**All People Seem To Need Data Processing.**
+- 2 PCs.
+- 1 Cisco 2960 Switch.
+- Copper Straight-Through cables.
 
-| Word | Layer |
-|---|---|
-| All | Application |
-| People | Presentation |
-| Seem | Session |
-| To | Transport |
-| Need | Network |
-| Data | Data Link |
-| Processing | Physical |
+### Network Topology
 
----
+```text
+PC1                  Switch                  PC2
++------+           +----------+            +------+
+|      |-----------|          |------------|      |
++------+           +----------+            +------+
+```
 
-## 13. Why is the OSI Model Important for Network Engineers?
-
-Network Engineers use the OSI Model to understand and troubleshoot network problems.
-
-### Common Troubleshooting Examples
-
-| Problem | Possible OSI Layer |
-|---|---|
-| Cable disconnected | Layer 1 |
-| Incorrect VLAN or MAC issue | Layer 2 |
-| Incorrect IP or routing | Layer 3 |
-| TCP/UDP port blocked | Layer 4 |
-| Session establishment issue | Layer 5 |
-| Encryption or data format issue | Layer 6 |
-| Application service unavailable | Layer 7 |
-
-### Example Troubleshooting
-
-A user cannot open a website.
-
-A Network Engineer can check:
-
-1. **Layer 1:** Is the cable connected? Is the link up?
-2. **Layer 2:** Is the switch port active? Is the VLAN correct?
-3. **Layer 3:** Does the PC have a valid IP and gateway?
-4. **Layer 4:** Is the required TCP port reachable?
-5. **Layer 7:** Is DNS working? Is the web service responding?
-
-This layered approach helps narrow down the problem instead of guessing.
-
-**Important:** A symptom can have multiple possible causes. These checks are a troubleshooting guide, not proof that every issue belongs to only one layer.
-
----
-
-## 14. Practical Understanding
-
-Before moving to Packet Tracer, understand these scenarios:
-
-| Scenario | OSI Layer |
-|---|---|
-| Ethernet cable | Layer 1 |
-| Switch forwards using MAC | Layer 2 |
-| Router forwards using IP | Layer 3 |
-| TCP connection | Layer 4 |
-| Session management | Layer 5 |
-| Data encryption/formatting concept | Layer 6 |
-| HTTP/HTTPS application communication | Layer 7 |
-
-### Practical Task — Basic LAN Communication
-
-Open Cisco Packet Tracer and create:
-
-- Two PCs.
-- One Layer 2 switch.
-- Copper straight-through cables.
-
-Configure the following IP addresses:
+### IP Addressing Table
 
 | Device | IP Address | Subnet Mask |
 |---|---|---|
-| PC1 | 192.168.1.1 | 255.255.255.0 |
-| PC2 | 192.168.1.2 | 255.255.255.0 |
+| PC1 | 192.168.10.10 | 255.255.255.0 |
+| PC2 | 192.168.10.20 | 255.255.255.0 |
 
-Test connectivity using:
+### Configuration Steps
 
-```bash
-ping 192.168.1.2
+**Step 1 — Build the Topology**
+
+1. Open Cisco Packet Tracer.
+2. Add two PCs.
+3. Add one Cisco 2960 switch.
+4. Connect both PCs to the switch using Copper Straight-Through cables.
+
+**Step 2 — Configure PC1**
+
+Open PC1:
+
+Desktop → IP Configuration
+
+Configure:
+
+```text
+IP Address:      192.168.10.10
+Subnet Mask:     255.255.255.0
+Default Gateway: Leave Blank
 ```
 
-Observe:
+**Step 3 — Configure PC2**
 
-- **Layer 1:** Physical link becomes active.
-- **Layer 2:** Ethernet frames and MAC addresses are used.
-- **Layer 3:** IP addresses identify the source and destination.
+Open PC2:
 
-This simple lab demonstrates how multiple OSI layers work together.
+Desktop → IP Configuration
 
----
+Configure:
+
+```text
+IP Address:      192.168.10.20
+Subnet Mask:     255.255.255.0
+Default Gateway: Leave Blank
+```
+
+**Step 4 — Verify Connectivity**
+
+Open PC1:
+
+Desktop → Command Prompt
+
+Run:
+
+```bash
+ping 192.168.10.20
+```
+
+Expected result:
+
+```text
+Reply from 192.168.10.20
+Reply from 192.168.10.20
+Reply from 192.168.10.20
+Reply from 192.168.10.20
+```
+
+**Step 5 — Observe Simulation Mode**
+
+1. Switch Packet Tracer from Realtime to Simulation mode.
+2. Generate a ping from PC1 to PC2.
+3. Use Capture/Forward to observe packet movement.
+4. Inspect the PDU information at each device.
+5. Observe the Ethernet and IP information.
+
+**Important:** A ping uses ICMP over IP. It does not use TCP or UDP. This simple lab demonstrates physical connectivity, Ethernet switching and IP/ICMP communication; it does not demonstrate every OSI layer.
+
+## 14. Professional Network Engineer Notes
+
+Remember these important distinctions:
+
+1. A switch normally forwards Ethernet frames using MAC addresses.
+2. A router forwards packets using destination IP addresses and its routing table.
+3. IP addresses provide logical addressing.
+4. MAC addresses provide Layer 2 addressing on a local link.
+5. TCP provides reliable transport.
+6. UDP provides connectionless transport without a delivery guarantee.
+7. ICMP supports diagnostics and network error reporting.
+8. The OSI Model is a conceptual troubleshooting and learning framework.
+9. A single real-world protocol may involve functions associated with multiple OSI layers.
+10. Troubleshooting should be based on symptoms and evidence, not assumptions.
 
 ## 15. Quick Revision
 
-- OSI stands for Open Systems Interconnection.
-- The OSI Model has seven layers.
-- Application Layer provides network services to applications.
-- Presentation Layer handles data representation.
-- Session Layer manages communication sessions.
-- Transport Layer provides application-to-application transport.
-- Network Layer handles IP addressing and routing.
-- Data Link Layer handles frames and MAC addressing.
-- Physical Layer transmits bits through a medium.
-- Encapsulation adds protocol information.
-- Decapsulation processes that information at the receiver.
+| Question | Answer |
+|---|---|
+| How many OSI layers exist? | 7 |
+| Which is the top layer? | Application |
+| Which is the bottom layer? | Physical |
+| Which layer uses port numbers? | Transport |
+| Which layer uses IP addressing? | Network |
+| Which layer uses MAC addressing? | Data Link |
+| Which device forwards using a MAC table? | Layer 2 Switch |
+| Which device performs routing? | Router |
+| What is the PDU of Layer 3? | Packet |
+| What is the PDU of Layer 2? | Frame |
+| What is the PDU of Layer 1? | Bits |
+| Does ping use TCP or UDP? | Neither; it uses ICMP |
+
+## 16. Practical Assignment
+
+Complete these tasks independently:
+
+1. Draw the complete seven-layer OSI Model.
+2. Write the main responsibility of each layer in your own words.
+3. Identify three protocols associated with the Application Layer.
+4. Explain the difference between TCP and UDP.
+5. Explain the difference between a MAC address and an IP address.
+6. Explain how a switch forwards an Ethernet frame.
+7. Explain how a router forwards a packet.
+8. Build the Packet Tracer LAN described in this lesson.
+9. Verify connectivity using the ping command.
+10. Capture screenshots of your topology and successful ping verification.
 
 ---
 
-## 16. Knowledge Check
-
-Answer these questions to test your understanding.
-
-1. How many layers are in the OSI Model?
-2. Which layer uses MAC addresses?
-3. Which layer is responsible for routing?
-4. Which layer uses port numbers?
-5. What is the PDU of the Data Link Layer?
-6. Which layer transmits bits?
-7. What is the difference between TCP and UDP?
-8. What is encapsulation?
-9. Which layer is commonly associated with HTTP?
-10. Why is the OSI Model useful for troubleshooting?
-
----
+**Next Lesson:** [Lesson 07 — TCP/IP Model](07-TCP-IP-Model.md)
