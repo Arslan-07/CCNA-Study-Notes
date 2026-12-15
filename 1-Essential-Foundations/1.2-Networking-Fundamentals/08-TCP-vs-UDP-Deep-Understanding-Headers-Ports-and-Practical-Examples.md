@@ -1,571 +1,712 @@
 
-# Lesson 08 — TCP vs UDP (Deep Understanding, Headers, Ports & Practical Examples)
+# Lesson 07 — TCP/IP Model (Architecture, Layers & Protocols)
 
-## 1. Introduction to TCP and UDP
+**Section:** Networking-Fundamentals
 
-TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are Transport Layer protocols.
+## 1. Introduction to the TCP/IP Model
 
-Their main responsibility is to provide process-to-process communication between applications running on different devices.
+TCP/IP stands for **Transmission Control Protocol / Internet Protocol**.
 
-For example:
-- A web browser communicates with a web server.
-- An email application communicates with a mail server.
-- A DNS client communicates with a DNS server.
+The TCP/IP model describes the architecture and communication protocols used to connect devices across interconnected networks, including the Internet.
 
-TCP and UDP use port numbers to identify the sending and receiving applications.
+It provides a practical framework for understanding how applications exchange data, how transport protocols deliver application data, how IP addresses identify network destinations, and how data travels across local network technologies.
 
-## 2. TCP — Transmission Control Protocol
+Unlike the OSI Model, which is primarily a conceptual reference model, TCP/IP is closely associated with the protocols and architecture used in real-world networking.
 
-TCP is a connection-oriented and reliable transport protocol.
+### Why Is TCP/IP Important?
 
-Before exchanging application data, TCP normally establishes a connection between the communicating devices.
+- Enables communication between different networks.
+- Supports end-to-end communication between applications.
+- Provides logical addressing and routing.
+- Supports communication across different operating systems and devices.
+- Defines how application protocols use transport and network services.
+- Forms the foundation of Internet communication.
 
-### 2.1 Main Characteristics of TCP
+**Important:** TCP/IP is not just TCP and IP. It is a complete protocol suite that includes DNS, DHCP, HTTP, HTTPS, TCP, UDP, IPv4, IPv6, ICMP and many other protocols.
 
-- Connection-oriented communication.
-- Reliable data delivery.
-- Uses acknowledgements (ACK).
-- Retransmits lost data.
-- Maintains data order.
-- Provides flow control.
-- Provides congestion control.
-- Uses sequence and acknowledgement numbers.
+### TCP/IP Model and Protocol Suite
 
-### 2.2 TCP Three-Way Handshake
+The terms *TCP/IP model* and *TCP/IP protocol suite* are related but not identical:
 
-The three-way handshake establishes a TCP connection.
+- **TCP/IP Model:** Organizes network communication into functional layers.
+- **TCP/IP Protocol Suite:** Contains the actual protocols that operate within those layers.
 
-**Step 1 — SYN**
+Understanding this distinction helps Network Engineers connect theoretical architecture with real network operations.
 
-The client sends a SYN segment to request a connection.
+---
 
-**Step 2 — SYN-ACK**
+## 2. TCP/IP Architecture — Four Layers
 
-The server responds with SYN-ACK to acknowledge the request and synchronize its sequence number.
+The commonly taught TCP/IP model contains four layers.
 
-**Step 3 — ACK**
-
-The client sends ACK to confirm the server's response.
-
-The TCP connection is now established.
-
-```text
-Client                         Server
-  |                              |
-  | -------- SYN --------------> |
-  |                              |
-  | <------ SYN-ACK ------------ |
-  |                              |
-  | -------- ACK --------------> |
-  |                              |
-  |       Connection             |
-  |       Established            |
-```
-
-### 2.3 TCP Sequence and Acknowledgement Numbers
-
-TCP uses sequence numbers to identify the position of data bytes in a stream.
-
-Acknowledgement numbers tell the sender which byte the receiver expects next.
-
-Example:
-
-Suppose a device sends bytes numbered 1001–1500.
-
-If the receiver successfully receives all these bytes, it may send:
-
-```text
-Acknowledgement Number = 1501
-```
-
-This means the receiver expects byte 1501 next.
-
-### 2.4 Reliable Data Delivery
-
-TCP provides reliability through:
-
-- Acknowledgements.
-- Sequence numbers.
-- Retransmission.
-- Error detection.
-- Ordered delivery.
-
-If TCP detects that data has not been acknowledged, it can retransmit the missing data.
-
-TCP reliability does not mean that the network never loses packets. It means TCP has mechanisms to recover from certain delivery problems.
-
-### 2.5 TCP Flow Control
-
-Flow control prevents a fast sender from overwhelming a slow receiver.
-
-TCP uses a receiver-advertised window to communicate how much additional data the receiver can accept.
-
-Example:
-
-If a receiver advertises a receive window of 8,000 bytes, the sender can use this information to control how much unacknowledged data it sends.
-
-The receive window can change as the receiver's available buffer space changes.
-
-### 2.6 TCP Congestion Control
-
-Congestion control helps prevent excessive traffic from overwhelming the network.
-
-Important concepts include:
-
-- **Congestion Window (cwnd):** Controls how much unacknowledged data TCP can have in transit.
-- **Slow Start:** Initially increases the sending rate cautiously, then grows the congestion window rapidly.
-- **Congestion Avoidance:** Uses a more gradual increase to reduce the risk of congestion.
-- **Fast Retransmit:** Can retransmit a missing segment after receiving duplicate acknowledgements.
-- **Fast Recovery:** Helps TCP recover from certain congestion events without always returning to the beginning of slow start.
-
-Flow control protects the receiver, while congestion control protects the network.
-
-### 2.7 TCP Connection Termination
-
-TCP normally uses FIN and ACK flags to close a connection gracefully.
-
-A typical termination sequence involves four segments:
-
-```text
-Client                         Server
-  |                              |
-  | -------- FIN --------------> |
-  |                              |
-  | <------- ACK --------------- |
-  |                              |
-  | <------- FIN --------------- |
-  |                              |
-  | -------- ACK --------------> |
-  |                              |
-  |       Connection Closed      |
-```
-
-FIN indicates that a device has finished sending data.
-
-RST is used to reset a connection immediately rather than closing it gracefully.
-
-The exact number of packets can vary because FIN and ACK may sometimes be combined.
-
-## 3. TCP Header Structure
-
-The TCP header contains control information required for reliable communication.
-
-### 3.1 TCP Header Size
-
-- Minimum header size: 20 bytes.
-- Maximum header size: 60 bytes.
-- Options and padding can increase the header size.
-
-### 3.2 Important TCP Header Fields
-
-| Field | Purpose |
-|---|---|
-| Source Port | Identifies the sending application |
-| Destination Port | Identifies the receiving application |
-| Sequence Number | Identifies the position of data bytes |
-| Acknowledgement Number | Identifies the next expected byte |
-| Data Offset | Indicates the TCP header length |
-| Reserved Bits | Reserved for future use |
-| Control Flags | Control connection and data-transfer behavior |
-| Window Size | Advertises the receiver's available window |
-| Checksum | Detects corruption in the TCP segment |
-| Urgent Pointer | Identifies urgent data when URG is set |
-| Options | Provides additional TCP capabilities |
-
-### 3.3 TCP Control Flags
-
-TCP uses nine control bits:
-
-| Flag | Full Name | Purpose |
+| Layer | Name | Main Function |
 |---|---|---|
-| SYN | Synchronize | Establishes a connection |
-| ACK | Acknowledgement | Acknowledges received data |
-| FIN | Finish | Gracefully closes a connection |
-| RST | Reset | Resets a connection |
-| PSH | Push | Requests prompt delivery to the application |
-| URG | Urgent | Indicates that the urgent pointer is meaningful |
-| ECE | ECN-Echo | Supports Explicit Congestion Notification |
-| CWR | Congestion Window Reduced | Indicates congestion-window reduction |
-| NS | Nonce Sum | An additional ECN-related control bit |
+| 4 | Application | Provides application-level network services |
+| 3 | Transport | Supports communication between applications |
+| 2 | Internet | Provides IP addressing and routing |
+| 1 | Network Access | Handles local-link communication and physical transmission |
 
-### 3.4 TCP Options
+### Layer Order
 
-TCP options provide additional capabilities.
+**Top to Bottom:**
 
-Important examples:
+Application → Transport → Internet → Network Access
 
-- **MSS (Maximum Segment Size):** Specifies the maximum TCP data size a receiver is willing to accept in a segment.
-- **Window Scaling:** Allows larger receive windows.
-- **SACK (Selective Acknowledgement):** Helps identify specific blocks of received data.
-- **Timestamp:** Supports timing measurements and helps with certain sequence-number protection mechanisms.
+**Bottom to Top:**
 
-### 3.5 TCP Checksum
+Network Access → Internet → Transport → Application
 
-The TCP checksum helps detect corruption in TCP data.
+Each layer performs specific responsibilities and provides services to the layer above it.
 
-It covers:
-- TCP header.
-- TCP data.
-- An IP pseudo-header.
-
-The checksum provides error detection, not encryption or data confidentiality.
-
-## 4. UDP — User Datagram Protocol
-
-UDP is a connectionless transport protocol.
-
-Unlike TCP, UDP does not establish a connection through a handshake before sending data.
-
-It sends independent datagrams with a small header.
-
-### 4.1 Main Characteristics of UDP
-
-- Connectionless communication.
-- No built-in delivery acknowledgement.
-- No built-in retransmission.
-- No guaranteed ordering.
-- No built-in flow control.
-- No built-in congestion control equivalent to TCP.
-- Low header overhead.
-- Useful for applications that need low delay or manage reliability themselves.
-
-UDP does not guarantee that data will arrive. An application can implement its own reliability mechanisms when required.
-
-### 4.2 UDP Header Structure
-
-The UDP header has a fixed size of 8 bytes.
-
-| Field | Size | Purpose |
-|---|---:|---|
-| Source Port | 16 bits | Identifies the sending application |
-| Destination Port | 16 bits | Identifies the receiving application |
-| Length | 16 bits | Specifies UDP header and data length |
-| Checksum | 16 bits | Detects errors in the UDP datagram |
-
-### 4.3 UDP Checksum
-
-The UDP checksum helps detect corruption in the UDP header and data.
-
-- In IPv4, the UDP checksum is optional.
-- In IPv6, the UDP checksum is mandatory in normal operation, with limited exceptions.
-
-### 4.4 What Happens if a UDP Datagram Is Lost?
-
-UDP itself does not retransmit lost datagrams.
-
-For example:
-
-If a voice packet is lost during a live call, UDP does not automatically resend it.
-
-The application may tolerate the loss or implement its own recovery mechanism.
-
-## 5. TCP vs UDP — Complete Comparison
-
-| Feature | TCP | UDP |
-|---|---|---|
-| Connection | Connection-oriented | Connectionless |
-| Reliability | Built-in reliability mechanisms | No built-in delivery guarantee |
-| Acknowledgement | Yes | No |
-| Retransmission | Yes | No built-in retransmission |
-| Data Ordering | Maintains ordered byte stream | No ordering guarantee |
-| Flow Control | Yes | No built-in flow control |
-| Congestion Control | Yes | No built-in TCP-style congestion control |
-| Header Size | 20–60 bytes | 8 bytes |
-| Communication | Byte stream | Datagram-based |
-| Overhead | Higher | Lower |
-| Common Uses | Web, SSH, file transfer | DNS, DHCP, real-time applications |
-
-Neither protocol is universally better. The correct choice depends on application requirements.
-
-## 6. Understanding Port Numbers
-
-A port number identifies a particular application or service on a device.
-
-IP addresses identify network interfaces or hosts, while port numbers help identify the application endpoint.
-
-### 6.1 Port Number Range
-
-TCP and UDP use 16-bit port numbers.
-
-The range is 0–65535.
-
-IANA divides port numbers into three ranges:
-
-| Range | Category | Description |
-|---|---|---|
-| 0–1023 | Well-Known Ports | Common standard services |
-| 1024–49151 | Registered Ports | Registered application services |
-| 49152–65535 | Dynamic/Private Ports | Commonly used for temporary client ports |
-
-### 6.2 Common Network Ports
-
-| Port | Protocol | Service |
-|---:|---|---|
-| 20 | TCP | FTP Data |
-| 21 | TCP | FTP Control |
-| 22 | TCP | SSH |
-| 23 | TCP | Telnet |
-| 25 | TCP | SMTP |
-| 53 | UDP/TCP | DNS |
-| 67 | UDP | DHCP Server |
-| 68 | UDP | DHCP Client |
-| 80 | TCP | HTTP |
-| 110 | TCP | POP3 |
-| 123 | UDP | NTP |
-| 143 | TCP | IMAP |
-| 161 | UDP | SNMP |
-| 443 | TCP | HTTPS |
-| 443 | UDP | HTTP/3 over QUIC |
-
-A service can use different transport protocols depending on its design. DNS, for example, uses both UDP and TCP.
-
-### 6.3 Source Port and Destination Port
-
-When a client communicates with a server:
-
-- Source port identifies the client's application endpoint.
-- Destination port identifies the server service.
-
-Example:
+### TCP/IP Layer Diagram
 
 ```text
-Client IP:       192.168.1.10
-Client Port:     51520
-
-Server IP:       93.184.216.34
-Server Port:     443
-
-Protocol:        TCP
++--------------------------------------+
+|          APPLICATION LAYER           |
+|       HTTP, DNS, DHCP, SSH            |
++--------------------------------------+
+|           TRANSPORT LAYER             |
+|              TCP, UDP                 |
++--------------------------------------+
+|            INTERNET LAYER             |
+|          IPv4, IPv6, ICMP             |
++--------------------------------------+
+|         NETWORK ACCESS LAYER          |
+|       Ethernet, Wi-Fi, PPP            |
++--------------------------------------+
 ```
 
-The client uses a temporary source port, while the server listens on port 443.
+**Network Engineer Perspective:** A layered model makes troubleshooting easier because it helps identify which networking function may be responsible for a communication failure.
 
-### 6.4 What Is a Socket?
+---
 
-A socket is a communication endpoint used by an application.
+## 3. Layer 4 — Application Layer
 
-A TCP connection is commonly identified by four values:
+**Purpose:** Provides network communication services and protocols used by applications.
 
-1. Source IP address.
-2. Source port.
-3. Destination IP address.
-4. Destination port.
+The TCP/IP Application Layer combines responsibilities traditionally represented by three OSI layers:
 
-The transport protocol is also relevant when distinguishing connections.
+- Application Layer
+- Presentation Layer
+- Session Layer
 
-TCP and UDP have separate port namespaces. The same numerical port can be used independently by TCP and UDP.
+These OSI functions are not necessarily implemented as three separate layers in modern network software. Their responsibilities may be distributed across application protocols, libraries and operating-system services.
 
-## 7. Real-World TCP and UDP Applications
+### Main Responsibilities
 
-### 7.1 Web Browsing
+- Provides application-level network services.
+- Defines communication rules for applications.
+- Supports web browsing, email and file transfer.
+- Supports domain name resolution.
+- Supports automatic network configuration.
+- Defines application data formats and communication behavior.
 
-Traditional HTTPS commonly uses TCP port 443 with TLS encryption.
+### Important Application Protocols
 
-However, HTTP/3 uses QUIC over UDP, normally on UDP port 443.
+| Protocol | Purpose | Common Port |
+|---|---|---|
+| HTTP | Web communication | TCP 80 |
+| HTTPS | Secure web communication | TCP 443 |
+| DNS | Domain name resolution | UDP/TCP 53 |
+| DHCP | Automatic IP configuration | UDP 67/68 |
+| FTP | File transfer | TCP 20/21 |
+| SSH | Secure remote access | TCP 22 |
+| SMTP | Sending email | TCP 25 |
+| POP3 | Receiving email | TCP 110 |
+| IMAP | Email access and synchronization | TCP 143 |
+| SNMP | Network monitoring and management | UDP 161/162 |
+| NTP | Time synchronization | UDP 123 |
 
-### 7.2 DNS
+*Note: These are common port assignments. Some protocols support additional ports or transport options.*
 
-DNS commonly uses UDP port 53 for standard queries.
+### How Application Protocols Work Together
 
-DNS can also use TCP port 53, including for some large responses and zone transfers.
+Consider a user opening a website:
 
-### 7.3 SSH
+1. The user enters a domain name in the browser.
+2. DNS helps resolve the domain name into an IP address.
+3. The browser initiates communication with the destination server.
+4. The application uses an appropriate web protocol to exchange requests and responses.
 
-SSH uses TCP port 22.
+**Important:** DNS is an Application Layer protocol even though it helps other applications locate network destinations.
 
-It provides secure remote command-line access to network devices and servers.
+### Application Layer Example
 
-### 7.4 DHCP
+Suppose a user opens:
 
-DHCP uses UDP ports 67 and 68.
+```text
+https://www.example.com
+```
 
-- Server: UDP 67.
-- Client: UDP 68.
+The browser uses application-level protocols and services to:
 
-DHCP helps devices obtain IP configuration automatically.
+- Identify the requested website.
+- Resolve its domain name.
+- Establish the required communication.
+- Exchange web requests and responses.
 
-### 7.5 VoIP and Video Communication
+The lower TCP/IP layers provide the transport, addressing and local-link services required to move that data.
 
-Real-time voice and video applications commonly use UDP because low delay is important.
+---
 
-Some applications implement their own recovery, buffering, or congestion-management mechanisms.
+## 4. Layer 3 — Transport Layer
 
-### 7.6 QUIC and HTTP/3
+**Purpose:** Provides communication between applications running on different devices.
 
-QUIC is a modern transport protocol built on top of UDP.
+The Transport Layer supports end-to-end application communication and uses port numbers to identify the appropriate application or service.
 
-It provides capabilities such as:
+### Main Responsibilities
 
-- Reliable data delivery.
+- Identifies applications through port numbers.
+- Supports communication between application processes.
+- Provides different transport services.
+- Supports segmentation of application data when required.
+- Supports reliable or connectionless communication depending on the protocol.
+
+### Main Transport Protocols
+
+| Protocol | Communication Type | General Characteristics |
+|---|---|---|
+| TCP | Connection-oriented | Reliable, ordered data delivery mechanisms |
+| UDP | Connectionless | Lower overhead without built-in delivery guarantees |
+
+### TCP — Transmission Control Protocol
+
+TCP provides reliable, connection-oriented transport.
+
+Its mechanisms include:
+
 - Connection establishment.
-- Stream multiplexing.
-- Congestion control.
-- Integrated security using TLS 1.3.
+- Sequence and acknowledgement numbers.
+- Retransmission of lost data.
+- Flow control.
+- Ordered data delivery.
+- Connection termination.
 
-HTTP/3 uses QUIC instead of traditional TCP transport.
+### UDP — User Datagram Protocol
 
-This demonstrates that UDP can support advanced reliable communication when the application or transport protocol adds those mechanisms.
+UDP provides connectionless transport with lower protocol overhead.
 
-## 8. Practical — Inspect TCP and UDP Connections in Windows
+It does not provide built-in retransmission, ordering or delivery guarantees.
 
-These commands help a Network Engineer investigate active network endpoints and connections.
+Applications may implement additional reliability or recovery mechanisms when required.
 
-### 8.1 Display Active Connections
+### Port Numbers and Applications
 
-```powershell
-netstat -ano
-```
+Port numbers help identify which application or service should receive incoming transport data.
 
-Displays:
-- Local addresses.
-- Local ports.
-- Remote addresses.
-- Remote ports.
-- Connection states.
-- Process IDs (PIDs).
+For example:
 
-### 8.2 Identify the Application Using a Connection
+- TCP destination port 443 commonly identifies HTTPS over TCP.
+- UDP destination port 53 commonly identifies DNS queries.
+- TCP destination port 22 commonly identifies SSH services.
 
-```powershell
-netstat -abno
-```
+**Professional Note:** A port number alone does not guarantee that a service is available. The application must be running and listening, and the destination must be reachable through the network and applicable security policies.
 
-Displays executable information along with network connections.
+**Further Study:** TCP and UDP mechanisms, header structures, flags, connection establishment, port ranges and practical inspection are covered in:
 
-Run PowerShell or Command Prompt as Administrator when necessary.
+[Lesson 08 — TCP vs UDP (Deep Understanding, Headers, Ports & Practical Examples)](08-TCP-vs-UDP-Deep-Understanding-Headers-Ports-and-Practical-Examples.md)
 
-### 8.3 Display TCP Connections Using PowerShell
+---
 
-```powershell
-Get-NetTCPConnection
-```
+## 5. Layer 2 — Internet Layer
 
-Displays active TCP connection information.
+**Purpose:** Provides logical addressing and routing between different networks.
 
-### 8.4 Display UDP Endpoints
+The Internet Layer is responsible for moving IP packets from their source network toward their destination network.
 
-```powershell
-Get-NetUDPEndpoint
-```
+### Main Responsibilities
 
-Displays local UDP endpoints.
+- Logical IP addressing.
+- Identifying source and destination IP addresses.
+- Packet forwarding between networks.
+- Routing packets toward destination networks.
+- Supporting network-level error reporting and diagnostics.
 
-Note: UDP does not establish TCP-style connections, so this command does not show remote UDP peers in the same way as TCP connection listings.
+### Important Protocols
 
-### 8.5 Identify a Process Using Its PID
-
-```powershell
-tasklist /FI "PID eq 1234"
-```
-
-Replace `1234` with the PID found in the network command output.
-
-### 8.6 Test a TCP Port
-
-```powershell
-Test-NetConnection google.com -Port 443
-```
-
-This checks TCP connectivity to the destination on port 443.
-
-Important: `Test-NetConnection` with `-Port` tests TCP, not UDP.
-
-### 8.7 Practical Documentation
-
-Record your findings:
-
-| Item | Observation |
+| Protocol | Function |
 |---|---|
-| Local IP Address | |
-| Local Port | |
-| Remote IP Address | |
-| Remote Port | |
-| Protocol | |
-| Connection State | |
-| Process ID | |
-| Application Name | |
+| IPv4 | Provides 32-bit logical addressing |
+| IPv6 | Provides 128-bit logical addressing |
+| ICMP | Reports network errors and supports diagnostics |
+| ICMPv6 | Provides IPv6 control and diagnostic functions |
+| IPsec | Provides IP-layer security mechanisms |
 
-## 9. TCP and UDP Troubleshooting
+### Important Technical Concepts
 
-### 9.1 Connection Refused
+#### IP Is Connectionless
 
-Possible causes:
-- Destination device is reachable, but no service is listening on the requested TCP port.
-- Service is stopped.
-- Firewall or security software actively rejects the connection.
+IP does not establish a connection before sending packets.
 
-Investigation:
+A source can send an IP packet without first negotiating an IP connection with the destination.
 
-```powershell
-Test-NetConnection 192.168.1.20 -Port 443
+#### Best-Effort Delivery
+
+IP provides best-effort packet delivery.
+
+It does not guarantee:
+
+- Successful packet delivery.
+- Packet ordering.
+- Packet retransmission.
+- Error recovery at the transport level.
+
+When reliable delivery is required, a higher-layer protocol such as TCP can provide the necessary mechanisms.
+
+#### Logical Addressing
+
+IP addresses identify network interfaces logically and help devices determine where packets should be delivered.
+
+IPv4 uses 32-bit addresses, while IPv6 uses 128-bit addresses.
+
+#### Routing
+
+Routers examine the destination IP address and consult their routing tables to select an appropriate next hop or outgoing interface.
+
+### Real-World Routing Example
+
+Suppose a PC in an office needs to communicate with a server on a remote network.
+
+```text
+Office PC
+   |
+   | IP Packet
+   |
+Default Gateway
+   |
+   | Routing Decision
+   |
+Next-Hop Router
+   |
+   |
+Remote Server Network
 ```
 
-### 9.2 Connection Timeout
+The process can be summarized as follows:
 
-Possible causes:
-- Destination is unreachable.
-- Firewall silently drops traffic.
-- Routing problem.
-- Server is not responding.
+1. The source PC creates an IP packet.
+2. The packet contains source and destination IP addresses.
+3. The router examines the destination IP address.
+4. The router checks its routing table.
+5. The router selects the appropriate next hop or outgoing interface.
+6. The packet continues toward the destination.
 
-A timeout alone does not identify the exact cause.
+**Important:** IP routing uses logical destination IP addresses. Ethernet MAC addresses are used for delivery across an individual local link, not as the basis for Layer 3 routing decisions.
 
-### 9.3 DNS Not Responding
+---
 
-Possible causes:
-- Incorrect DNS server.
-- DNS service unavailable.
-- UDP or TCP port 53 blocked.
-- Network connectivity problem.
+## 6. Layer 1 — Network Access Layer
 
-Useful command:
+**Purpose:** Handles communication over the local network link and transmission through the physical medium.
 
-```powershell
-nslookup google.com
+This layer combines responsibilities associated with the OSI Data Link and Physical layers.
+
+### Main Responsibilities
+
+- Local network communication.
+- Ethernet framing.
+- MAC addressing.
+- Media access.
+- Physical signal transmission.
+- Communication over wired and wireless technologies.
+
+### Common Technologies
+
+| Technology | Purpose |
+|---|---|
+| Ethernet | Wired LAN communication |
+| Wi-Fi | Wireless LAN communication |
+| PPP | Point-to-point communication |
+| Fiber Ethernet | High-speed wired communication |
+
+### Important Components
+
+- Network Interface Card (NIC).
+- Ethernet switch.
+- Wireless Access Point.
+- Ethernet cable.
+- Fiber-optic cable.
+
+### Local-Link Communication Example
+
+When a PC sends traffic to its default gateway:
+
+1. The PC determines that the destination is outside its local IP network.
+2. It prepares a local-link frame addressed to the gateway's MAC address.
+3. The Ethernet switch forwards the frame using its MAC address table.
+4. The physical medium carries the transmitted signals to the next device.
+
+**Important:** The Network Access Layer handles delivery across the local link. The Internet Layer determines the logical destination and supports routing between networks.
+
+### Network Access and Internet Layer Relationship
+
+These two layers perform different but connected responsibilities:
+
+| Internet Layer | Network Access Layer |
+|---|---|
+| Uses logical IP addresses | Uses local-link addressing such as MAC addresses |
+| Supports routing between networks | Supports delivery over the local link |
+| Operates with IP packets | Operates with frames and physical signals |
+| Routers make Layer 3 forwarding decisions | Switches make Layer 2 forwarding decisions |
+
+---
+
+## 7. OSI Model vs TCP/IP Model
+
+Both models help explain network communication, but their structures are different.
+
+### Layer Mapping
+
+| OSI Model | TCP/IP Model |
+|---|---|
+| Layer 7 — Application | Application |
+| Layer 6 — Presentation | Application |
+| Layer 5 — Session | Application |
+| Layer 4 — Transport | Transport |
+| Layer 3 — Network | Internet |
+| Layer 2 — Data Link | Network Access |
+| Layer 1 — Physical | Network Access |
+
+### Main Differences
+
+| OSI Model | TCP/IP Model |
+|---|---|
+| Seven layers | Four layers in the commonly taught model |
+| Primarily a reference model | Practical protocol architecture and suite |
+| Separates Session and Presentation | Includes their functions in Application |
+| Separates Data Link and Physical | Combines them into Network Access |
+| Useful for learning and structured troubleshooting | Forms the foundation of Internet networking |
+
+### Four-Layer and Five-Layer Terminology
+
+Some textbooks and networking courses describe TCP/IP using five layers by separating Network Access into:
+
+- Data Link
+- Physical
+
+This five-layer teaching model helps explain the functions of Ethernet framing and physical transmission separately.
+
+In this lesson, we use the commonly taught four-layer TCP/IP model.
+
+**Important:** The four-layer and five-layer descriptions are different teaching representations of the same general networking architecture.
+
+---
+
+## 8. How TCP/IP Protocols Work Together
+
+Understanding individual layers is important, but Network Engineers must also understand how these layers work together during real communication.
+
+Consider a user opening a secure website.
+
+### Communication Process
+
+1. The user enters a domain name in the browser.
+2. DNS resolves the domain name into an IP address.
+3. The browser initiates communication with the server.
+4. The application uses an appropriate transport protocol.
+5. IP provides logical addressing and routing.
+6. Ethernet or Wi-Fi carries data across the local network link.
+7. The destination device processes the received data and responds.
+
+### Example Protocol Stack — HTTPS over TCP
+
+| TCP/IP Layer | Protocol / Technology |
+|---|---|
+| Application | DNS, HTTP, TLS |
+| Transport | TCP |
+| Internet | IPv4 or IPv6 |
+| Network Access | Ethernet or Wi-Fi |
+
+This is a common example of traditional HTTPS communication over TCP.
+
+### Important: HTTP/3 and QUIC
+
+Modern web communication does not always use TCP.
+
+HTTP/3 uses **QUIC**, which operates over UDP.
+
+Therefore:
+
+- HTTP/1.1 commonly uses TCP.
+- HTTP/2 commonly uses TCP.
+- HTTP/3 uses QUIC over UDP.
+
+TLS is used to provide encryption and authentication in modern secure web communication. Its functions do not always fit neatly into one TCP/IP layer.
+
+**Network Engineer Perspective:** When troubleshooting web connectivity, do not automatically assume that every HTTPS connection uses TCP port 443. HTTP/3 can use QUIC over UDP port 443.
+
+### Protocol Stack Concept
+
+```text
+Application Data
+       |
+       v
+Transport Protocol
+   TCP or UDP
+       |
+       v
+Internet Protocol
+   IPv4 or IPv6
+       |
+       v
+Network Access
+ Ethernet or Wi-Fi
+       |
+       v
+     Network
 ```
 
-### 9.4 UDP Application Not Responding
+The actual protocols used depend on the application and network environment.
 
-Possible causes:
-- Incorrect destination port.
-- UDP traffic blocked by a firewall.
-- Application service unavailable.
-- Incorrect IP configuration.
-- Application-specific response or timeout issue.
+---
 
-Remember: UDP does not provide a built-in connection handshake, so the absence of a response does not automatically identify where the problem exists.
+## 9. TCP/IP-Based Network Troubleshooting
 
-## 10. Important Concepts for Network Engineers
+A Network Engineer should understand how TCP/IP layers help identify possible communication failures.
 
-A Network Engineer should understand:
+A structured troubleshooting approach begins by identifying the affected service and determining which networking function may be failing.
 
-1. Why TCP establishes a connection before normal data transfer.
-2. How the three-way handshake works.
-3. How sequence and acknowledgement numbers support reliable delivery.
-4. The difference between flow control and congestion control.
-5. How TCP header flags control communication.
-6. Why UDP has a smaller header.
-7. Why some applications prefer UDP.
-8. How port numbers identify services.
-9. How to identify active TCP connections and UDP endpoints.
-10. How to investigate blocked or unavailable ports.
+### Common Problems by Layer
 
-## 11. Quick Revision
+| Problem | TCP/IP Layer | Area to Investigate |
+|---|---|---|
+| Cable disconnected | Network Access | Physical link and interface status |
+| Incorrect VLAN | Network Access | Switch port and VLAN configuration |
+| Incorrect IP address | Internet | Host IP configuration |
+| Incorrect routing | Internet | Routing table and next-hop selection |
+| TCP port unreachable | Transport | Service availability and transport connectivity |
+| DNS resolution failure | Application | DNS client and DNS server |
+| Web service unavailable | Application | Web server and application configuration |
 
-- TCP is connection-oriented.
-- UDP is connectionless.
-- TCP supports reliable, ordered byte-stream delivery.
-- UDP does not provide built-in delivery or ordering guarantees.
-- TCP uses a minimum 20-byte header.
-- UDP uses an 8-byte header.
-- TCP establishes connections using SYN, SYN-ACK and ACK.
-- FIN is used for graceful TCP connection termination.
-- RST resets a TCP connection.
-- TCP uses flow control and congestion control.
-- Port numbers identify application endpoints.
-- DNS commonly uses UDP and TCP port 53.
-- HTTPS commonly uses TCP port 443.
-- HTTP/3 uses QUIC over UDP port 443.
-- `netstat -ano` displays network connections and PIDs.
-- `Get-NetTCPConnection` displays TCP connections.
-- `Get-NetUDPEndpoint` displays local UDP endpoints.
+### Example: Website Not Opening
+
+A user reports that a website is not opening.
+
+A Network Engineer should investigate the communication path in a logical order.
+
+#### Step 1 — Identify the Scope
+
+Determine:
+
+- Is the problem affecting one user or multiple users?
+- Is only one website affected?
+- Can the user access other network services?
+- Did the problem begin after a network or system change?
+
+#### Step 2 — Investigate Network Access
+
+Check:
+
+- Cable or wireless connectivity.
+- Network adapter status.
+- Switch port status.
+- Correct VLAN assignment.
+
+#### Step 3 — Investigate IP Configuration and Routing
+
+Check:
+
+- IPv4 or IPv6 configuration.
+- Subnet mask or prefix.
+- Default gateway.
+- Routing path toward the destination.
+
+#### Step 4 — Investigate Transport Connectivity
+
+Check whether the required transport protocol and destination port are reachable.
+
+Also investigate:
+
+- Whether the destination service is listening.
+- Whether a firewall is blocking traffic.
+- Whether the server is accepting connections.
+
+#### Step 5 — Investigate Application Services
+
+Check:
+
+- DNS resolution.
+- Browser or application errors.
+- TLS-related errors.
+- Web server availability.
+
+### Troubleshooting Principle
+
+Do not assume that a single failed test proves the entire network is unavailable.
+
+For example, a failed ping does not necessarily indicate that a website or server is offline. ICMP traffic may be blocked even when the required application service is reachable.
+
+**Professional Practice:** Use evidence from multiple checks before identifying the root cause.
+
+**Related Study:** Detailed command usage is covered in the Basic Networking Tools section, including IP configuration, DNS lookup, connection inspection and routing-table management.
+
+---
+
+## 10. Practical — Understanding the TCP/IP Protocol Stack
+
+This practical focuses on identifying the responsibilities of each TCP/IP layer during a real communication scenario.
+
+It does not repeat the basic PC-to-PC connectivity lab or the detailed Windows command exercises covered in dedicated lessons.
+
+### Practical Objective
+
+Understand how application data uses the TCP/IP layers to communicate with a remote destination.
+
+### Scenario
+
+A user opens a website from an office computer.
+
+Assume the example uses HTTPS over TCP with IPv4 and Ethernet.
+
+### Task 1 — Identify the Protocols
+
+Complete the following table.
+
+| TCP/IP Layer | Protocol / Technology | Responsibility |
+|---|---|---|
+| Application | DNS | Resolve the domain name |
+| Application | HTTP / TLS | Web communication and security |
+| Transport | TCP | Transport communication |
+| Internet | IPv4 | Logical addressing and routing |
+| Network Access | Ethernet | Local-link delivery |
+
+### Task 2 — Trace the Communication Responsibilities
+
+Explain the responsibility of each layer:
+
+1. Application: Which service or application protocol is involved?
+2. Transport: Which transport protocol carries the application data?
+3. Internet: Which source and destination IP addresses identify the communication?
+4. Network Access: Which technology carries the data over the local link?
+
+### Task 3 — Identify the Local and Remote Addresses
+
+For a hypothetical office network, use the following example:
+
+| Item | Example |
+|---|---|
+| Client IPv4 Address | 192.168.10.10 |
+| Default Gateway | 192.168.10.1 |
+| Remote Server IPv4 | 203.0.113.20 |
+| Local Network | 192.168.10.0/24 |
+| Network Technology | Ethernet |
+| Transport Protocol | TCP |
+
+Answer:
+
+- Is the remote server in the client's local subnet?
+- Which device acts as the client's default gateway?
+- Which address does the router examine when making a routing decision?
+- Which local-link address is used to deliver the frame to the gateway?
+
+### Task 4 — Document Your Understanding
+
+Prepare a short communication-flow diagram.
+
+```text
+Client PC
+   |
+   | Application Request
+   |
+Transport Layer
+   |
+   | TCP
+   |
+Internet Layer
+   |
+   | IPv4 Packet
+   |
+Network Access Layer
+   |
+   | Ethernet Frame
+   |
+Default Gateway
+   |
+   | Routing Decision
+   |
+Remote Network
+   |
+Remote Server
+```
+
+### Practical Documentation
+
+Record your observations in Word or Excel.
+
+| Checkpoint | Your Observation |
+|---|---|
+| Application protocol | |
+| Transport protocol | |
+| Source IP address | |
+| Destination IP address | |
+| Default gateway | |
+| Network access technology | |
+| Router's forwarding decision | |
+
+**Professional Practice:** Use documentation examples or a controlled lab environment. Do not publish private IP configurations, public IP addresses, MAC addresses or internal network details without a valid reason.
+
+---
+
+## 11. Important Network Engineer Notes
+
+1. TCP/IP is both a practical networking architecture and the name commonly used for its protocol suite.
+2. The commonly taught TCP/IP model contains four layers.
+3. Each TCP/IP layer has distinct responsibilities.
+4. Application protocols define how network applications communicate.
+5. TCP and UDP provide different transport services.
+6. IP provides logical addressing and best-effort packet delivery.
+7. Routers use destination IP addresses and routing tables to forward packets.
+8. Ethernet and Wi-Fi provide local-link communication technologies.
+9. MAC addressing is used for local-link delivery, while IP addressing supports communication across networks.
+10. DNS is an Application Layer protocol.
+11. TCP/IP layer mapping helps organize network troubleshooting.
+12. HTTP/3 uses QUIC over UDP rather than TCP.
+13. A failed ICMP ping does not always mean that an application service is unavailable.
+14. Network troubleshooting should be based on evidence rather than assumptions.
+
+---
+
+## 12. Quick Revision
+
+- TCP/IP stands for Transmission Control Protocol / Internet Protocol.
+- TCP/IP is a practical networking architecture and protocol suite.
+- The commonly taught TCP/IP model has four layers.
+- Application Layer supports application-level network services.
+- Transport Layer supports communication between applications.
+- Internet Layer handles logical IP addressing and routing.
+- Network Access Layer handles local-link communication and physical transmission.
+- TCP provides reliable transport mechanisms.
+- UDP provides connectionless transport.
+- IP provides best-effort packet delivery.
+- DNS resolves domain names.
+- Routers forward IP packets using destination IP addresses and routing tables.
+- Ethernet and Wi-Fi provide local-link communication.
+- HTTP/3 uses QUIC over UDP.
+
+---
+
+## 13. Knowledge Check
+
+Answer these questions to test your understanding.
+
+1. What does TCP/IP stand for?
+2. How many layers are in the commonly taught TCP/IP model?
+3. Which TCP/IP layer contains DNS and HTTP?
+4. Which layer is responsible for communication between applications?
+5. What is the main responsibility of the Internet Layer?
+6. Which TCP/IP layer handles Ethernet and Wi-Fi?
+7. What is the difference between the TCP/IP model and TCP/IP protocol suite?
+8. Why does IP use best-effort delivery?
+9. Which address does a router examine when making a Layer 3 forwarding decision?
+10. Why is a MAC address important for local-link delivery?
+11. Which protocol does HTTP/3 use for transport?
+12. Why does a failed ping not always prove that a website is unavailable?
+
+---
+
+## 14. Previous and Next Lessons
+
+**Previous Lesson:** [Lesson 06 — OSI Model (All 7 Layers in Detail)](06-OSI-Model-All-7-Layers.md)
+
+**Next Lesson:** [Lesson 08 — TCP vs UDP (Deep Understanding, Headers, Ports & Practical Examples)](08-TCP-vs-UDP-Deep-Understanding-Headers-Ports-and-Practical-Examples.md)
