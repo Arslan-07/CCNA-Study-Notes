@@ -1,22 +1,25 @@
 
-
 # 03 - Tracert and Traceroute – Network Path Tracing
+**Section:** Basic Networking Tools
 
 ## 1. Introduction
 
-`tracert` and `traceroute` are command-line network diagnostic utilities used to identify the path that network packets follow from a source device to a destination.
+`tracert` and `traceroute` are command-line network diagnostic utilities used to discover the Layer 3 path that probes take from a source device toward a destination.
 
-They help network administrators understand how traffic travels through different routers and identify possible network delays or connectivity problems along the path.
+They help network administrators and engineers investigate routing paths, identify where responses stop, and examine response-time changes across a network.
 
 - **Windows:** Uses `tracert`.
-- **Linux:** Uses `traceroute`.
-- **Purpose:** Discover network hops between the source and destination.
+- **Linux and Unix-like systems:** Commonly use `traceroute`.
+- **Cisco IOS:** Provides the `traceroute` command.
+- **Main purpose:** Discover responding network hops between a source and destination.
+
+Traceroute complements `ping`: ping tests whether a destination responds, while traceroute helps reveal the path taken by diagnostic probes.
 
 ## 2. What Is a Hop?
 
-A hop represents one routing step that a packet takes when travelling through a network.
+A **hop** is one Layer 3 forwarding step, normally performed by a router, along a packet's path toward its destination.
 
-Whenever a packet passes through a router on its way to another network, that router generally represents one hop.
+When a packet travels between different IP networks, routers forward it toward the next network. Each router that forwards the packet generally represents one hop.
 
 ### Example Network Path
 
@@ -43,55 +46,76 @@ Destination Network
 Destination Server
 ```
 
-Each responding router can reveal its IP address and the time taken for a probe to receive a response.
+Each responding hop may reveal:
 
-**Important:** A hop does not necessarily represent a physical device that you can access. Some routers may not respond to diagnostic probes.
+- Its IP address.
+- The time taken for a probe to receive a response.
+- Whether it responds to the diagnostic probes.
+
+**Important points:**
+
+- A Layer 2 switch does not normally appear as a separate IP hop because it forwards Ethernet frames rather than routing IP packets.
+- A hop generally represents a router or another Layer 3 forwarding device.
+- Some routers do not respond to traceroute probes.
+- The displayed path is a diagnostic view, not necessarily a complete map of the physical network.
 
 ## 3. How Does Traceroute Work?
 
-Traceroute discovers the network path by sending probes with gradually increasing TTL (Time To Live) values.
+Traceroute discovers a path by sending probes with gradually increasing **Time To Live (TTL)** values.
 
-### Understanding TTL
+### 3.1 Understanding TTL
 
-TTL is an IPv4 header field that limits how many router hops a packet can travel before being discarded.
+TTL is an 8-bit field in the IPv4 header. It limits how many router forwarding steps a packet can take before being discarded.
 
-- The source sends a packet with TTL 1.
-- The first router reduces TTL to 0 and discards the packet.
-- The router normally sends an ICMP Time Exceeded message back.
-- The source then sends another probe with TTL 2.
-- The process continues with increasing TTL values.
+Each router that forwards an IPv4 packet decreases its TTL by at least one. If the TTL reaches zero, the router discards the packet and normally sends an ICMP Time Exceeded message to the source.
 
-Eventually, a probe reaches the destination or the maximum hop limit is reached.
+### 3.2 Traceroute Process
 
-### Traceroute Process
+The source begins with a probe using TTL 1.
+
+1. The source sends a probe with TTL 1.
+2. The first router decreases the TTL to zero and discards the probe.
+3. The router normally returns an ICMP Time Exceeded message.
+4. The source sends another probe with TTL 2.
+5. The second router normally returns the next ICMP Time Exceeded message.
+6. The process continues with increasing TTL values until the destination responds or the maximum hop limit is reached.
+
+### Simplified Process Diagram
 
 ```text
+Probe 1: TTL = 1
+
 Source PC
    |
-   | Probe: TTL = 1
    v
 Router 1
    |
+   | TTL reaches 0
    | ICMP Time Exceeded
    v
 Source PC
 
+
+Probe 2: TTL = 2
+
 Source PC
    |
-   | Probe: TTL = 2
    v
 Router 1
    |
    v
 Router 2
    |
+   | TTL reaches 0
    | ICMP Time Exceeded
    v
 Source PC
 
+
+Probe 3: TTL = 3
+
 Source PC
    |
-   | Probe: TTL = 3
    v
 Router 1
    |
@@ -100,9 +124,35 @@ Router 2
    |
    v
 Destination
+   |
+   | Destination response
+   v
+Source PC
 ```
 
-**Note:** The TTL field is called Hop Limit in IPv6. Traceroute implementations can use different probe methods, including UDP, ICMP and TCP.
+The destination response depends on the probe method. For example, a UDP-based traceroute may receive an ICMP Port Unreachable message, while an ICMP-based trace may receive an Echo Reply.
+
+### 3.3 IPv4 TTL and IPv6 Hop Limit
+
+IPv4 uses the **TTL** field, while IPv6 uses the **Hop Limit** field.
+
+Both fields limit how many Layer 3 forwarding steps a packet can take.
+
+When an IPv6 packet's Hop Limit reaches zero, a router normally discards it and sends an ICMPv6 Time Exceeded message.
+
+**Remember:** TTL is not a measurement of time in seconds. In traceroute, it is used to control the number of router hops a probe can travel.
+
+### 3.4 Probe Methods
+
+Traceroute implementations can use different types of probes.
+
+| Probe Method | Description |
+|---|---|
+| UDP | Commonly used by traditional Linux/Unix traceroute implementations. |
+| ICMP Echo | Uses ICMP Echo Request probes, similar to the probes used by ping. |
+| TCP | Uses TCP probes, which can be useful when other probe types are filtered. |
+
+Different operating systems and implementations may use different default probe methods. This can cause their traceroute results to differ.
 
 ## 4. Tracert in Windows
 
@@ -114,7 +164,7 @@ Windows provides the `tracert` command through Command Prompt.
 tracert google.com
 ```
 
-This command displays the route from your computer to Google's destination address.
+This command attempts to discover the route toward the IP address resolved for `google.com`.
 
 You can also trace a route using an IP address:
 
@@ -126,13 +176,13 @@ tracert 8.8.8.8
 
 | Command | Purpose |
 |---|---|
-| `tracert google.com` | Trace the route to a hostname |
-| `tracert 8.8.8.8` | Trace the route to an IP address |
-| `tracert -d 8.8.8.8` | Do not resolve IP addresses into hostnames |
-| `tracert -h 20 8.8.8.8` | Set maximum hops to 20 |
-| `tracert -w 1000 8.8.8.8` | Set response timeout to 1000 milliseconds |
-| `tracert -4 google.com` | Force IPv4 |
-| `tracert -6 google.com` | Force IPv6 |
+| `tracert google.com` | Trace the route to a hostname. |
+| `tracert 8.8.8.8` | Trace the route to an IP address. |
+| `tracert -d 8.8.8.8` | Display IP addresses without resolving hostnames. |
+| `tracert -h 20 8.8.8.8` | Set the maximum number of hops to 20. |
+| `tracert -w 1000 8.8.8.8` | Set the response timeout to 1000 milliseconds. |
+| `tracert -4 google.com` | Force IPv4. |
+| `tracert -6 google.com` | Force IPv6. |
 
 ### 4.3 Understanding Windows Output
 
@@ -149,40 +199,40 @@ Tracing route to example.com
 Trace complete.
 ```
 
-The addresses above are illustrative examples.
+The IP addresses above are illustrative examples.
 
-Each row represents a hop.
+Each row represents a hop. Windows normally sends three probes for each hop.
 
 | Output | Meaning |
 |---|---|
-| `1`, `2`, `3` | Hop number |
-| `2 ms`, `10 ms` | Response time for individual probes |
-| `192.168.1.1` | IP address of the responding hop |
-| `Trace complete` | The trace has finished |
+| `1`, `2`, `3` | Hop number. |
+| `2 ms`, `10 ms` | Response time for an individual probe. |
+| `192.168.1.1` | IP address of the responding hop. |
+| `Trace complete` | The trace process has finished. |
 
-Windows normally sends three probes for each hop.
+The three response-time values are separate measurements. They may differ because of network conditions and router response behaviour.
 
 ### 4.4 Understanding Asterisks (*)
 
 Example:
 
 ```text
-1     2 ms     2 ms     1 ms   192.168.1.1
-2     *        *        *      Request timed out.
-3    15 ms    16 ms    14 ms   203.0.113.1
+  1     2 ms     2 ms     1 ms   192.168.1.1
+  2     *        *        *      Request timed out.
+  3    15 ms    16 ms    14 ms   203.0.113.1
 ```
 
-Asterisks indicate that a probe did not receive a response within the configured timeout.
+An asterisk indicates that a probe did not receive a response within the configured timeout.
 
 Possible reasons include:
 
 - A router does not respond to traceroute probes.
 - A firewall filters diagnostic traffic.
 - ICMP messages are rate-limited.
-- Network congestion or packet loss occurs.
+- Network congestion or packet loss affects the probes.
 - The router is configured to restrict diagnostic responses.
 
-**Important:** Asterisks at one hop do not automatically mean that the router or network is down. If later hops respond, traffic is continuing beyond that point.
+**Important:** A timeout at one hop does not automatically mean that the router or network is down. If later hops respond, the probes reached those later devices, although different routing paths or load balancing may affect the result.
 
 ## 5. Traceroute in Linux
 
@@ -204,16 +254,17 @@ traceroute 8.8.8.8
 
 | Command | Purpose |
 |---|---|
-| `traceroute google.com` | Trace the route to a hostname |
-| `traceroute -n 8.8.8.8` | Display numeric IP addresses without hostname resolution |
-| `traceroute -m 20 8.8.8.8` | Set maximum hops to 20 |
-| `traceroute -w 2 8.8.8.8` | Set response wait time to 2 seconds |
-| `traceroute -q 1 8.8.8.8` | Send one probe per hop |
-| `traceroute -4 google.com` | Use IPv4 |
-| `traceroute -6 google.com` | Use IPv6 |
-| `traceroute -I 8.8.8.8` | Use ICMP Echo probes |
+| `traceroute google.com` | Trace the route to a hostname. |
+| `traceroute -n 8.8.8.8` | Display numeric IP addresses without hostname resolution. |
+| `traceroute -m 20 8.8.8.8` | Set the maximum number of hops to 20. |
+| `traceroute -w 2 8.8.8.8` | Wait up to 2 seconds for a probe response. |
+| `traceroute -q 1 8.8.8.8` | Send one probe per hop. |
+| `traceroute -4 google.com` | Use IPv4. |
+| `traceroute -6 google.com` | Use IPv6. |
+| `traceroute -I 8.8.8.8` | Use ICMP Echo probes. |
+| `traceroute -T 8.8.8.8` | Use TCP probes in implementations that support this option. |
 
-**Note:** Linux traceroute options can vary by implementation. The examples above apply to common implementations of the traceroute utility.
+**Note:** Linux traceroute options can vary by implementation. The examples above apply to common implementations of the `traceroute` utility.
 
 ### 5.3 If Traceroute Is Not Installed
 
@@ -236,6 +287,8 @@ Some Linux distributions also provide the `tracepath` utility:
 tracepath google.com
 ```
 
+`tracepath` can be used to investigate network paths and Path MTU information. Its available features and behaviour may differ from `traceroute`.
+
 ## 6. Tracert vs Traceroute
 
 | Feature | Windows | Linux |
@@ -243,41 +296,59 @@ tracepath google.com
 | Command | `tracert` | `traceroute` |
 | Main purpose | Route tracing | Route tracing |
 | Basic usage | `tracert 8.8.8.8` | `traceroute 8.8.8.8` |
+| Default probe method | ICMP Echo | Commonly UDP |
 | Maximum hops | `-h` | `-m` |
-| Timeout | `-w` (milliseconds) | `-w` (seconds in common implementations) |
+| Timeout | `-w` in milliseconds | `-w` in seconds in common implementations |
 | Numeric output | `-d` | `-n` |
 | IPv4 | `-4` | `-4` |
 | IPv6 | `-6` | `-6` |
 
-Both utilities perform a similar diagnostic function, but their syntax and default probe methods may differ.
+Both utilities perform a similar diagnostic function, but their syntax, default probe methods, and output can differ.
 
-## 7. Understanding Response Time
+## 7. Understanding Traceroute Response Times
 
-Traceroute commonly displays three response-time measurements for each hop.
+Traceroute commonly displays multiple response-time measurements for each hop.
 
 Example:
 
 ```text
-1     2 ms     3 ms     2 ms   192.168.1.1
-2    12 ms    15 ms    13 ms   10.20.0.1
-3    45 ms    48 ms    44 ms   203.0.113.1
+  1     2 ms     3 ms     2 ms   192.168.1.1
+  2    12 ms    15 ms    13 ms   10.20.0.1
+  3    45 ms    48 ms    44 ms   203.0.113.1
 ```
 
-These values represent the time taken for individual probes to receive responses.
+These values represent the round-trip time (RTT) for individual probes sent with a particular TTL value.
 
-A higher response time at a particular hop may indicate:
+A higher response time may be associated with:
 
-- Network congestion.
-- Longer physical distance.
-- Router processing or response delays.
+- Longer network distance.
+- Congestion or queuing.
+- Router processing delays.
 - Different routing paths.
-- ICMP response rate limiting.
+- Delayed or rate-limited diagnostic responses.
 
-**Important:** A router's response time is not necessarily the same as the time required for normal application traffic to pass through that router. A router may delay diagnostic responses while forwarding ordinary traffic normally.
+### Important: Do Not Misinterpret a High Response Time
+
+A traceroute response time is not a direct measurement of the time required for normal application traffic to pass through that router.
+
+For example:
+
+```text
+  1     2 ms     2 ms     2 ms   192.168.1.1
+  2   150 ms   155 ms   149 ms   10.20.0.1
+  3    25 ms    26 ms    24 ms   203.0.113.1
+  4    30 ms    29 ms    31 ms   203.0.113.10
+```
+
+Hop 2 reports a much higher response time, but the later hops respond with lower times.
+
+This can happen when a router delays or deprioritizes diagnostic responses while forwarding ordinary traffic normally.
+
+**Professional troubleshooting rule:** Do not conclude that a router is causing network latency based only on a high response time at that hop. Compare later hops and test the actual application or destination as well.
 
 ## 8. Practical Network Troubleshooting
 
-Traceroute is useful when investigating connectivity and performance problems.
+Traceroute is useful when investigating connectivity problems and unusual network response times.
 
 ### Scenario 1: Destination Is Not Reachable
 
@@ -290,72 +361,79 @@ tracert 8.8.8.8
 Check whether:
 
 - The first hop responds.
-- Intermediate routers respond.
-- The destination is reached.
+- Intermediate hops respond.
+- The destination responds or the trace reaches its maximum hop count.
 
-If the first hop fails, investigate the local network and default gateway.
+If the first hop does not respond, investigate local connectivity and the default gateway. However, first-hop filtering or disabled diagnostic responses can also cause a timeout.
 
-### Scenario 2: High Response Time
+Use the IP configuration and connectivity checks covered in the previous lessons to investigate the local network.
+
+### Scenario 2: High Response Time at an Intermediate Hop
 
 Example:
 
 ```text
-1     2 ms     2 ms     3 ms   192.168.1.1
-2    10 ms    11 ms     9 ms   10.20.0.1
-3   150 ms   155 ms   149 ms   203.0.113.1
+  1     2 ms     2 ms     3 ms   192.168.1.1
+  2    10 ms    11 ms     9 ms   10.20.0.1
+  3   150 ms   155 ms   149 ms   203.0.113.1
+  4    35 ms    36 ms    34 ms   203.0.113.10
 ```
 
-The third hop has a noticeably higher response time.
+The third hop has a noticeably higher response time, but the fourth hop responds much faster.
 
-Further investigation is needed to determine whether this reflects actual forwarding delay, congestion, or delayed diagnostic responses.
+Possible explanations include delayed diagnostic responses, ICMP rate limiting, or different forwarding and response paths.
 
-Compare the results with later hops and application performance before identifying the cause.
+Further investigation is required before identifying the cause.
 
 ### Scenario 3: Asterisks at an Intermediate Hop
 
 Example:
 
 ```text
-1     2 ms     2 ms     2 ms   192.168.1.1
-2     *        *        *      Request timed out.
-3    20 ms    21 ms    19 ms   203.0.113.1
+  1     2 ms     2 ms     2 ms   192.168.1.1
+  2     *        *        *      Request timed out.
+  3    20 ms    21 ms    19 ms   203.0.113.1
 ```
 
 The third hop responds even though the second hop does not.
 
-This suggests that the second router is forwarding traffic but may not be responding to traceroute probes.
+This indicates that probes reached the third hop. The second hop may be forwarding traffic without responding to traceroute probes.
 
 Do not automatically treat this as a network failure.
 
 ### Recommended Troubleshooting Sequence
 
-1. Check local IP configuration using `ipconfig /all`.
-2. Test the local TCP/IP stack using `ping 127.0.0.1`.
-3. Test the default gateway using `ping`.
-4. Test an external IP address.
-5. Run `tracert` or `traceroute`.
-6. Compare hop response times and identify where the behaviour changes.
-7. Investigate firewall rules, routing and ISP connectivity where appropriate.
+1. Review the source device's IP configuration.
+2. Confirm local connectivity and default gateway reachability.
+3. Test the destination using `ping`, where appropriate.
+4. Run `tracert` or `traceroute`.
+5. Compare response patterns across multiple hops.
+6. Check whether timeouts or unusually high response times continue at later hops.
+7. Investigate routing, firewall policies, ISP connectivity, and application performance as appropriate.
 
 ## 9. Cisco Router Traceroute
 
-Cisco IOS provides a built-in traceroute command.
+Cisco IOS provides a built-in `traceroute` command.
 
 ### 9.1 Basic Cisco Traceroute
 
+From privileged EXEC mode:
+
 ```cisco
-Router> traceroute 8.8.8.8
+Router# traceroute 8.8.8.8
 ```
 
-This helps identify the routing path from the Cisco device to the destination.
+This helps identify the responding Layer 3 hops from the Cisco router toward the destination.
 
 ### 9.2 Extended Traceroute
 
+Cisco IOS also supports an interactive traceroute process:
+
 ```cisco
-Router> traceroute
+Router# traceroute
 ```
 
-The router starts an interactive traceroute process and asks for parameters such as:
+The router prompts for parameters such as:
 
 - Protocol.
 - Destination address.
@@ -364,22 +442,26 @@ The router starts an interactive traceroute process and asks for parameters such
 - Timeout.
 - Probe count.
 
-This is useful when testing connectivity from a specific router interface or source address.
+Extended traceroute is useful when testing connectivity from a specific source address or interface.
+
+For example, a network engineer can select a source interface to investigate whether traffic from that particular network follows the expected path.
 
 ### 9.3 Cisco Ping vs Traceroute
 
 | Command | Purpose |
 |---|---|
-| `ping 8.8.8.8` | Test destination reachability |
-| `traceroute 8.8.8.8` | Identify the network path |
-| `show ip route` | Inspect routing table |
-| `show ip interface brief` | Check interface status |
+| `ping 8.8.8.8` | Test destination reachability. |
+| `traceroute 8.8.8.8` | Discover the responding network hops. |
+| `show ip route` | Inspect the IPv4 routing table. |
+| `show ip interface brief` | Check interface status and IP addresses. |
+
+These commands provide different types of diagnostic information and can be used together during troubleshooting.
 
 ## 10. Practical Lab – Trace a Network Route
 
 ### Objective
 
-Learn how to use traceroute utilities and interpret their output.
+Learn how to use traceroute utilities, observe network hops, and interpret their output.
 
 ### Requirements
 
@@ -389,81 +471,101 @@ Learn how to use traceroute utilities and interpret their output.
 
 ### Windows Lab
 
-**Step 1:** Open Command Prompt.
+**Step 1: Open Command Prompt.**
 
-**Step 2:** Check your IP configuration.
+**Step 2: Review the network configuration.**
 
 ```cmd
 ipconfig /all
 ```
 
-**Step 3:** Test destination connectivity.
+**Step 3: Test destination connectivity.**
 
 ```cmd
 ping 8.8.8.8
 ```
 
-**Step 4:** Trace the route.
+**Step 4: Trace the route.**
 
 ```cmd
 tracert 8.8.8.8
 ```
 
-**Step 5:** Repeat without hostname resolution.
+**Step 5: Repeat without hostname resolution.**
 
 ```cmd
 tracert -d 8.8.8.8
 ```
 
-**Step 6:** Save the output for documentation.
+**Step 6: Save the output for documentation.**
 
 ```cmd
 tracert 8.8.8.8 > traceroute-results.txt
 ```
 
+The output file is saved in the current working directory.
+
 ### Linux Lab
 
-**Step 1:** Open the terminal.
+**Step 1: Open the terminal.**
 
-**Step 2:** Check the network configuration.
+**Step 2: Review the network configuration.**
 
 ```bash
 ip addr
 ```
 
-**Step 3:** Check connectivity.
+**Step 3: Test destination connectivity.**
 
 ```bash
 ping -c 4 8.8.8.8
 ```
 
-**Step 4:** Trace the route.
+**Step 4: Trace the route.**
 
 ```bash
 traceroute 8.8.8.8
 ```
 
-**Step 5:** Display only numeric addresses.
+**Step 5: Display only numeric addresses.**
 
 ```bash
 traceroute -n 8.8.8.8
 ```
 
+**Step 6: Save the output for documentation.**
+
+```bash
+traceroute -n 8.8.8.8 > traceroute-results.txt
+```
+
 ### Lab Documentation
 
-Record the following information:
+Record your observations:
 
 | Test | Your Observation |
 |---|---|
+| Operating System | |
 | Destination | |
 | Total responding hops | |
 | First responding hop | |
 | Last responding hop | |
 | Highest observed response time | |
 | Any timeout or asterisks? | |
-| Did the trace complete? | |
+| Did the trace reach the destination? | |
+| Any unusual response-time pattern? | |
 
-**Note:** Internet routes can change depending on location, ISP, destination and network conditions. Your output may differ from another person's results.
+**Note:** Internet routes can change depending on location, ISP, destination, routing policies, and network conditions. Your output may differ from another person's results.
+
+### Verification and Analysis
+
+After completing the lab, verify that you can:
+
+- Identify the hop number and responding IP address.
+- Recognize a probe timeout.
+- Explain why an intermediate hop may not respond.
+- Compare response times across multiple hops.
+- Distinguish a diagnostic response delay from confirmed application latency.
 
 ## 11. Important Limitations
 
@@ -472,37 +574,44 @@ Traceroute is a diagnostic tool, not a complete network performance monitor.
 Remember:
 
 - Some routers do not respond to traceroute probes.
-- Firewalls can filter ICMP, UDP or other probe traffic.
-- Different probes may follow different network paths.
-- Load balancing can cause different probes to appear to follow different routes.
+- Firewalls can filter ICMP, UDP, TCP, or other diagnostic traffic.
+- Different probe methods may produce different results.
+- Load balancing can cause probes to follow different paths.
+- The forward and return paths may be different (asymmetric routing).
 - A high response time at one hop does not prove that the hop is causing application latency.
 - A successful trace does not guarantee that a particular application or service is working.
+- The displayed path may not reveal every device or physical connection in the network.
 
-Always combine traceroute results with ping, interface checks, routing-table inspection and application-level testing.
+Always combine traceroute results with connectivity tests, interface checks, routing-table inspection, and application-level testing.
 
 ## 12. Quick Revision
 
 - `tracert` is the Windows route-tracing command.
 - `traceroute` is commonly used on Linux and other Unix-like systems.
-- A hop represents a routing step.
-- TTL limits the number of router hops a packet can travel.
-- Routers commonly send ICMP Time Exceeded messages when TTL reaches zero.
+- A hop generally represents a Layer 3 forwarding step.
+- IPv4 uses TTL; IPv6 uses Hop Limit.
+- Routers normally send ICMP Time Exceeded messages when a probe's TTL or Hop Limit reaches zero.
+- Traceroute implementations can use UDP, ICMP, or TCP probes.
 - Asterisks indicate missing probe responses, not necessarily network failure.
-- Traceroute helps identify network paths and investigate connectivity issues.
+- A high response time at one hop does not automatically identify a forwarding problem.
+- Load balancing and asymmetric routing can affect the observed path.
 - Cisco IOS also supports the `traceroute` command.
 
 ## 13. Knowledge Check
 
-1. What is the main purpose of tracert and traceroute?
+1. What is the main purpose of `tracert` and `traceroute`?
 2. What is a hop in networking?
 3. What does TTL stand for?
 4. Why does traceroute increase TTL gradually?
-5. Which command is used for route tracing in Windows?
-6. Which command is commonly used in Linux?
-7. What does an asterisk (*) indicate in traceroute output?
-8. Does a timeout at one intermediate hop always indicate network failure?
-9. What is the difference between ping and traceroute?
-10. Which Cisco IOS command can display the routing table?
+5. What happens when an IPv4 packet's TTL reaches zero?
+6. What is the IPv6 equivalent of TTL?
+7. Which command is used for route tracing in Windows?
+8. Which command is commonly used in Linux?
+9. What does an asterisk (*) indicate in traceroute output?
+10. Does a timeout at one intermediate hop always indicate network failure?
+11. Why should a high response time at one hop be compared with later hops?
+12. What is one difference between the default probe methods of Windows `tracert` and common Linux `traceroute` implementations?
+13. Which Cisco IOS command can display the IPv4 routing table?
 
 ## 14. Previous and Next Lessons
 
@@ -515,4 +624,3 @@ Always combine traceroute results with ping, interface checks, routing-table ins
 **Study Section:** Essential Foundations → Basic Networking Tools
 
 **Learning Workflow:** Understand → Execute → Observe → Troubleshoot → Document
-
