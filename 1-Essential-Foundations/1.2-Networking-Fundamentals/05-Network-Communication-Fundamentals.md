@@ -1,11 +1,12 @@
-
 # Lesson 05 — Network Communication Fundamentals
 
-## 1. What is Network Communication?
+**Section:** Networking-Fundamentals
+
+## 1. What Is Network Communication?
 
 Network Communication is the process of exchanging data between two or more devices through a communication medium.
 
-Devices can communicate using wired or wireless connections.
+Devices can communicate using wired or wireless connections by following agreed rules called protocols.
 
 ### Examples
 
@@ -14,44 +15,62 @@ Devices can communicate using wired or wireless connections.
 - Sending an email.
 - Sharing files over a network.
 - Making a video call.
+- Accessing a server from another computer.
 
 ### Basic Requirements of Network Communication
 
-1. **Sender:** The device that sends data.
-2. **Receiver:** The device that receives data.
-3. **Message:** The information being transmitted.
-4. **Transmission Medium:** The path through which data travels.
-5. **Protocol:** The rules that control communication.
+| Component | Description |
+|---|---|
+| Sender | The device that sends data. |
+| Receiver | The device that receives data. |
+| Message | The information being transmitted. |
+| Transmission Medium | The path through which data travels. |
+| Protocol | The rules that control communication. |
 
 ### Simple Example
 
 When PC1 sends a message to PC2:
 
-- PC1 = Sender
-- PC2 = Receiver
-- Message = Data
-- Ethernet Cable = Transmission Medium
-- TCP/IP = Communication Protocol Suite
+- **PC1:** Sender
+- **PC2:** Receiver
+- **Message:** Data being sent
+- **Ethernet Cable:** Transmission medium
+- **TCP/IP:** Protocol suite used for communication
 
-### Why are Protocols Important?
+### Why Are Protocols Important?
 
-Protocols define how devices format, send, receive, and interpret data.
+Protocols define how devices format, transmit, receive, and interpret data.
 
-Examples include:
+They establish rules for:
 
-- TCP
-- IP
-- Ethernet
-- HTTP
-- DNS
+- Addressing devices.
+- Identifying communication services.
+- Formatting data.
+- Detecting transmission errors.
+- Managing communication sessions.
+- Delivering information to the correct destination.
+
+### Examples of Network Protocols
+
+| Protocol | Main Purpose |
+|---|---|
+| Ethernet | Communication over wired LANs. |
+| IP | Logical addressing and packet delivery between networks. |
+| TCP | Reliable, connection-oriented transport. |
+| UDP | Connectionless transport with low protocol overhead. |
+| HTTP | Communication between web clients and servers. |
+| DNS | Resolves domain names into IP addresses. |
+| DHCP | Automatically provides IP configuration to clients. |
+
+These protocols perform different functions and operate at different layers of network communication.
 
 ---
 
-## 2. What is Data?
+## 2. What Is Data?
 
 Data is information that is stored, processed, or transmitted by computers and network devices.
 
-Computers represent data using binary values: `0` and `1`.
+Digital computer systems represent and process information using binary values: `0` and `1`.
 
 ### Types of Data
 
@@ -62,62 +81,64 @@ Computers represent data using binary values: `0` and `1`.
 | Audio | MP3, WAV |
 | Video | MP4 |
 | Documents | PDF, DOCX |
-| Network Data | Packets and Frames |
+| Network Data | Application data, packets, and frames |
 
-### How Do Computers Understand Data?
+### How Do Computers Represent Data?
 
-Computers use binary numbers to represent information.
+Computers use combinations of binary digits to represent different types of information.
 
-For example:
+For example, the letter `A` is represented by `01000001` in 8-bit ASCII.
 
-- `0` = Off / Low
-- `1` = On / High
+A combination of binary values can represent:
 
-A combination of binary digits can represent letters, numbers, images, audio, and other information.
+- Letters and numbers.
+- Images and graphics.
+- Audio and video.
+- Instructions and application data.
+- Network information.
 
-**Example:**
-
-The letter `A` is represented by `01000001` in ASCII encoding.
-
-**Important:** Binary values are the basic language used by digital computer systems.
+**Important:** Binary is the foundation of digital data representation. The exact interpretation of a binary sequence depends on its encoding and format.
 
 ---
 
 ## 3. Bits and Bytes
 
-A Bit is the smallest unit of digital data. It can have only two values:
+A **Bit** is the smallest unit of digital data. It can have one of two values:
 
 - `0`
 - `1`
 
-A Byte is a group of 8 bits.
+A **Byte** is a group of 8 bits.
 
 ### Bit vs Byte
 
 | Feature | Bit | Byte |
 |---|---|---|
-| Symbol | b | B |
+| Symbol | `b` | `B` |
 | Size | One binary digit | Eight bits |
-| Example | 0 or 1 | 01000001 |
+| Example | `0` or `1` | `01000001` |
 | Common Usage | Network speed | File size and storage |
 
-### Important Units
+### Common Decimal Units
 
 | Unit | Value |
-|---|---|
-| 1 Bit | 0 or 1 |
-| 1 Byte | 8 Bits |
-| 1 Kilobyte (KB) | 1,000 Bytes |
+|---|---:|
+| 1 Kilobit (Kb) | 1,000 bits |
+| 1 Megabit (Mb) | 1,000 Kb |
+| 1 Gigabit (Gb) | 1,000 Mb |
+| 1 Kilobyte (KB) | 1,000 bytes |
 | 1 Megabyte (MB) | 1,000 KB |
 | 1 Gigabyte (GB) | 1,000 MB |
-| 1 Terabyte (TB) | 1,000 GB |
 
-**Note:** Storage and networking tools may also use binary units:
+### Binary Storage Units
 
-- 1 KiB = 1,024 Bytes
+Computing also uses binary-based units:
+
+- 1 KiB = 1,024 bytes
 - 1 MiB = 1,024 KiB
+- 1 GiB = 1,024 MiB
 
-### Network Speed: bps
+### Network Speed: Bits per Second
 
 Network speed is commonly measured in bits per second (bps).
 
@@ -127,96 +148,119 @@ Examples:
 - Mbps = Megabits per second
 - Gbps = Gigabits per second
 
-### Example
+### Example: Convert Mbps to MB/s
 
-If your Internet speed is 100 Mbps:
+Suppose an Internet connection provides a theoretical data rate of 100 Mbps.
+
+To convert megabits per second into megabytes per second:
 
 \[
 100 \div 8 = 12.5\ MB/s
 \]
 
-The theoretical maximum data rate is 12.5 MB/s before protocol overhead and other limitations.
+**Answer:** 12.5 MB/s theoretical maximum before protocol overhead and other limitations.
 
 **Remember:**
 
 - `b` = Bit
 - `B` = Byte
+- Network speeds are commonly advertised in bits per second.
+- File sizes are commonly displayed in bytes.
+
+For detailed binary conversions and number systems, refer to the Number Systems and Address Basics section.
 
 ---
 
-## 4. How is Data Transmitted?
+## 4. How Is Data Transmitted?
 
 Data Transmission is the process of sending digital information from one device to another through a communication medium.
 
 Data can travel through wired or wireless connections.
 
-### Types of Transmission Media
-
-**1. Wired Transmission**
+### 4.1 Wired Transmission
 
 Data travels through physical cables.
 
-Examples:
+Common examples:
 
-- Twisted Pair Cable
-- Coaxial Cable
-- Fiber Optic Cable
+| Medium | Description |
+|---|---|
+| Twisted Pair Cable | Commonly used in Ethernet LAN connections. |
+| Coaxial Cable | Used in cable Internet and other communication systems. |
+| Fiber Optic Cable | Transmits information using light signals. |
 
-**2. Wireless Transmission**
+### 4.2 Wireless Transmission
 
-Data travels through electromagnetic waves without a physical cable between communicating devices.
+Data travels through electromagnetic waves without requiring a physical cable between communicating devices.
 
 Examples:
 
 - Wi-Fi
 - Bluetooth
-- Cellular Networks
+- Cellular networks
+- Satellite communication
 
-### Data Transmission Methods
+### 4.3 Transmission Modes
 
-**1. Simplex**
+Transmission modes describe the direction in which information can travel between communicating devices.
+
+**Simplex**
 
 Data travels in only one direction.
 
 Example: Traditional television broadcasting.
 
-**2. Half-Duplex**
+**Half-Duplex**
 
-Data can travel in both directions, but not at the same time.
+Data can travel in both directions, but not simultaneously.
 
 Example: Walkie-talkie communication.
 
-**3. Full-Duplex**
+**Full-Duplex**
 
 Data can travel in both directions simultaneously.
 
 Example: A modern full-duplex Ethernet connection.
 
-### Transmission Process
+### Comparison
 
-1. The sender creates data.
-2. The data is converted into a suitable signal.
-3. The signal travels through a wired or wireless medium.
-4. The receiving device receives the signal.
-5. The receiver interprets the data.
+| Mode | Direction | Simultaneous Communication |
+|---|---|---|
+| Simplex | One direction | No |
+| Half-Duplex | Both directions | No |
+| Full-Duplex | Both directions | Yes |
 
-### Important Terms
-
-- **Bandwidth:** The capacity of a communication link.
-- **Throughput:** The actual amount of data successfully transferred over time.
-- **Latency:** The time taken for data to travel from source to destination.
-- **Jitter:** Variation in packet delay.
-- **Packet Loss:** Packets that fail to reach their destination.
+**Important:** These modes describe communication direction. They are not the same as transmission media such as Ethernet cable or Wi-Fi.
 
 ---
 
-## 5. PDU — Protocol Data Unit
+## 5. Important Network Communication Performance Terms
 
-PDU stands for Protocol Data Unit.
+Network communication quality can be evaluated using several performance measurements.
 
-A PDU is the name given to a unit of data at a particular layer of a network model.
+| Term | Meaning |
+|---|---|
+| Bandwidth | The maximum capacity of a communication link. |
+| Throughput | The actual amount of data successfully transferred per unit of time. |
+| Latency | The time taken for data to travel between endpoints. |
+| Jitter | Variation in packet delay. |
+| Packet Loss | Packets that fail to reach their destination. |
 
-Different layers use different names for the data they process.
+These measurements are important when diagnosing slow networks, video-call problems, gaming delays, and unstable connections.
+
+Detailed explanations and practical measurements are covered in:
+
+[Lesson 12 — Network Performance Metrics](12-Network-Performance-Metrics-Bandwidth-Throughput-Latency-Jitter-and-Packet-Loss.md)
+
+---
+
+## 6. PDU — Protocol Data Unit
+
+PDU stands for **Protocol Data Unit**.
+
+A PDU is the name given to a unit of data processed at a particular layer of a network model.
+
+Different layers use different names for the data they handle.
 
 ### PDU Names in the OSI Model
 
@@ -230,157 +274,91 @@ Different layers use different names for the data they process.
 | Layer 2 — Data Link | Frame |
 | Layer 1 — Physical | Bits |
 
-### Important
+### Important PDU Terms
 
-- TCP uses a Segment at Layer 4.
-- UDP uses a Datagram at Layer 4.
-- IP uses a Packet at Layer 3.
-- Ethernet uses a Frame at Layer 2.
-- The Physical Layer transmits Bits.
+- **Data:** General information handled by upper network layers.
+- **Segment:** Common name for a TCP transport-layer PDU.
+- **Datagram:** Common name for a UDP transport-layer PDU.
+- **Packet:** Network-layer data unit, commonly an IP packet.
+- **Frame:** Data-link-layer data unit, such as an Ethernet frame.
+- **Bits:** Binary values transmitted through the physical medium.
 
-**Easy Way to Remember:**
+### Easy Way to Remember
 
 `Data → Segment/Datagram → Packet → Frame → Bits`
 
+**Note:** PDU terminology is used to explain how different layers process data. Actual protocol implementations and network models may use slightly different terminology.
+
+For a complete explanation of the seven OSI layers, refer to:
+
+[Lesson 06 — OSI Model: All 7 Layers](06-OSI-Model-All-7-Layers.md)
+
 ---
 
-## 6. Encapsulation — Data ko Wrap Karna
+## 7. Introduction to Encapsulation and Decapsulation
 
-Encapsulation is the process of adding protocol information to data as it moves down the network layers before transmission.
+Network communication requires information to be added to data so that different devices and protocols can process and deliver it correctly.
 
-Each layer adds its own header, and the Data Link Layer normally adds a trailer as well.
+Two important processes are:
 
-### How Encapsulation Works
+- **Encapsulation:** Adding protocol information as data moves down the network layers at the sender.
+- **Decapsulation:** Processing and removing relevant protocol information as data moves up the network layers at the receiver.
 
-1. Application Layer creates the data.
-2. Transport Layer adds a TCP or UDP header.
-3. Network Layer adds an IP header.
-4. Data Link Layer adds an Ethernet header and trailer.
-5. Physical Layer transmits the information as bits.
-
-### Encapsulation Diagram
+### Simplified Encapsulation Flow
 
 ```text
-Application Layer
+Application Data
        |
        v
-      DATA
+Transport Information Added
        |
        v
-Transport Layer
+IP Information Added
        |
        v
-[TCP/UDP Header] + DATA
+Ethernet Information Added
        |
        v
-Network Layer
-       |
-       v
-[IP Header] + [TCP/UDP Header] + DATA
-       |
-       v
-Data Link Layer
-       |
-       v
-[Ethernet Header] + [IP Header] +
-[TCP/UDP Header] + DATA + [Trailer]
-       |
-       v
-Physical Layer
-       |
-       v
-          BITS
+Bits Transmitted
 ```
 
-### Why is Encapsulation Important?
-
-- Adds source and destination information.
-- Helps devices identify the correct application.
-- Supports communication between different networks.
-- Allows network devices to process and forward data.
-- Helps deliver information to the correct destination.
-
-### Real-Life Example
-
-Think of sending a parcel:
-
-1. Put the item inside a box.
-2. Add the receiver's address.
-3. Add shipping information.
-4. Send it through the delivery system.
-
-Network encapsulation follows a similar idea: each layer adds information needed for communication.
-
----
-
-## 7. Decapsulation — Data ko Unwrap Karna
-
-Decapsulation is the reverse process of encapsulation.
-
-It happens when data reaches the receiving device and moves up through the network layers.
-
-Each layer processes and removes its relevant protocol information before passing the remaining data to the next layer.
-
-### How Decapsulation Works
-
-1. Physical Layer receives bits.
-2. Data Link Layer processes the frame and removes its header and trailer.
-3. Network Layer processes the IP packet and removes the IP header.
-4. Transport Layer processes the TCP segment or UDP datagram.
-5. Application Layer receives the original application data.
-
-### Decapsulation Diagram
+### Simplified Decapsulation Flow
 
 ```text
-Physical Layer
+Bits Received
        |
        v
-          BITS
+Ethernet Information Processed
        |
        v
-Data Link Layer
+IP Information Processed
        |
        v
-Remove Ethernet Header and Trailer
+Transport Information Processed
        |
        v
-Network Layer
-       |
-       v
-Remove IP Header
-       |
-       v
-Transport Layer
-       |
-       v
-Process TCP/UDP Header
-       |
-       v
-Application Layer
-       |
-       v
-    ORIGINAL DATA
+Application Data Delivered
 ```
 
-### Why is Decapsulation Important?
+### Why Are These Processes Important?
 
-- Extracts the original information.
-- Allows each layer to process its own protocol information.
-- Helps deliver data to the correct application.
-- Supports reliable communication when protocols such as TCP are used.
+- Add information required for communication.
+- Help identify source and destination devices.
+- Support delivery between different networks.
+- Allow network devices to process and forward data.
+- Help the receiving system deliver data to the appropriate application.
 
-### Encapsulation vs Decapsulation
+**Real-Life Example:** Sending a parcel involves placing an item inside a package and adding delivery information. The receiving side processes the delivery information and opens the package to retrieve the item.
 
-| Encapsulation | Decapsulation |
-|---|---|
-| Happens at the sender | Happens at the receiver |
-| Adds protocol information | Processes and removes protocol information |
-| Moves down the layers | Moves up the layers |
-| Prepares data for transmission | Recovers application data |
+Network encapsulation follows a similar general idea.
+
+**Further Study:** Detailed headers, trailers, layer-by-layer encapsulation, and decapsulation are covered in:
+
+[Lesson 11 — Encapsulation and Decapsulation](11-Encapsulation-and-Decapsulation.md)
 
 ---
 
-## 8. Complete Communication Example
+## 8. Complete Network Communication Example
 
 Let's understand how data travels when PC1 sends a message to PC2.
 
@@ -391,47 +369,61 @@ Let's understand how data travels when PC1 sends a message to PC2.
 - Both devices are connected to the same switch.
 - Subnet Mask: `255.255.255.0`
 
+Assume both devices have valid network configurations and are communicating within the same local subnet.
+
 ### Communication Process
 
-**Step 1 — Application Layer**
+**Step 1 — Application**
 
 PC1 creates the message:
 
-`Hello PC2`
+```text
+Hello PC2
+```
 
-**Step 2 — Transport Layer**
+The application provides data to the network stack.
 
-TCP adds transport information, such as source and destination port numbers, if the application uses TCP.
+**Step 2 — Transport**
 
-**Step 3 — Network Layer**
+The transport layer uses the protocol selected by the application.
 
-IP adds logical addressing information:
+If the application uses TCP, TCP adds transport information such as source and destination port numbers.
+
+If it uses UDP, UDP adds its own transport header.
+
+**Step 3 — Network**
+
+The IP layer adds logical addressing information.
 
 - Source IP: `192.168.1.10`
 - Destination IP: `192.168.1.20`
 
-**Step 4 — Data Link Layer**
+**Step 4 — Data Link**
 
-Ethernet adds local delivery information:
+Ethernet prepares a frame for local delivery.
 
 - Source MAC: PC1's MAC address
 - Destination MAC: PC2's MAC address
 
-**Step 5 — Physical Layer**
+If PC1 does not already know PC2's MAC address, it uses ARP to discover the MAC address associated with PC2's IPv4 address.
 
-The frame is transmitted as bits through the Ethernet cable.
+**Step 5 — Physical Transmission**
+
+The Ethernet frame is transmitted as signals through the cable.
 
 **Step 6 — Switch Processing**
 
-The switch checks the destination MAC address and forwards the frame through the correct port if it has learned the destination.
+The switch examines the source MAC address to learn which port the device is connected to.
 
-**Step 7 — PC2 Receives Data**
+It checks the destination MAC address and forwards the frame through the appropriate port if the destination is known.
 
-PC2 processes the frame and passes the packet and transport data up through the network layers.
+**Step 7 — PC2 Receives the Frame**
 
-**Step 8 — Decapsulation**
+PC2 receives the Ethernet frame and processes the information through its network stack.
 
-PC2 processes the protocol headers and delivers the original message to the appropriate application.
+**Step 8 — Data Delivery**
+
+The receiving system processes the relevant protocol information and delivers the application data to the appropriate application.
 
 ### Complete Communication Flow
 
@@ -442,16 +434,16 @@ PC1 (Sender)
 Application Data
      |
      v
-TCP/UDP Header Added
+Transport Processing
      |
      v
-IP Header Added
+IP Addressing
      |
      v
-Ethernet Header and Trailer Added
+Ethernet Frame
      |
      v
-Bits Transmitted
+Physical Transmission
      |
      v
 Ethernet Switch
@@ -460,25 +452,29 @@ Ethernet Switch
 PC2 (Receiver)
      |
      v
-Decapsulation
+Network Stack Processing
      |
      v
-Original Application Data
+Application Data Delivered
 ```
 
 ### Important Technical Understanding
 
-Because both PCs are in the same IP subnet, PC1 can send the Ethernet frame directly to PC2's MAC address.
+Because both PCs belong to the same IP subnet, PC1 can send an Ethernet frame directly to PC2's MAC address.
 
-If PC1 does not know PC2's MAC address, it uses ARP to discover it before sending the frame.
+If PC1 does not know PC2's MAC address, it uses ARP to discover it.
 
-If PC2 is on a different IP network, PC1 normally sends the frame to its default gateway's MAC address instead.
+If PC2 belongs to a different IP network, PC1 normally sends the frame to its configured default gateway's MAC address instead.
+
+The IP packet's destination remains PC2's IP address, while the Ethernet frame is addressed to the next-hop device.
+
+This distinction is important for understanding how switching and routing work together.
 
 ---
 
 ## 9. Practical Understanding
 
-### Practical 1 — Check Bits and Bytes
+### Practical 1 — Convert Network Speed
 
 Suppose a network connection has a speed of 80 Mbps.
 
@@ -490,9 +486,9 @@ Calculate its theoretical maximum data transfer rate in MB/s.
 
 **Answer:** 10 MB/s before protocol overhead and other limitations.
 
-### Practical 2 — Identify Transmission Types
+### Practical 2 — Identify Transmission Modes
 
-| Example | Transmission Type |
+| Example | Transmission Mode |
 |---|---|
 | Traditional TV broadcasting | Simplex |
 | Walkie-talkie | Half-Duplex |
@@ -500,51 +496,79 @@ Calculate its theoretical maximum data transfer rate in MB/s.
 
 ### Practical 3 — Identify PDU Names
 
-Complete the table:
+Use the following table to revise the common PDU names:
 
 | Layer | PDU |
 |---|---|
 | Application | Data |
-| Transport | ? |
-| Network | ? |
-| Data Link | ? |
-| Physical | ? |
+| Transport | Segment / Datagram |
+| Network | Packet |
+| Data Link | Frame |
+| Physical | Bits |
 
-### Practical 4 — Understand Encapsulation
+### Practical 4 — Understand Network Communication
 
-Explain what happens when a PC sends data:
+Explain the following scenario in your own words:
 
-1. Which layer adds the TCP/UDP header?
-2. Which layer adds the IP header?
-3. Which layer adds the Ethernet header and trailer?
-4. Which layer transmits bits?
+PC1 sends data to PC2 through a switch.
+
+Consider:
+
+1. What are the sender and receiver?
+2. What is the transmission medium?
+3. Which protocol suite supports communication?
+4. What does the switch examine to forward an Ethernet frame?
+5. Why might PC1 need ARP before sending the frame?
 
 ### Practical 5 — Packet Tracer Observation
 
 Create a simple network:
 
+**Required Devices:**
+
 - 2 PCs
 - 1 Switch
 - Copper Straight-Through cables
 
-Configure:
+### IP Addressing Configuration
 
 | Device | IP Address | Subnet Mask |
 |---|---|---|
-| PC1 | 192.168.1.10 | 255.255.255.0 |
-| PC2 | 192.168.1.20 | 255.255.255.0 |
+| PC1 | `192.168.1.10` | `255.255.255.0` |
+| PC2 | `192.168.1.20` | `255.255.255.0` |
 
-**Steps:**
+### Steps
 
-1. Connect both PCs to the switch.
-2. Configure their IP addresses.
-3. Open Command Prompt on PC1.
-4. Run `ping 192.168.1.20`.
-5. Switch Packet Tracer to Simulation Mode.
-6. Observe how the PDU moves through the network.
-7. Use the event details to inspect protocol information at different stages.
+1. Open Cisco Packet Tracer.
+2. Add two PCs and one switch.
+3. Connect both PCs to the switch.
+4. Configure their IPv4 addresses.
+5. Open Command Prompt on PC1.
+6. Run:
 
-**Expected Result:** PC1 should successfully communicate with PC2.
+```bash
+ping 192.168.1.20
+```
+
+7. Switch Packet Tracer to Simulation Mode.
+8. Generate traffic between the PCs.
+9. Observe the PDU as it moves through the network.
+10. Open the event details to inspect the protocol information available at each stage.
+
+### Expected Result
+
+PC1 should successfully communicate with PC2.
+
+### Evidence to Save
+
+Capture screenshots showing:
+
+- Completed network topology.
+- IP configuration of both PCs.
+- Successful ping results.
+- Packet Tracer Simulation Mode and event details.
+
+Save these screenshots with the lab documentation for your CCNA portfolio.
 
 ---
 
@@ -553,12 +577,17 @@ Configure:
 | Topic | Key Point |
 |---|---|
 | Network Communication | Exchange of data between devices |
-| Data | Information processed or transmitted by computers |
+| Sender | Device that sends information |
+| Receiver | Device that receives information |
+| Protocol | Rules governing communication |
+| Data | Information processed or transmitted |
 | Bit | Smallest unit of digital data |
 | Byte | 8 bits |
 | Bandwidth | Link capacity |
 | Throughput | Actual successful data transfer rate |
 | Latency | Time taken for data to travel |
+| Jitter | Variation in packet delay |
+| Packet Loss | Packets that fail to reach their destination |
 | Simplex | One-way communication |
 | Half-Duplex | Both directions, one at a time |
 | Full-Duplex | Both directions simultaneously |
@@ -566,16 +595,25 @@ Configure:
 | Encapsulation | Adding protocol information |
 | Decapsulation | Processing and removing protocol information |
 
-## Important Technical Terms
+### Important Technical Terms
 
 - **Protocol:** Rules that control network communication.
 - **Header:** Control information added before data.
 - **Trailer:** Control information added after data.
-- **Segment:** TCP data unit at the Transport Layer.
-- **Datagram:** Commonly used for a UDP data unit.
+- **Segment:** Common TCP transport-layer data unit.
+- **Datagram:** Common UDP transport-layer data unit.
 - **Packet:** Data unit at the Network Layer.
 - **Frame:** Data unit at the Data Link Layer.
 - **Bits:** Binary values transmitted at the Physical Layer.
-- **ARP:** Address Resolution Protocol, used to discover an IPv4 address's associated MAC address on a local network.
+- **ARP:** Address Resolution Protocol, used to discover the MAC address associated with an IPv4 address on a local network.
+- **TCP/IP:** A suite of protocols used for communication across interconnected networks.
 
 ---
+
+## Previous Lesson
+
+[Lesson 04 — Network Devices](04-Network-Devices.md)
+
+## Next Lesson
+
+[Lesson 06 — OSI Model: All 7 Layers](06-OSI-Model-All-7-Layers.md)
