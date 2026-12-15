@@ -1,11 +1,12 @@
-
 # Lesson 04 — Network Devices
 
-## 1. What are Network Devices?
+**Section:** Networking-Fundamentals
 
-Network devices are hardware devices used to connect computers and other devices, transfer data, and manage communication within a network.
+## 1. What Are Network Devices?
 
-They help devices communicate with each other and access local or external networks.
+Network devices are physical hardware devices used to connect computers and other equipment, transfer data, and manage communication within a network.
+
+They help devices communicate with each other, access network resources, and connect to external networks such as the Internet.
 
 ### Common Network Devices
 
@@ -19,112 +20,148 @@ They help devices communicate with each other and access local or external netwo
 - Firewall
 - Gateway
 
-### Why are Network Devices Important?
+### Why Are Network Devices Important?
 
-- Connect computers and other devices.
-- Forward data to the correct destination.
-- Connect different networks.
-- Provide wireless connectivity.
+Network devices help organizations and individuals to:
+
+- Connect computers, servers, printers, and other equipment.
+- Forward data toward the correct destination.
+- Connect different IP networks.
+- Provide wired and wireless connectivity.
+- Manage network traffic.
 - Improve network performance and security.
-- Control and manage network traffic.
+- Control access to network resources.
+
+Different devices perform different functions. Understanding their roles is essential for designing, configuring, and troubleshooting networks.
 
 ---
 
 ## 2. Hub
 
-A Hub is a basic networking device used to connect multiple computers in a LAN.
+A **Hub** is a basic networking device used to connect multiple Ethernet devices within a LAN.
 
-It receives data from one port and sends it to all other ports, except the port from which it received the data.
+When a hub receives a signal on one port, it repeats that signal to all its other ports. It does not examine MAC addresses or determine which device should receive the data.
 
 ### How Does a Hub Work?
 
-1. PC1 sends data to the Hub.
-2. The Hub receives the data.
-3. It forwards the data to all connected devices.
-4. Only the intended device processes the data.
+1. PC1 sends an Ethernet signal to the hub.
+2. The hub receives the signal.
+3. It repeats the signal through all other connected ports.
+4. The connected devices receive the signal, but only the intended destination processes the frame.
 
 ### Main Characteristics
 
-- Works at OSI Layer 1 (Physical Layer).
-- Does not check MAC addresses.
-- Sends data to all connected ports.
-- Creates one shared collision domain.
-- Usually operates in half-duplex mode.
-- Does not manage network traffic intelligently.
+- Operates at OSI Layer 1 (Physical Layer).
+- Does not examine MAC or IP addresses.
+- Repeats incoming signals to other ports.
+- All connected devices share one collision domain.
+- Traditional Ethernet hubs operate in half-duplex mode.
+- Does not make intelligent forwarding decisions.
 
-**Important:** Hubs are mostly outdated and have been replaced by switches in modern networks.
+**Important:** Hubs are largely obsolete in modern Ethernet networks because switches provide more efficient communication.
 
 ---
 
 ## 3. Switch
 
-A Switch is a networking device used to connect multiple devices within a LAN.
+A **Switch** is a networking device used to connect multiple devices within a LAN.
 
-It uses MAC addresses to forward Ethernet frames to the correct destination port.
+A traditional Layer 2 switch uses MAC addresses to forward Ethernet frames toward the correct destination port.
 
 ### How Does a Switch Work?
 
-1. PC1 sends an Ethernet frame to the switch.
-2. The switch reads the source MAC address.
-3. It learns which port is connected to that MAC address.
-4. It checks the destination MAC address.
-5. It forwards the frame through the correct port if the destination is known.
+Consider two computers connected to the same switch.
+
+1. PC1 sends an Ethernet frame.
+2. The switch examines the frame's source MAC address.
+3. It learns the source MAC address and associates it with the incoming port.
+4. It examines the destination MAC address.
+5. If the destination MAC is known, the switch forwards the frame through the associated port.
+6. If the destination MAC is unknown, the switch floods the frame out eligible ports in the same VLAN, excluding the incoming port.
 
 ### Main Characteristics
 
-- Primarily works at OSI Layer 2 (Data Link Layer).
-- Uses a MAC address table.
-- Forwards frames based on MAC addresses.
-- Each switch port is a separate collision domain.
-- Supports full-duplex communication on modern Ethernet links.
-- Can support VLANs on managed models.
+- Primarily operates at OSI Layer 2 (Data Link Layer).
+- Uses MAC addresses for frame forwarding.
+- Maintains a MAC address table, also called a MAC address or forwarding table.
+- Each switch port creates a separate collision domain.
+- Modern Ethernet switch links commonly operate in full-duplex mode.
+- Managed switches can support VLANs and advanced monitoring.
+- Layer 3 switches can also perform IP routing.
 
 ### Important Terms
 
-**MAC Address Table:** A table that stores learned MAC addresses and their associated switch ports.
+**MAC Address Table:** A table that records learned MAC addresses and their associated switch ports and VLAN information.
 
 **Frame:** The data unit used at the Data Link Layer.
 
-**Flooding:** Sending a frame out multiple ports when the destination MAC address is unknown, or when it is a broadcast.
+**Flooding:** Forwarding a frame through multiple eligible ports when its destination is unknown, or when the frame is a broadcast.
 
 ### Types of Switches
 
-- **Unmanaged Switch:** Works with basic automatic configuration.
-- **Managed Switch:** Supports VLANs, monitoring, and advanced configuration.
-- **Layer 3 Switch:** Can also perform IP routing.
+| Type | Description |
+|---|---|
+| Unmanaged Switch | Provides basic connectivity with little or no configuration. |
+| Managed Switch | Supports configuration, VLANs, monitoring, and other advanced features. |
+| Layer 2 Switch | Primarily forwards Ethernet frames using MAC addresses. |
+| Layer 3 Switch | Supports Layer 2 switching and IP routing. |
+
+### Example
+
+In an office, a switch can connect:
+
+- Desktop computers
+- Network printers
+- Servers
+- Wireless access points
+- Other network devices
+
+The switch learns device MAC addresses and forwards frames according to its MAC address table.
 
 ---
 
 ## 4. Router
 
-A Router is a networking device that connects different IP networks and forwards packets between them.
+A **Router** is a networking device that connects different IP networks and forwards packets between them.
 
-It uses destination IP addresses and its routing table to select the next hop or outgoing interface.
+It examines the destination IP address and uses its routing table to select the best available route.
 
 ### How Does a Router Work?
 
 1. A device sends an IP packet toward another network.
 2. The router receives the packet.
-3. It checks the destination IP address.
-4. It searches its routing table.
-5. It selects the best available route.
-6. It forwards the packet toward the destination.
+3. It examines the destination IP address.
+4. It checks its routing table.
+5. It selects the best matching route.
+6. It forwards the packet through the appropriate outgoing interface or toward the next-hop router.
 
 ### Main Characteristics
 
-- Primarily works at OSI Layer 3 (Network Layer).
-- Uses IP addresses.
+- Primarily operates at OSI Layer 3 (Network Layer).
+- Uses IP addresses for routing decisions.
 - Connects different IP networks.
 - Maintains a routing table.
-- Can use static or dynamic routing.
-- Can provide NAT and DHCP services, depending on configuration.
+- Supports static and dynamic routing.
+- Can provide NAT and DHCP services, depending on its configuration and capabilities.
 
 ### Important Terms
 
-- **Routing Table:** Contains network routes used to forward packets.
-- **Static Routing:** Routes configured manually by an administrator.
-- **Dynamic Routing:** Routers learn and update routes through routing protocols.
-- **Default Gateway:** The router or Layer 3 device a host uses to reach destinations outside its local subnet.
+**Routing Table:** A collection of network routes used by a router to determine where to forward packets.
+
+**Static Routing:** Routes manually configured by a network administrator.
+
+**Dynamic Routing:** Routers learn and exchange routing information through routing protocols.
+
+**Default Gateway:** The next-hop device a host uses to reach destinations outside its local IP subnet.
+
+### Example
+
+A company may have two separate networks:
+
+- Administration: `192.168.10.0/24`
+- IT Department: `192.168.20.0/24`
+
+A router or Layer 3 device can route traffic between these networks when the appropriate interfaces, routes, and policies are configured.
 
 ---
 
@@ -134,202 +171,256 @@ These three devices perform different networking functions.
 
 | Feature | Hub | Switch | Router |
 |---|---|---|---|
-| OSI Layer | Layer 1 | Layer 2 | Layer 3 |
+| OSI Layer | Layer 1 | Primarily Layer 2 | Primarily Layer 3 |
 | Address Used | None | MAC Address | IP Address |
-| Data Unit | Bits | Frames | Packets |
-| Main Purpose | Connect devices | Forward LAN frames | Connect IP networks |
-| Forwarding | All other ports | Based on MAC table | Based on routing table |
-| Collision Domain | One shared | Separate per port | Separate per interface/network segment |
-| Modern Usage | Outdated | Very common | Very common |
+| Data Unit | Bits/signals | Frames | Packets |
+| Main Purpose | Repeat signals | Forward LAN frames | Connect IP networks |
+| Forwarding | Repeats to other ports | Uses MAC table | Uses routing table |
+| Collision Domain | One shared domain | Separate per port | Separate per interface/segment |
+| Modern Usage | Mostly obsolete | Very common | Very common |
 
 ### Easy Way to Remember
 
-- **Hub:** Sends data to everyone.
-- **Switch:** Sends frames using MAC addresses.
-- **Router:** Routes packets using IP addresses.
+- **Hub:** Repeats signals to everyone.
+- **Switch:** Forwards frames using MAC addresses.
+- **Router:** Forwards packets between IP networks using routing information.
+
+### Important Collision Domain Note
+
+A traditional hub creates one shared collision domain. Each switch port separates collision domains.
+
+Modern full-duplex Ethernet links do not experience normal Ethernet collisions. A router interface also separates network segments and their collision domains.
 
 ---
 
 ## 6. Bridge
 
-A Bridge is a networking device that connects two LAN segments and filters traffic using MAC addresses.
+A **Bridge** is a networking device that connects LAN segments and filters Ethernet traffic using MAC addresses.
 
-It helps control unnecessary traffic between network segments.
+It learns which MAC addresses are reachable through its ports and makes forwarding decisions based on the destination address.
 
 ### How Does a Bridge Work?
 
 1. It receives an Ethernet frame.
-2. It checks the source MAC address and learns its location.
-3. It checks the destination MAC address.
-4. It forwards or filters the frame based on the destination.
+2. It learns the source MAC address and the segment or port where it was received.
+3. It examines the destination MAC address.
+4. If the destination is on the same segment, it filters the frame rather than forwarding it to another segment.
+5. If the destination is on another segment, it forwards the frame toward that segment.
+6. If the destination is unknown, it may flood the frame to other eligible segments.
 
 ### Main Characteristics
 
-- Works at OSI Layer 2.
+- Operates at OSI Layer 2.
 - Uses MAC addresses.
 - Separates collision domains.
 - Can reduce unnecessary traffic between segments.
-- Traditional bridges are mostly replaced by switches.
+- Does not normally separate broadcast domains.
+- Traditional bridges have largely been replaced by switches.
 
-**Example:** A bridge connects two separate LAN segments so that traffic does not need to cross between them unnecessarily.
+**Example:** A bridge can connect two Ethernet LAN segments and filter traffic that does not need to cross between them.
+
+### Bridge vs Switch
+
+A switch performs the same general Layer 2 bridging function but typically provides many ports and more advanced features. In this sense, a modern Layer 2 switch is essentially a multiport bridge.
 
 ---
 
 ## 7. Repeater
 
-A Repeater is a networking device that regenerates or retimes signals to extend the communication distance.
+A **Repeater** is a networking device that regenerates or retimes signals to extend the physical communication distance.
 
-Signals can become weaker over long distances. A repeater helps restore the signal so it can travel farther.
+Signals can become weaker or distorted as they travel through a transmission medium. A repeater helps restore the signal for the next part of the connection.
 
 ### How Does a Repeater Work?
 
-1. It receives a weakened signal.
+1. It receives a signal.
 2. It regenerates or retimes the signal.
-3. It sends the restored signal toward the next section of the network.
+3. It sends the restored signal toward the next network segment.
 
 ### Main Characteristics
 
-- Works at OSI Layer 1.
-- Does not understand MAC or IP addresses.
-- Does not make routing decisions.
+- Operates at OSI Layer 1.
+- Does not make MAC-address or IP-routing decisions.
+- Does not filter traffic based on destination addresses.
 - Extends the physical communication distance.
+- Does not create a separate IP network.
 
-**Example:** A repeater can help extend a network connection beyond the normal reach of a cable segment, when supported by the Ethernet technology.
+**Example:** A suitable repeater or Ethernet extender can extend a physical connection where the supported cable technology and distance limitations require it.
+
+**Important:** Traditional Ethernet repeaters are uncommon in modern switched networks. Wireless repeaters also exist and are used to extend Wi-Fi coverage, although their operation differs from a basic Layer 1 Ethernet repeater.
 
 ---
 
 ## 8. Wireless Access Point (AP)
 
-A Wireless Access Point is a networking device that allows wireless devices to connect to a wired LAN through Wi-Fi.
+A **Wireless Access Point (AP)** is a networking device that allows wireless devices to connect to a wired LAN through Wi-Fi.
 
 It provides wireless network access to devices such as laptops, smartphones, and tablets.
 
-### How Does an AP Work?
+### How Does an Access Point Work?
 
-1. The AP connects to a wired network, usually through a switch.
-2. It broadcasts a wireless network name (SSID).
-3. A wireless device connects to the AP.
+1. The AP connects to a wired network, commonly through a switch.
+2. It provides a wireless network identified by an SSID.
+3. A wireless device discovers and connects to the network.
 4. The AP bridges wireless traffic into the wired LAN.
+5. Traffic can then reach other devices or external networks according to the network configuration.
 
 ### Main Characteristics
 
-- Commonly works at OSI Layer 2.
-- Uses Wi-Fi standards such as IEEE 802.11.
+- Commonly performs Layer 2 bridging between wireless and wired networks.
+- Uses IEEE 802.11 Wi-Fi standards.
 - Provides wireless connectivity.
-- Uses SSID to identify a wireless network.
-- Supports wireless security such as WPA2 and WPA3.
+- Uses an SSID to identify a wireless network.
+- Supports wireless security mechanisms such as WPA2 and WPA3.
+- May support multiple SSIDs and VLAN mapping, depending on the model and configuration.
 
-### Important Difference
+### Important Difference: Access Point vs Wireless Router
 
-- **Access Point:** Provides Wi-Fi access to an existing network.
-- **Wireless Router:** Commonly combines a router, switch, and wireless access point in one device.
+| Access Point | Wireless Router |
+|---|---|
+| Provides Wi-Fi access to an existing network. | Commonly combines routing and Wi-Fi functions. |
+| Usually bridges wireless clients into a LAN. | Can connect the LAN to external IP networks. |
+| May depend on a separate router or firewall for Internet access. | Often includes a built-in router, switch, and AP. |
+
+**Example:** An office can use a dedicated access point connected to a switch to provide Wi-Fi coverage to employees.
 
 ---
 
 ## 9. Modem
 
-A Modem is a device that converts signals or adapts data transmission for communication over an Internet Service Provider's access network.
+A **Modem** is a communication device that adapts data signals for transmission over a service provider's access network.
 
-The word Modem comes from **Modulator and Demodulator**.
+The word *Modem* comes from **Modulator and Demodulator**.
+
+Traditional modems modulate and demodulate signals to communicate over specific transmission technologies.
 
 ### How Does a Modem Work?
 
-1. It receives data from the home or office network.
-2. It adapts or modulates the signal for transmission over the access medium.
-3. It sends data through the ISP connection.
+The exact process depends on the access technology. In a traditional modem connection:
+
+1. It receives data from customer equipment.
+2. It converts or modulates the data into signals suitable for the transmission medium.
+3. It communicates with the service provider's network.
 4. It performs the reverse process for incoming data.
 
-### Main Characteristics
+### Common Access Technologies
 
-- Connects customer equipment to an ISP access service.
-- Technology depends on the connection type.
-- May use DSL, cable, or cellular technology.
-- Fiber connections often use an ONT (Optical Network Terminal) instead of a traditional modem.
+- **DSL:** Uses telephone-line infrastructure.
+- **Cable:** Uses cable television network infrastructure.
+- **Cellular:** Uses a mobile operator's wireless network.
+- **Fiber:** Commonly uses an Optical Network Terminal (ONT) at the customer premises.
 
-### Modem vs Router
+### Modem vs ONT vs Router
 
-- **Modem or ONT:** Provides the ISP access connection.
-- **Router:** Connects and routes traffic between IP networks.
+| Device | Main Function |
+|---|---|
+| Modem | Provides an interface to a modem-based ISP access technology. |
+| ONT | Terminates the optical fiber connection and provides customer-side network interfaces. |
+| Router | Connects IP networks and forwards packets between them. |
 
-Some ISP devices combine modem/ONT, router, switch, and Wi-Fi functions.
+Some ISP-provided devices combine several functions, such as an ONT or modem, router, Ethernet switch, and wireless access point.
+
+**Important:** A fiber ONT is not simply a traditional DSL or cable modem. It terminates an optical access connection and converts it into customer-side interfaces.
 
 ---
 
 ## 10. Firewall
 
-A Firewall is a network security device or software that monitors and controls network traffic according to security rules.
+A **Firewall** is a network security device or software system that monitors and controls network traffic according to configured security policies.
 
-It helps protect networks from unauthorized access and unwanted traffic.
+It helps protect systems and networks from unauthorized access and unwanted traffic.
 
 ### How Does a Firewall Work?
 
 1. Network traffic reaches the firewall.
-2. The firewall checks the configured security rules.
-3. It examines information such as IP addresses, ports, protocols, and connection state.
-4. It allows or blocks traffic according to its policy.
+2. The firewall examines the traffic according to its capabilities.
+3. It checks relevant information such as source and destination IP addresses, ports, protocols, and connection state.
+4. It compares the traffic against configured security rules.
+5. It allows, blocks, or otherwise handles the traffic according to the security policy.
 
 ### Main Characteristics
 
 - Controls incoming and outgoing traffic.
-- Uses security policies and rules.
-- Can block unauthorized connections.
+- Applies security policies and rules.
+- Can restrict unauthorized connections.
 - Helps protect internal networks.
-- Can inspect traffic at different layers, depending on firewall type.
+- Can inspect traffic at different layers, depending on the firewall type.
+- May provide logging, NAT, VPN, intrusion prevention, and other features.
 
 ### Types of Firewalls
 
-- Packet Filtering Firewall
-- Stateful Firewall
-- Proxy Firewall
-- Next-Generation Firewall (NGFW)
+| Type | Main Function |
+|---|---|
+| Packet Filtering Firewall | Filters traffic using packet-header information such as IP addresses and ports. |
+| Stateful Firewall | Tracks connection state and makes decisions based on connection information. |
+| Proxy Firewall | Acts as an intermediary between clients and destination services. |
+| Next-Generation Firewall (NGFW) | Adds advanced inspection and security capabilities, which may include application awareness and intrusion prevention. |
 
-**Example:** A company firewall may allow employees to access approved websites while blocking unauthorized incoming connections.
+### Example
+
+A company firewall may:
+
+- Allow employees to access approved Internet services.
+- Block unauthorized incoming connections.
+- Restrict access to specific applications.
+- Record security events for monitoring.
+
+**Important:** A firewall does not have one fixed OSI layer. Its operating layer depends on its technology and inspection features.
 
 ---
 
 ## 11. Gateway
 
-A Gateway is a device or system that connects different networks or systems and can translate between different communication protocols or architectures.
+A **Gateway** is a device or system that acts as an entry or exit point between networks or systems.
 
-It acts as an entry or exit point between networks.
+Depending on its purpose, a gateway may route traffic, translate protocols, or connect systems that use different communication technologies.
 
 ### How Does a Gateway Work?
 
 1. Data reaches the gateway.
-2. The gateway checks where the data needs to go.
-3. It may route or translate the data.
-4. It forwards the data toward the destination.
+2. The gateway examines where the data needs to go.
+3. It performs the required forwarding or translation function.
+4. It sends the data toward the destination.
 
 ### Main Characteristics
 
-- Connects different networks or systems.
-- May translate between protocols.
+- Connects networks or systems.
+- May translate between different protocols or architectures.
 - Can operate across multiple OSI layers.
 - Its exact function depends on the type of gateway.
 
-### Default Gateway
+### What Is a Default Gateway?
 
-A Default Gateway is the next-hop device a host uses when sending traffic outside its local IP subnet.
+A **Default Gateway** is the next-hop device a host uses when it needs to send traffic outside its local IP subnet and has no more specific route for that destination.
 
-**Example:**
+### Example
 
-A PC has:
+A PC has the following IPv4 configuration:
 
-- IP Address: `192.168.1.10`
-- Subnet Mask: `255.255.255.0`
-- Default Gateway: `192.168.1.1`
+| Setting | Value |
+|---|---|
+| IP Address | `192.168.1.10` |
+| Subnet Mask | `255.255.255.0` |
+| Default Gateway | `192.168.1.1` |
 
-When the PC communicates with `8.8.8.8`, it sends the traffic to its default gateway.
+Suppose the PC needs to communicate with `8.8.8.8`.
+
+1. The PC determines that `8.8.8.8` is outside its local subnet.
+2. It sends the packet toward its configured default gateway.
+3. The gateway forwards the packet according to its routing table.
 
 ### Important Difference
 
-Not every gateway is a router, and not every router performs protocol translation. In everyday IP networking, the default gateway is usually a router or Layer 3 switch.
+- Not every gateway is a router.
+- Not every router performs protocol translation.
+- In everyday IP networking, a host's default gateway is usually a router or Layer 3 switch.
+- A default gateway is a host's next hop, not necessarily the final destination of its traffic.
 
 ---
 
 ## 12. Complete Network Architecture Example
 
-Let's understand how different network devices work together in a small office.
+Let's understand how different network devices can work together in a small office.
 
 ### Office Requirements
 
@@ -338,88 +429,114 @@ Let's understand how different network devices work together in a small office.
 - 1 Network Printer
 - 1 Server
 - 1 Switch
-- 1 Router
+- 1 Router or Firewall/Router
 - 1 Wireless Access Point
-- 1 Firewall
+- 1 Firewall (if separate)
 - 1 ISP Modem or ONT
+
+### Simplified Network Architecture
+
+```text
+                 INTERNET
+                     |
+                 ISP NETWORK
+                     |
+                 MODEM / ONT
+                     |
+              FIREWALL / ROUTER
+                     |
+                   SWITCH
+              _______|_______
+             |       |       |
+            PCs    Server  Printer
+                     |
+                    AP
+                     |
+               Wi-Fi Laptops
+```
+
+This is a simplified logical example. A real network may use separate firewall and router devices, or one appliance may perform both functions.
 
 ### How Does This Network Work?
 
-1. ISP provides Internet connectivity.
-2. Modem or ONT provides the ISP access connection.
-3. Firewall checks and controls network traffic.
-4. Router connects the office LAN to external IP networks.
-5. Switch connects desktop computers, printer, and server.
-6. Wireless Access Point provides Wi-Fi for laptops.
-7. All connected devices communicate through the network according to their IP addressing and security configuration.
+1. The ISP provides external network connectivity.
+2. The modem or ONT terminates the ISP access connection.
+3. The firewall applies security policies to permitted and blocked traffic.
+4. The router or Layer 3 gateway forwards packets between the office LAN and external IP networks.
+5. The switch connects computers, the server, printer, and access point.
+6. The access point provides wireless connectivity to laptops.
+7. Devices communicate using their IP configuration and the network's switching, routing, and security rules.
 
 ### Example IP Addressing Plan
 
+For this simplified example, assume the LAN uses the `192.168.1.0/24` subnet and the router/firewall provides the default gateway.
+
 | Device | IP Address |
 |---|---|
-| Router LAN | 192.168.1.1 |
-| Server | 192.168.1.10 |
-| Printer | 192.168.1.20 |
-| PC-01 | 192.168.1.101 |
-| PC-02 | 192.168.1.102 |
-| Laptop-01 | 192.168.1.111 |
-| Laptop-02 | 192.168.1.112 |
+| Router / LAN Gateway | `192.168.1.1` |
+| Server | `192.168.1.10` |
+| Printer | `192.168.1.20` |
+| PC-01 | `192.168.1.101` |
+| PC-02 | `192.168.1.102` |
+| Laptop-01 | `192.168.1.111` |
+| Laptop-02 | `192.168.1.112` |
 
 **Subnet Mask:** `255.255.255.0`
 
 **Default Gateway:** `192.168.1.1`
 
-**Note:** This is a simplified example. In a real enterprise network, the firewall and router may be separate devices or combined into one security appliance.
+**Important:** If a separate firewall is configured as the LAN's Layer 3 gateway, its LAN interface address may be the default gateway instead. The correct address depends on the actual network design.
 
 ### Network Engineer's Responsibilities
 
-- Select suitable network devices.
-- Configure switches and routers.
-- Configure IP addressing.
-- Set up wireless access points.
-- Configure firewall policies.
-- Test network connectivity.
-- Troubleshoot network problems.
-- Maintain network documentation.
+A network engineer may be responsible for:
+
+- Selecting suitable network devices.
+- Installing and connecting switches, routers, and access points.
+- Configuring IP addressing.
+- Configuring VLANs and routing.
+- Setting up wireless access.
+- Configuring firewall policies.
+- Testing network connectivity.
+- Troubleshooting network problems.
+- Maintaining network diagrams and documentation.
 
 ---
 
 ## 13. Quick Revision Table
 
-| Device | Main Function | OSI Layer |
+| Device | Main Function | Typical OSI Layer |
 |---|---|---|
-| Hub | Sends signals to all ports | Layer 1 |
-| Switch | Forwards frames using MAC | Layer 2 |
-| Router | Routes packets using IP | Layer 3 |
-| Bridge | Connects LAN segments | Layer 2 |
-| Repeater | Regenerates signals | Layer 1 |
-| Access Point | Provides Wi-Fi access | Layer 2 |
-| Modem | Adapts signals for ISP access | Depends on technology |
-| Firewall | Controls network traffic | Depends on type |
-| Gateway | Connects different systems/networks | Depends on function |
+| Hub | Repeats signals to other ports | Layer 1 |
+| Switch | Forwards Ethernet frames using MAC addresses | Layer 2 |
+| Router | Routes packets using IP addresses | Layer 3 |
+| Bridge | Connects and filters LAN segments | Layer 2 |
+| Repeater | Regenerates or retimes signals | Layer 1 |
+| Access Point | Provides wireless access and bridges Wi-Fi to LAN | Commonly Layer 2 |
+| Modem | Adapts signals for an ISP access technology | Depends on technology |
+| ONT | Terminates an optical access connection | Depends on service/interface |
+| Firewall | Controls traffic according to security policies | Depends on type |
+| Gateway | Connects or translates between networks or systems | Depends on function |
 
 ### Important Technical Terms
 
-- **MAC Address:** Hardware-level network address used for local Ethernet delivery.
-- **IP Address:** Logical address used for communication across IP networks.
-- **Frame:** Data unit at the Data Link Layer.
-- **Packet:** Data unit at the Network Layer.
-- **Routing:** Selecting a path for IP packets.
-- **SSID:** Name of a wireless network.
-- **Firewall Rule:** A security condition that allows or blocks traffic.
+- **MAC Address:** A link-layer address used for local network delivery.
+- **IP Address:** A logical address used to identify an interface within an IP network.
+- **Frame:** The data unit at the Data Link Layer.
+- **Packet:** The data unit at the Network Layer.
+- **Routing:** Selecting a path or next hop for IP packets.
+- **SSID:** The name used to identify a wireless network.
+- **Firewall Rule:** A condition used to allow, block, or handle network traffic.
 - **ISP:** Internet Service Provider.
+- **ONT:** Optical Network Terminal.
+- **Collision Domain:** A network segment in which Ethernet collisions could occur on shared half-duplex media.
 
 ---
 
-## Lesson 19 — Practical Understanding
+## Previous Lesson
 
-Before moving to the next lesson, make sure you can explain these points:
+[Lesson 03 — Network Topologies](03-Network-Topologies.md)
 
-1. Why is a switch better than a hub?
-2. What is the difference between a switch and a router?
-3. Why does a router use IP addresses?
-4. What is the purpose of a repeater?
-5. How does an Access Point provide Wi-Fi?
-6. What is the difference between a modem and a router?
-7. What does a firewall do?
-8. What is a default gateway?
+## Next Lesson
+
+[Lesson 05 — Network Communication Fundamentals](05-Network-Communication-Fundamentals.md)
