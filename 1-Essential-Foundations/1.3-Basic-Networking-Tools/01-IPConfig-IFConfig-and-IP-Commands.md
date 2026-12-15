@@ -1,6 +1,6 @@
 
 # 01 - ipconfig, ifconfig, and ip Commands
-
+**Section:** Basic Networking Tools
 ## 1. Introduction
 
 Network configuration commands are essential tools used by network administrators and engineers to inspect and manage network interfaces, verify IP addressing, and troubleshoot configuration problems.
